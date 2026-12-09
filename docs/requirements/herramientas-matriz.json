@@ -570,19 +570,19 @@
   "key": "archivos/crear",
   "nombre": "Comprimir en ZIP y 7Z",
   "categoria": "Archivos",
-  "estado": "NO",
+  "estado": "PARCIAL",
   "esfuerzo": "L",
   "enfoque": "N/E",
-  "nota": "ZIP con `java.util.zip` (S); 7Z con commons-compress y XZ (L); contraseña ZIP (M)"
+  "nota": "ZIP sin contraseña hecho en la rama `claude/app-paridad` (Utilidades > Comprimir y extraer, `java.util.zip`, 3 niveles); sin probar en teléfono. Falta 7Z (commons-compress y XZ) y contraseña ZIP"
  },
  {
   "key": "archivos/extraer",
   "nombre": "Descomprimir ZIP, RAR, 7Z",
   "categoria": "Archivos",
-  "estado": "NO",
+  "estado": "PARCIAL",
   "esfuerzo": "L",
   "enfoque": "N/E",
-  "nota": "ZIP, TAR y GZ nativos (S); 7Z y RAR con librerías (L, revisar licencia)"
+  "nota": "ZIP, TAR, TGZ y GZ hechos en la rama `claude/app-paridad` (Utilidades > Comprimir y extraer; rutas seguras, topes de 1 GB y 20.000 archivos, nombres CP850); sin probar en teléfono. Falta ZIP con contraseña, 7Z y RAR (revisar licencia)"
  },
  {
   "key": "archivos/renombrar",

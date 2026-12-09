@@ -31,6 +31,7 @@ import com.docsmart.core.ui.components.DocumentUiModel
 import com.docsmart.core.ui.components.toContentUri
 import com.docsmart.core.ui.theme.ThemeManager
 import com.docsmart.features.agenda.presentation.AgendaScreen
+import com.docsmart.features.archives.presentation.ArchiveScreen
 import com.docsmart.features.converter.domain.model.ConversionType
 import com.docsmart.features.converter.presentation.ConverterScreen
 import com.docsmart.features.home.presentation.HomeScreen
@@ -196,6 +197,7 @@ fun DocuSmartNavGraph(
                 },
                 onImageToText = { navController.navigate(NavRoutes.ImageToText.route) { launchSingleTop = true } },
                 onSummarize = { navController.navigate(NavRoutes.Summarize.route) { launchSingleTop = true } },
+                onArchives = { navController.navigate(NavRoutes.Archives.route) { launchSingleTop = true } },
             )
         }
         composable(NavRoutes.UtilityHash.route) {
@@ -215,6 +217,9 @@ fun DocuSmartNavGraph(
         }
         composable(NavRoutes.Summarize.route) {
             SummaryScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
+        }
+        composable(NavRoutes.Archives.route) {
+            ArchiveScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
         }
         ImageTool.entries.forEach { tool ->
             composable(imageToolRoute(tool).route) {
@@ -422,6 +427,7 @@ internal val SCREEN_NAMES_BY_ROUTE =
         "img_adjust" to "ImageAdjust",
         "img_ocr" to "ImageToText",
         "summarize" to "Summarize",
+        "archives" to "Archives",
     )
 
 internal fun imageToolRoute(tool: ImageTool): NavRoutes =

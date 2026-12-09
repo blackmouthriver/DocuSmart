@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arc_title">Comprimir i extreure</string>
+    <string name="arc_desc">Crea un ZIP amb diversos fitxers o obre ZIP, TAR, TGZ i GZ sense sortir del telèfon.</string>
+    <string name="arc_mode_compress">Comprimir</string>
+    <string name="arc_mode_extract">Extreure</string>
+    <string name="arc_pick_files">Tria fitxers</string>
+    <string name="arc_truncated">Només s’usen els primers %1$d fitxers</string>
+    <string name="arc_files">Fitxers</string>
+    <string name="arc_more">i %1$d més</string>
+    <string name="arc_zip_name">Nom del ZIP</string>
+    <string name="arc_level">Compressió</string>
+    <string name="arc_level_fast">Ràpida</string>
+    <string name="arc_level_normal">Normal</string>
+    <string name="arc_level_max">Màxima</string>
+    <string name="arc_create_zip">Crea el ZIP a Baixades</string>
+    <string name="arc_creating">Creant el ZIP…</string>
+    <string name="arc_pick_archive">Tria un ZIP, TAR, TGZ o GZ</string>
+    <string name="arc_extract_note">Després tries la carpeta on es desen els fitxers; es crea una subcarpeta amb el nom del comprimit. Per a 7Z i RAR fes servir el web.</string>
+    <string name="arc_choose_folder">Tria la carpeta i extreu</string>
+    <string name="arc_extracting">Extraient… %1$d fitxers</string>
+    <string name="arc_done">Fet: %1$d fitxers extrets a «%2$s»</string>
+    <string name="arc_error_read">No s’ha pogut obrir el fitxer; pot estar malmès</string>
+    <string name="arc_error_unsupported">Format no admès: aquí s’obren ZIP, TAR, TGZ i GZ</string>
+    <string name="arc_error_protected">El ZIP té contrasenya; aquí no es pot obrir</string>
+    <string name="arc_error_too_big">El contingut és massa gran (màxim %1$d GB o %2$d fitxers)</string>
+    <string name="arc_error_write">No s’ha pogut escriure a la carpeta triada</string>
+</resources>

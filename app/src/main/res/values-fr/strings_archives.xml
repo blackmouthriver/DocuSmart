@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arc_title">Compresser et extraire</string>
+    <string name="arc_desc">Créez un ZIP avec plusieurs fichiers ou ouvrez des ZIP, TAR, TGZ et GZ sans quitter votre téléphone.</string>
+    <string name="arc_mode_compress">Compresser</string>
+    <string name="arc_mode_extract">Extraire</string>
+    <string name="arc_pick_files">Choisir des fichiers</string>
+    <string name="arc_truncated">Seuls les %1$d premiers fichiers sont utilisés</string>
+    <string name="arc_files">Fichiers</string>
+    <string name="arc_more">et %1$d de plus</string>
+    <string name="arc_zip_name">Nom du ZIP</string>
+    <string name="arc_level">Compression</string>
+    <string name="arc_level_fast">Rapide</string>
+    <string name="arc_level_normal">Normale</string>
+    <string name="arc_level_max">Maximale</string>
+    <string name="arc_create_zip">Créer le ZIP dans Téléchargements</string>
+    <string name="arc_creating">Création du ZIP…</string>
+    <string name="arc_pick_archive">Choisir un ZIP, TAR, TGZ ou GZ</string>
+    <string name="arc_extract_note">Vous choisissez ensuite le dossier où enregistrer les fichiers ; un sous-dossier portant le nom de l’archive est créé. Pour 7Z et RAR, utilisez le web.</string>
+    <string name="arc_choose_folder">Choisir le dossier et extraire</string>
+    <string name="arc_extracting">Extraction… %1$d fichiers</string>
+    <string name="arc_done">Terminé : %1$d fichiers extraits dans « %2$s »</string>
+    <string name="arc_error_read">Impossible d’ouvrir le fichier ; il est peut-être endommagé</string>
+    <string name="arc_error_unsupported">Format non pris en charge : ZIP, TAR, TGZ et GZ s’ouvrent ici</string>
+    <string name="arc_error_protected">Le ZIP est protégé par un mot de passe ; il ne peut pas être ouvert ici</string>
+    <string name="arc_error_too_big">Le contenu est trop volumineux (maximum %1$d Go ou %2$d fichiers)</string>
+    <string name="arc_error_write">Impossible d’écrire dans le dossier choisi</string>
+</resources>

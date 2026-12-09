@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arc_title">Compactar e extrair</string>
+    <string name="arc_desc">Crie um ZIP com vários arquivos ou abra ZIP, TAR, TGZ e GZ sem sair do celular.</string>
+    <string name="arc_mode_compress">Compactar</string>
+    <string name="arc_mode_extract">Extrair</string>
+    <string name="arc_pick_files">Escolher arquivos</string>
+    <string name="arc_truncated">Apenas os primeiros %1$d arquivos são usados</string>
+    <string name="arc_files">Arquivos</string>
+    <string name="arc_more">e mais %1$d</string>
+    <string name="arc_zip_name">Nome do ZIP</string>
+    <string name="arc_level">Compactação</string>
+    <string name="arc_level_fast">Rápida</string>
+    <string name="arc_level_normal">Normal</string>
+    <string name="arc_level_max">Máxima</string>
+    <string name="arc_create_zip">Criar ZIP em Downloads</string>
+    <string name="arc_creating">Criando o ZIP…</string>
+    <string name="arc_pick_archive">Escolher um ZIP, TAR, TGZ ou GZ</string>
+    <string name="arc_extract_note">Depois você escolhe a pasta onde os arquivos serão salvos; é criada uma subpasta com o nome do compactado. Para 7Z e RAR use a web.</string>
+    <string name="arc_choose_folder">Escolher pasta e extrair</string>
+    <string name="arc_extracting">Extraindo… %1$d arquivos</string>
+    <string name="arc_done">Pronto: %1$d arquivos extraídos em «%2$s»</string>
+    <string name="arc_error_read">Não foi possível abrir o arquivo; ele pode estar danificado</string>
+    <string name="arc_error_unsupported">Formato não suportado: aqui abrem ZIP, TAR, TGZ e GZ</string>
+    <string name="arc_error_protected">O ZIP tem senha; não é possível abri-lo aqui</string>
+    <string name="arc_error_too_big">O conteúdo é grande demais (máximo %1$d GB ou %2$d arquivos)</string>
+    <string name="arc_error_write">Não foi possível gravar na pasta escolhida</string>
+</resources>

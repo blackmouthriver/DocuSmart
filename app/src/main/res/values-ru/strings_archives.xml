@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arc_title">Сжатие и распаковка</string>
+    <string name="arc_desc">Создайте ZIP из нескольких файлов или откройте ZIP, TAR, TGZ и GZ, не выходя из телефона.</string>
+    <string name="arc_mode_compress">Сжать</string>
+    <string name="arc_mode_extract">Распаковать</string>
+    <string name="arc_pick_files">Выбрать файлы</string>
+    <string name="arc_truncated">Используются только первые %1$d файлов</string>
+    <string name="arc_files">Файлы</string>
+    <string name="arc_more">и ещё %1$d</string>
+    <string name="arc_zip_name">Имя ZIP</string>
+    <string name="arc_level">Сжатие</string>
+    <string name="arc_level_fast">Быстрое</string>
+    <string name="arc_level_normal">Обычное</string>
+    <string name="arc_level_max">Максимальное</string>
+    <string name="arc_create_zip">Создать ZIP в «Загрузках»</string>
+    <string name="arc_creating">Создание ZIP…</string>
+    <string name="arc_pick_archive">Выберите ZIP, TAR, TGZ или GZ</string>
+    <string name="arc_extract_note">Затем вы выбираете папку для файлов; создаётся подпапка с именем архива. Для 7Z и RAR используйте веб-версию.</string>
+    <string name="arc_choose_folder">Выбрать папку и распаковать</string>
+    <string name="arc_extracting">Распаковка… файлов: %1$d</string>
+    <string name="arc_done">Готово: файлов распаковано — %1$d, папка «%2$s»</string>
+    <string name="arc_error_read">Не удалось открыть файл; возможно, он повреждён</string>
+    <string name="arc_error_unsupported">Формат не поддерживается: здесь открываются ZIP, TAR, TGZ и GZ</string>
+    <string name="arc_error_protected">ZIP защищён паролем; здесь его открыть нельзя</string>
+    <string name="arc_error_too_big">Содержимое слишком большое (максимум %1$d ГБ или файлов: %2$d)</string>
+    <string name="arc_error_write">Не удалось записать в выбранную папку</string>
+</resources>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="arc_title">Compress and extract</string>
+    <string name="arc_desc">Create a ZIP from several files or open ZIP, TAR, TGZ and GZ without leaving your phone.</string>
+    <string name="arc_mode_compress">Compress</string>
+    <string name="arc_mode_extract">Extract</string>
+    <string name="arc_pick_files">Choose files</string>
+    <string name="arc_truncated">Only the first %1$d files are used</string>
+    <string name="arc_files">Files</string>
+    <string name="arc_more">and %1$d more</string>
+    <string name="arc_zip_name">ZIP name</string>
+    <string name="arc_level">Compression</string>
+    <string name="arc_level_fast">Fast</string>
+    <string name="arc_level_normal">Normal</string>
+    <string name="arc_level_max">Maximum</string>
+    <string name="arc_create_zip">Create ZIP in Downloads</string>
+    <string name="arc_creating">Creating the ZIP…</string>
+    <string name="arc_pick_archive">Choose a ZIP, TAR, TGZ or GZ</string>
+    <string name="arc_extract_note">Then you pick the folder where the files are saved; a subfolder named after the archive is created. For 7Z and RAR use the web.</string>
+    <string name="arc_choose_folder">Choose folder and extract</string>
+    <string name="arc_extracting">Extracting… %1$d files</string>
+    <string name="arc_done">Done: %1$d files extracted to “%2$s”</string>
+    <string name="arc_error_read">The file could not be opened; it may be damaged</string>
+    <string name="arc_error_unsupported">Unsupported format: ZIP, TAR, TGZ and GZ open here</string>
+    <string name="arc_error_protected">The ZIP is password-protected; it cannot be opened here</string>
+    <string name="arc_error_too_big">The contents are too large (maximum %1$d GB or %2$d files)</string>
+    <string name="arc_error_write">Could not write to the chosen folder</string>
+</resources>

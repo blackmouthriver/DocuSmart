@@ -15,6 +15,7 @@ import androidx.compose.material.icons.rounded.Compress
 import androidx.compose.material.icons.rounded.DocumentScanner
 import androidx.compose.material.icons.rounded.DriveFileRenameOutline
 import androidx.compose.material.icons.rounded.Fingerprint
+import androidx.compose.material.icons.rounded.FolderZip
 import androidx.compose.material.icons.rounded.Password
 import androidx.compose.material.icons.rounded.PhotoSizeSelectLarge
 import androidx.compose.material.icons.rounded.RotateRight
@@ -57,6 +58,7 @@ fun UtilitiesMenuScreen(
     onImageTool: (ImageTool) -> Unit = {},
     onImageToText: () -> Unit = {},
     onSummarize: () -> Unit = {},
+    onArchives: () -> Unit = {},
 ) {
     UtilityScaffold(
         title = stringResource(R.string.util_title),
@@ -123,6 +125,13 @@ fun UtilitiesMenuScreen(
             R.string.sum_desc,
             ColorPowerPoint,
             onSummarize,
+        )
+        UtilityMenuCard(
+            Icons.Rounded.FolderZip,
+            R.string.arc_title,
+            R.string.arc_desc,
+            InfoCyan,
+            onArchives,
         )
     }
 }

@@ -94,6 +94,8 @@ sealed class NavRoutes(
 
     data object Summarize : NavRoutes("summarize")
 
+    data object Archives : NavRoutes("archives")
+
     data object Premium : NavRoutes("premium")
 
     data object Scanner : NavRoutes("scanner")
