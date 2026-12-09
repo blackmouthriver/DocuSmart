@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sum_title">PDF を要約</string>
+    <string name="sum_desc">スマートフォンの外に出さずに文書を要約します。重要な文を選ぶだけで、書き換えたりクラウドの AI を使ったりしません。</string>
+    <string name="sum_pick">PDF またはテキストを選択</string>
+    <string name="sum_length">要約の長さ</string>
+    <string name="sum_short">短い</string>
+    <string name="sum_medium">標準</string>
+    <string name="sum_long">長い</string>
+    <string name="sum_format">形式</string>
+    <string name="sum_bullets">箇条書き</string>
+    <string name="sum_paragraphs">段落</string>
+    <string name="sum_working">%2$d ページ中 %1$d ページを読み込み中…</string>
+    <string name="sum_working_ocr">%2$d ページ中 %1$d ページの文字を認識中…</string>
+    <string name="sum_scanned_note">この PDF にはテキストがなかったため、OCR で認識しました (ラテン文字のみ)。</string>
+    <string name="sum_stats">%2$d 文中 %1$d 文</string>
+    <string name="sum_keywords">キーワード: %1$s</string>
+    <string name="sum_save_txt">.txt として保存</string>
+    <string name="sum_error_read">文書を読み込めませんでした</string>
+    <string name="sum_error_protected">この PDF はパスワードで保護されています</string>
+    <string name="sum_error_no_text">要約するテキストが見つかりませんでした</string>
+</resources>

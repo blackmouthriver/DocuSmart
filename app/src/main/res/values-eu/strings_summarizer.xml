@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sum_title">PDFa laburtu</string>
+    <string name="sum_desc">Zure dokumentuaren laburpena telefonoa utzi gabe: esaldirik garrantzitsuenak aukeratzen ditu, ezer berridatzi edo hodeiko AA erabili gabe.</string>
+    <string name="sum_pick">Aukeratu PDF bat edo testu bat</string>
+    <string name="sum_length">Laburpenaren luzera</string>
+    <string name="sum_short">Laburra</string>
+    <string name="sum_medium">Ertaina</string>
+    <string name="sum_long">Luzea</string>
+    <string name="sum_format">Formatua</string>
+    <string name="sum_bullets">Biñetak</string>
+    <string name="sum_paragraphs">Paragrafoak</string>
+    <string name="sum_working">%2$d orritik %1$d irakurtzen…</string>
+    <string name="sum_working_ocr">%2$d orritik %1$d orriko testua ezagutzen…</string>
+    <string name="sum_scanned_note">PDFak ez zuen testurik: OCR bidez ezagutu da (alfabeto latinoa bakarrik).</string>
+    <string name="sum_stats">%2$d esaldietatik %1$d</string>
+    <string name="sum_keywords">Gako-hitzak: %1$s</string>
+    <string name="sum_save_txt">Gorde .txt gisa</string>
+    <string name="sum_error_read">Ezin izan da dokumentua irakurri</string>
+    <string name="sum_error_protected">PDFa pasahitzez babestuta dago</string>
+    <string name="sum_error_no_text">Ez da laburtzeko testurik aurkitu</string>
+</resources>

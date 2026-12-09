@@ -228,10 +228,10 @@
   "key": "imagen/texto",
   "nombre": "Imagen a texto (OCR)",
   "categoria": "Escanear",
-  "estado": "PARCIAL",
+  "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "El motor existe (OCR de PDF y de Estudio); falta aceptar una imagen suelta como herramienta"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > Imagen a texto, hasta 20 imágenes, alfabeto latino); sin probar en teléfono"
  },
  {
   "key": "convertir/img-pdf",
@@ -408,10 +408,10 @@
   "key": "convertir/csv-excel",
   "nombre": "CSV a Excel",
   "categoria": "Convertir",
-  "estado": "NO",
+  "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "Apache POI"
+  "nota": "Hecho en la rama `claude/app-paridad` (Convertidor, `CsvToExcelUseCase` con el `XlsxWriter` propio, sin POI); detecta separador y codificación, deja como texto ceros a la izquierda y teléfonos; sin probar en teléfono"
  },
  {
   "key": "convertir/excel-csv",
@@ -633,9 +633,9 @@
   "key": "texto/resumir",
   "nombre": "Resumir PDF",
   "categoria": "Texto",
-  "estado": "PARCIAL",
+  "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "El resumen extractivo ya existe en Modo Estudio (`TextSummarizer`); falta como herramienta de PDF"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > Resumir PDF): port de `summarize.ts` de la web (12 idiomas, TextRank, 3 largos, viñetas, sin encabezados repetidos, OCR si el PDF es escaneado); sin probar en teléfono"
  }
 ]

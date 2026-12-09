@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sum_title">PDF 요약</string>
+    <string name="sum_desc">휴대전화 밖으로 나가지 않고 문서를 요약합니다. 가장 중요한 문장을 고를 뿐 다시 쓰거나 클라우드 AI를 사용하지 않습니다.</string>
+    <string name="sum_pick">PDF 또는 텍스트 선택</string>
+    <string name="sum_length">요약 길이</string>
+    <string name="sum_short">짧게</string>
+    <string name="sum_medium">보통</string>
+    <string name="sum_long">길게</string>
+    <string name="sum_format">형식</string>
+    <string name="sum_bullets">글머리 기호</string>
+    <string name="sum_paragraphs">문단</string>
+    <string name="sum_working">%2$d페이지 중 %1$d페이지 읽는 중…</string>
+    <string name="sum_working_ocr">%2$d페이지 중 %1$d페이지 텍스트 인식 중…</string>
+    <string name="sum_scanned_note">PDF에 텍스트가 없어 OCR로 인식했습니다(라틴 문자만 가능).</string>
+    <string name="sum_stats">%2$d문장 중 %1$d문장</string>
+    <string name="sum_keywords">키워드: %1$s</string>
+    <string name="sum_save_txt">.txt로 저장</string>
+    <string name="sum_error_read">문서를 읽을 수 없습니다</string>
+    <string name="sum_error_protected">PDF가 비밀번호로 보호되어 있습니다</string>
+    <string name="sum_error_no_text">요약할 텍스트를 찾지 못했습니다</string>
+</resources>

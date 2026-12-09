@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sum_title">PDF 摘要</string>
+    <string name="sum_desc">无需离开手机即可生成文档摘要：只挑选最重要的句子，不改写内容，也不使用云端 AI。</string>
+    <string name="sum_pick">选择 PDF 或文本</string>
+    <string name="sum_length">摘要长度</string>
+    <string name="sum_short">简短</string>
+    <string name="sum_medium">适中</string>
+    <string name="sum_long">详细</string>
+    <string name="sum_format">格式</string>
+    <string name="sum_bullets">项目符号</string>
+    <string name="sum_paragraphs">段落</string>
+    <string name="sum_working">正在读取第 %1$d 页（共 %2$d 页）…</string>
+    <string name="sum_working_ocr">正在识别第 %1$d 页（共 %2$d 页）的文字…</string>
+    <string name="sum_scanned_note">该 PDF 没有文字，已用 OCR 识别（仅限拉丁字母）。</string>
+    <string name="sum_stats">共 %2$d 句中的 %1$d 句</string>
+    <string name="sum_keywords">关键词：%1$s</string>
+    <string name="sum_save_txt">另存为 .txt</string>
+    <string name="sum_error_read">无法读取该文档</string>
+    <string name="sum_error_protected">该 PDF 已设置密码保护</string>
+    <string name="sum_error_no_text">未找到可摘要的文字</string>
+</resources>

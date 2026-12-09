@@ -18,6 +18,7 @@ import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.Password
 import androidx.compose.material.icons.rounded.PhotoSizeSelectLarge
 import androidx.compose.material.icons.rounded.RotateRight
+import androidx.compose.material.icons.rounded.Summarize
 import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Icon
@@ -55,6 +56,7 @@ fun UtilitiesMenuScreen(
     onRename: () -> Unit = {},
     onImageTool: (ImageTool) -> Unit = {},
     onImageToText: () -> Unit = {},
+    onSummarize: () -> Unit = {},
 ) {
     UtilityScaffold(
         title = stringResource(R.string.util_title),
@@ -114,6 +116,13 @@ fun UtilitiesMenuScreen(
             R.string.ocr_desc,
             ColorImage,
             onImageToText,
+        )
+        UtilityMenuCard(
+            Icons.Rounded.Summarize,
+            R.string.sum_title,
+            R.string.sum_desc,
+            ColorPowerPoint,
+            onSummarize,
         )
     }
 }

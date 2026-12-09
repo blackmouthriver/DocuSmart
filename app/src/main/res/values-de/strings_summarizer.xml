@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sum_title">PDF zusammenfassen</string>
+    <string name="sum_desc">Eine Zusammenfassung deines Dokuments, ohne das Handy zu verlassen: Sie wählt die wichtigsten Sätze aus, ohne etwas umzuschreiben oder Cloud-KI zu nutzen.</string>
+    <string name="sum_pick">PDF oder Textdatei wählen</string>
+    <string name="sum_length">Länge der Zusammenfassung</string>
+    <string name="sum_short">Kurz</string>
+    <string name="sum_medium">Mittel</string>
+    <string name="sum_long">Lang</string>
+    <string name="sum_format">Format</string>
+    <string name="sum_bullets">Aufzählung</string>
+    <string name="sum_paragraphs">Absätze</string>
+    <string name="sum_working">Seite %1$d von %2$d wird gelesen…</string>
+    <string name="sum_working_ocr">Text auf Seite %1$d von %2$d wird erkannt…</string>
+    <string name="sum_scanned_note">Das PDF enthielt keinen Text: Er wurde per OCR erkannt (nur lateinisches Alphabet).</string>
+    <string name="sum_stats">%1$d von %2$d Sätzen</string>
+    <string name="sum_keywords">Schlüsselwörter: %1$s</string>
+    <string name="sum_save_txt">Als .txt speichern</string>
+    <string name="sum_error_read">Das Dokument konnte nicht gelesen werden</string>
+    <string name="sum_error_protected">Das PDF ist passwortgeschützt</string>
+    <string name="sum_error_no_text">Es wurde kein Text zum Zusammenfassen gefunden</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sum_title">Summarize PDF</string>
+    <string name="sum_desc">A summary of your document without leaving your phone: it picks the most important sentences, without rewriting anything or using cloud AI.</string>
+    <string name="sum_pick">Choose a PDF or a text file</string>
+    <string name="sum_length">Summary length</string>
+    <string name="sum_short">Short</string>
+    <string name="sum_medium">Medium</string>
+    <string name="sum_long">Long</string>
+    <string name="sum_format">Format</string>
+    <string name="sum_bullets">Bullets</string>
+    <string name="sum_paragraphs">Paragraphs</string>
+    <string name="sum_working">Reading page %1$d of %2$d…</string>
+    <string name="sum_working_ocr">Recognizing text on page %1$d of %2$d…</string>
+    <string name="sum_scanned_note">The PDF had no text: it was read with OCR (Latin alphabet only).</string>
+    <string name="sum_stats">%1$d of %2$d sentences</string>
+    <string name="sum_keywords">Keywords: %1$s</string>
+    <string name="sum_save_txt">Save as .txt</string>
+    <string name="sum_error_read">The document could not be read</string>
+    <string name="sum_error_protected">The PDF is password-protected</string>
+    <string name="sum_error_no_text">No text was found to summarize</string>
+</resources>

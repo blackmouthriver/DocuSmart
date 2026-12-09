@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sum_title">Resumir PDF</string>
+    <string name="sum_desc">Um resumo do seu documento sem sair do celular: escolhe as frases mais importantes, sem reescrever nada nem usar IA na nuvem.</string>
+    <string name="sum_pick">Escolher um PDF ou um texto</string>
+    <string name="sum_length">Tamanho do resumo</string>
+    <string name="sum_short">Curto</string>
+    <string name="sum_medium">Médio</string>
+    <string name="sum_long">Longo</string>
+    <string name="sum_format">Formato</string>
+    <string name="sum_bullets">Marcadores</string>
+    <string name="sum_paragraphs">Parágrafos</string>
+    <string name="sum_working">Lendo a página %1$d de %2$d…</string>
+    <string name="sum_working_ocr">Reconhecendo o texto da página %1$d de %2$d…</string>
+    <string name="sum_scanned_note">O PDF não tinha texto: foi reconhecido com OCR (somente alfabeto latino).</string>
+    <string name="sum_stats">%1$d de %2$d frases</string>
+    <string name="sum_keywords">Palavras-chave: %1$s</string>
+    <string name="sum_save_txt">Salvar como .txt</string>
+    <string name="sum_error_read">Não foi possível ler o documento</string>
+    <string name="sum_error_protected">O PDF está protegido por senha</string>
+    <string name="sum_error_no_text">Nenhum texto para resumir foi encontrado</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sum_title">Resumir PDF</string>
+    <string name="sum_desc">Un resum del teu document sense sortir del telèfon: tria les frases més importants, sense reescriure res ni usar IA al núvol.</string>
+    <string name="sum_pick">Tria un PDF o un text</string>
+    <string name="sum_length">Llargada del resum</string>
+    <string name="sum_short">Curt</string>
+    <string name="sum_medium">Mitjà</string>
+    <string name="sum_long">Llarg</string>
+    <string name="sum_format">Format</string>
+    <string name="sum_bullets">Vinyetes</string>
+    <string name="sum_paragraphs">Paràgrafs</string>
+    <string name="sum_working">Llegint la pàgina %1$d de %2$d…</string>
+    <string name="sum_working_ocr">Reconeixent el text de la pàgina %1$d de %2$d…</string>
+    <string name="sum_scanned_note">El PDF no tenia text: s’ha reconegut amb OCR (només alfabet llatí).</string>
+    <string name="sum_stats">%1$d de %2$d frases</string>
+    <string name="sum_keywords">Paraules clau: %1$s</string>
+    <string name="sum_save_txt">Desa com a .txt</string>
+    <string name="sum_error_read">No s’ha pogut llegir el document</string>
+    <string name="sum_error_protected">El PDF està protegit amb contrasenya</string>
+    <string name="sum_error_no_text">No s’ha trobat text per resumir</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sum_title">Краткое содержание PDF</string>
+    <string name="sum_desc">Краткое содержание документа, не покидая телефон: выбираются самые важные предложения, ничего не переписывается и облачный ИИ не используется.</string>
+    <string name="sum_pick">Выберите PDF или текст</string>
+    <string name="sum_length">Длина резюме</string>
+    <string name="sum_short">Короткое</string>
+    <string name="sum_medium">Среднее</string>
+    <string name="sum_long">Длинное</string>
+    <string name="sum_format">Формат</string>
+    <string name="sum_bullets">Список</string>
+    <string name="sum_paragraphs">Абзацы</string>
+    <string name="sum_working">Чтение страницы %1$d из %2$d…</string>
+    <string name="sum_working_ocr">Распознавание текста на странице %1$d из %2$d…</string>
+    <string name="sum_scanned_note">В PDF не было текста: он распознан с помощью OCR (только латиница).</string>
+    <string name="sum_stats">%1$d из %2$d предложений</string>
+    <string name="sum_keywords">Ключевые слова: %1$s</string>
+    <string name="sum_save_txt">Сохранить как .txt</string>
+    <string name="sum_error_read">Не удалось прочитать документ</string>
+    <string name="sum_error_protected">PDF защищён паролем</string>
+    <string name="sum_error_no_text">Текст для резюме не найден</string>
+</resources>

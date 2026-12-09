@@ -56,6 +56,7 @@ import com.docsmart.features.settings.presentation.SettingsScreen
 import com.docsmart.features.splash.presentation.SplashDocuSmartScreen
 import com.docsmart.features.splash.presentation.SplashMouthBlackScreen
 import com.docsmart.features.study.presentation.StudyScreen
+import com.docsmart.features.summarizer.presentation.SummaryScreen
 import com.docsmart.features.utilities.presentation.HashScreen
 import com.docsmart.features.utilities.presentation.PasswordScreen
 import com.docsmart.features.utilities.presentation.RenameFilesScreen
@@ -194,6 +195,7 @@ fun DocuSmartNavGraph(
                     navController.navigate(imageToolRoute(tool).route) { launchSingleTop = true }
                 },
                 onImageToText = { navController.navigate(NavRoutes.ImageToText.route) { launchSingleTop = true } },
+                onSummarize = { navController.navigate(NavRoutes.Summarize.route) { launchSingleTop = true } },
             )
         }
         composable(NavRoutes.UtilityHash.route) {
@@ -210,6 +212,9 @@ fun DocuSmartNavGraph(
         }
         composable(NavRoutes.ImageToText.route) {
             ImageToTextScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
+        }
+        composable(NavRoutes.Summarize.route) {
+            SummaryScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
         }
         ImageTool.entries.forEach { tool ->
             composable(imageToolRoute(tool).route) {
@@ -416,6 +421,7 @@ internal val SCREEN_NAMES_BY_ROUTE =
         "img_rotate" to "ImageRotate",
         "img_adjust" to "ImageAdjust",
         "img_ocr" to "ImageToText",
+        "summarize" to "Summarize",
     )
 
 internal fun imageToolRoute(tool: ImageTool): NavRoutes =
