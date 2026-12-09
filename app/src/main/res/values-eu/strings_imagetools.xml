@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_compress">Konprimitu irudia</string>
+    <string name="img_compress_desc">Murriztu argazkien pisua kalitatea aukeratuz</string>
+    <string name="img_resize">Aldatu irudiaren tamaina</string>
+    <string name="img_resize_desc">Aldatu tamaina ehunekoaren, alde luzeenaren edo neurri zehatzen bidez</string>
+    <string name="img_rotate">Biratu eta irauli</string>
+    <string name="img_rotate_desc">Biratu edo islatu zure irudiak</string>
+    <string name="img_adjust">Doitu irudia</string>
+    <string name="img_adjust_desc">Distira, kontrastea, saturazioa eta zuri-beltza</string>
+    <string name="img_pick">Aukeratu irudiak</string>
+    <string name="img_count">Aukeratutako irudiak: %1$d</string>
+    <string name="img_truncated">Lehen %1$d irudiak soilik erabiliko dira</string>
+    <string name="img_original_size">Jatorrizkoa: %1$d × %2$d px</string>
+    <string name="img_quality">Kalitatea: %1$d %%</string>
+    <string name="img_quality_note">PNGk ez du kalitaterik galtzen: konpresioa JPG eta WebP formatuetan bakarrik nabaritzen da.</string>
+    <string name="img_format">Irteerako formatua</string>
+    <string name="img_format_original">Jatorrizkoa</string>
+    <string name="img_mode_percent">Ehunekoa</string>
+    <string name="img_mode_side">Alde luzeena</string>
+    <string name="img_mode_exact">Neurriak</string>
+    <string name="img_percent">Tamaina: %1$d %%</string>
+    <string name="img_max_side">Alde luzeena (px)</string>
+    <string name="img_width">Zabalera (px)</string>
+    <string name="img_height">Altuera (px)</string>
+    <string name="img_keep_ratio">Mantendu proportzioa</string>
+    <string name="img_final_size">%1$d × %2$d px izango da</string>
+    <string name="img_rotate_left">Biratu ezkerrera</string>
+    <string name="img_rotate_right">Biratu eskuinera</string>
+    <string name="img_flip_h">Irauli horizontalki</string>
+    <string name="img_flip_v">Irauli bertikalki</string>
+    <string name="img_reset">Berrezarri</string>
+    <string name="img_brightness">Distira</string>
+    <string name="img_contrast">Kontrastea</string>
+    <string name="img_saturation">Saturazioa</string>
+    <string name="img_grayscale">Zuri-beltza</string>
+    <string name="img_working">Prozesatzen: %1$d / %2$d…</string>
+    <string name="img_cancel">Utzi</string>
+    <string name="img_results">Emaitza</string>
+    <string name="img_saved_summary">Deskargetan gordeta: %1$d / %2$d</string>
+    <string name="img_err_read">Ezin izan da irudi hau irakurri</string>
+    <string name="img_err_too_big">Irudia handiegia da gailu honetarako</string>
+    <string name="img_err_write">Ezin izan da irudia idatzi</string>
+    <string name="img_exif_note">Irudi berriek ez dute gordetzen ezkutuko informaziorik (kokapena, kamera).</string>
+</resources>

@@ -34,6 +34,8 @@ import com.docsmart.features.agenda.presentation.AgendaScreen
 import com.docsmart.features.converter.domain.model.ConversionType
 import com.docsmart.features.converter.presentation.ConverterScreen
 import com.docsmart.features.home.presentation.HomeScreen
+import com.docsmart.features.imagetools.presentation.ImageTool
+import com.docsmart.features.imagetools.presentation.ImageToolScreen
 import com.docsmart.features.library.presentation.LibraryScreen
 import com.docsmart.features.library.presentation.TrashScreen
 import com.docsmart.features.onboarding.presentation.OnboardingScreen
@@ -187,6 +189,9 @@ fun DocuSmartNavGraph(
                 onPassword = { navController.navigate(NavRoutes.UtilityPassword.route) { launchSingleTop = true } },
                 onCounter = { navController.navigate(NavRoutes.UtilityCounter.route) { launchSingleTop = true } },
                 onRename = { navController.navigate(NavRoutes.UtilityRename.route) { launchSingleTop = true } },
+                onImageTool = { tool ->
+                    navController.navigate(imageToolRoute(tool).route) { launchSingleTop = true }
+                },
             )
         }
         composable(NavRoutes.UtilityHash.route) {
@@ -200,6 +205,11 @@ fun DocuSmartNavGraph(
         }
         composable(NavRoutes.UtilityRename.route) {
             RenameFilesScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
+        }
+        ImageTool.entries.forEach { tool ->
+            composable(imageToolRoute(tool).route) {
+                ImageToolScreen(tool, onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
+            }
         }
 
         // ── Security Menu ─────────────────────────────────────────────────────
@@ -396,7 +406,19 @@ internal val SCREEN_NAMES_BY_ROUTE =
         "util_password" to "UtilityPassword",
         "util_counter" to "UtilityCounter",
         "util_rename" to "UtilityRename",
+        "img_compress" to "ImageCompress",
+        "img_resize" to "ImageResize",
+        "img_rotate" to "ImageRotate",
+        "img_adjust" to "ImageAdjust",
     )
+
+internal fun imageToolRoute(tool: ImageTool): NavRoutes =
+    when (tool) {
+        ImageTool.COMPRESS -> NavRoutes.ImageCompress
+        ImageTool.RESIZE -> NavRoutes.ImageResize
+        ImageTool.ROTATE -> NavRoutes.ImageRotate
+        ImageTool.ADJUST -> NavRoutes.ImageAdjust
+    }
 
 internal fun screenNameForRoute(route: String): String {
     val base = route.substringBefore("?").substringBefore("/")

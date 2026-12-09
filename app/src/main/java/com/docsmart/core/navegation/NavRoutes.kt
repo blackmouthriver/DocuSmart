@@ -82,6 +82,14 @@ sealed class NavRoutes(
 
     data object UtilityRename : NavRoutes("util_rename")
 
+    data object ImageCompress : NavRoutes("img_compress")
+
+    data object ImageResize : NavRoutes("img_resize")
+
+    data object ImageRotate : NavRoutes("img_rotate")
+
+    data object ImageAdjust : NavRoutes("img_adjust")
+
     data object Premium : NavRoutes("premium")
 
     data object Scanner : NavRoutes("scanner")

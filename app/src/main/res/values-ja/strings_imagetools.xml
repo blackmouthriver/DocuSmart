@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_compress">画像を圧縮</string>
+    <string name="img_compress_desc">画質を選んで写真のサイズを小さくします</string>
+    <string name="img_resize">画像のサイズ変更</string>
+    <string name="img_resize_desc">割合、長辺、または正確なサイズで変更します</string>
+    <string name="img_rotate">回転と反転</string>
+    <string name="img_rotate_desc">画像を回転または反転します</string>
+    <string name="img_adjust">画像を調整</string>
+    <string name="img_adjust_desc">明るさ、コントラスト、彩度、白黒</string>
+    <string name="img_pick">画像を選択</string>
+    <string name="img_count">選択した画像: %1$d 枚</string>
+    <string name="img_truncated">最初の %1$d 枚のみ使用されます</string>
+    <string name="img_original_size">元のサイズ: %1$d × %2$d px</string>
+    <string name="img_quality">画質: %1$d %%</string>
+    <string name="img_quality_note">PNG は画質が落ちません。圧縮の効果は JPG と WebP でのみ現れます。</string>
+    <string name="img_format">出力形式</string>
+    <string name="img_format_original">元の形式</string>
+    <string name="img_mode_percent">割合</string>
+    <string name="img_mode_side">長辺</string>
+    <string name="img_mode_exact">サイズ指定</string>
+    <string name="img_percent">サイズ: %1$d %%</string>
+    <string name="img_max_side">長辺 (px)</string>
+    <string name="img_width">幅 (px)</string>
+    <string name="img_height">高さ (px)</string>
+    <string name="img_keep_ratio">縦横比を維持</string>
+    <string name="img_final_size">変更後: %1$d × %2$d px</string>
+    <string name="img_rotate_left">左に回転</string>
+    <string name="img_rotate_right">右に回転</string>
+    <string name="img_flip_h">左右反転</string>
+    <string name="img_flip_v">上下反転</string>
+    <string name="img_reset">リセット</string>
+    <string name="img_brightness">明るさ</string>
+    <string name="img_contrast">コントラスト</string>
+    <string name="img_saturation">彩度</string>
+    <string name="img_grayscale">白黒</string>
+    <string name="img_working">処理中 %1$d / %2$d…</string>
+    <string name="img_cancel">キャンセル</string>
+    <string name="img_results">結果</string>
+    <string name="img_saved_summary">ダウンロードに保存しました: %1$d / %2$d</string>
+    <string name="img_err_read">この画像を読み込めませんでした</string>
+    <string name="img_err_too_big">画像がこの端末には大きすぎます</string>
+    <string name="img_err_write">画像を書き込めませんでした</string>
+    <string name="img_exif_note">新しい画像には、位置情報やカメラ情報などの非表示の情報は残りません。</string>
+</resources>

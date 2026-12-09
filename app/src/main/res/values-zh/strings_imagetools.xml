@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_compress">压缩图片</string>
+    <string name="img_compress_desc">选择画质来减小照片体积</string>
+    <string name="img_resize">调整图片大小</string>
+    <string name="img_resize_desc">按百分比、长边或精确尺寸更改大小</string>
+    <string name="img_rotate">旋转和翻转</string>
+    <string name="img_rotate_desc">旋转或镜像你的图片</string>
+    <string name="img_adjust">调整图片</string>
+    <string name="img_adjust_desc">亮度、对比度、饱和度和黑白</string>
+    <string name="img_pick">选择图片</string>
+    <string name="img_count">已选择图片：%1$d 张</string>
+    <string name="img_truncated">只会使用前 %1$d 张图片</string>
+    <string name="img_original_size">原图：%1$d × %2$d px</string>
+    <string name="img_quality">质量：%1$d %%</string>
+    <string name="img_quality_note">PNG 不会损失画质：压缩效果只在 JPG 和 WebP 中体现。</string>
+    <string name="img_format">输出格式</string>
+    <string name="img_format_original">原格式</string>
+    <string name="img_mode_percent">百分比</string>
+    <string name="img_mode_side">长边</string>
+    <string name="img_mode_exact">尺寸</string>
+    <string name="img_percent">大小：%1$d %%</string>
+    <string name="img_max_side">长边 (px)</string>
+    <string name="img_width">宽度 (px)</string>
+    <string name="img_height">高度 (px)</string>
+    <string name="img_keep_ratio">保持比例</string>
+    <string name="img_final_size">结果将为 %1$d × %2$d px</string>
+    <string name="img_rotate_left">向左旋转</string>
+    <string name="img_rotate_right">向右旋转</string>
+    <string name="img_flip_h">水平翻转</string>
+    <string name="img_flip_v">垂直翻转</string>
+    <string name="img_reset">重置</string>
+    <string name="img_brightness">亮度</string>
+    <string name="img_contrast">对比度</string>
+    <string name="img_saturation">饱和度</string>
+    <string name="img_grayscale">黑白</string>
+    <string name="img_working">正在处理 %1$d / %2$d…</string>
+    <string name="img_cancel">取消</string>
+    <string name="img_results">结果</string>
+    <string name="img_saved_summary">已保存到“下载”：%1$d / %2$d</string>
+    <string name="img_err_read">无法读取这张图片</string>
+    <string name="img_err_too_big">图片太大，此设备无法处理</string>
+    <string name="img_err_write">无法写入图片</string>
+    <string name="img_exif_note">新图片不会保留隐藏信息（位置、相机）。</string>
+</resources>

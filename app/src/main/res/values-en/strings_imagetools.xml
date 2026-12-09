@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_compress">Compress image</string>
+    <string name="img_compress_desc">Reduce photo size by choosing the quality</string>
+    <string name="img_resize">Resize image</string>
+    <string name="img_resize_desc">Change the size by percentage, longest side or exact dimensions</string>
+    <string name="img_rotate">Rotate and flip</string>
+    <string name="img_rotate_desc">Rotate or mirror your images</string>
+    <string name="img_adjust">Adjust image</string>
+    <string name="img_adjust_desc">Brightness, contrast, saturation and black and white</string>
+    <string name="img_pick">Choose images</string>
+    <string name="img_count">Images chosen: %1$d</string>
+    <string name="img_truncated">Only the first %1$d images will be used</string>
+    <string name="img_original_size">Original: %1$d × %2$d px</string>
+    <string name="img_quality">Quality: %1$d %%</string>
+    <string name="img_quality_note">PNG keeps full quality: compression only shows in JPG and WebP.</string>
+    <string name="img_format">Output format</string>
+    <string name="img_format_original">Original</string>
+    <string name="img_mode_percent">Percentage</string>
+    <string name="img_mode_side">Longest side</string>
+    <string name="img_mode_exact">Dimensions</string>
+    <string name="img_percent">Size: %1$d %%</string>
+    <string name="img_max_side">Longest side (px)</string>
+    <string name="img_width">Width (px)</string>
+    <string name="img_height">Height (px)</string>
+    <string name="img_keep_ratio">Keep proportions</string>
+    <string name="img_final_size">It will be %1$d × %2$d px</string>
+    <string name="img_rotate_left">Rotate left</string>
+    <string name="img_rotate_right">Rotate right</string>
+    <string name="img_flip_h">Flip horizontally</string>
+    <string name="img_flip_v">Flip vertically</string>
+    <string name="img_reset">Reset</string>
+    <string name="img_brightness">Brightness</string>
+    <string name="img_contrast">Contrast</string>
+    <string name="img_saturation">Saturation</string>
+    <string name="img_grayscale">Black and white</string>
+    <string name="img_working">Processing %1$d of %2$d…</string>
+    <string name="img_cancel">Cancel</string>
+    <string name="img_results">Result</string>
+    <string name="img_saved_summary">Saved to Downloads: %1$d of %2$d</string>
+    <string name="img_err_read">This image could not be read</string>
+    <string name="img_err_too_big">The image is too large for this device</string>
+    <string name="img_err_write">The image could not be written</string>
+    <string name="img_exif_note">New images do not keep hidden information (location, camera).</string>
+</resources>

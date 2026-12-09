@@ -11,10 +11,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.Compress
 import androidx.compose.material.icons.rounded.DriveFileRenameOutline
 import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.Password
+import androidx.compose.material.icons.rounded.PhotoSizeSelectLarge
+import androidx.compose.material.icons.rounded.RotateRight
 import androidx.compose.material.icons.rounded.TextFields
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -38,6 +42,7 @@ import com.docsmart.core.ui.theme.ColorPowerPoint
 import com.docsmart.core.ui.theme.InfoCyan
 import com.docsmart.core.ui.theme.accentBorder
 import com.docsmart.core.ui.theme.accentShadow
+import com.docsmart.features.imagetools.presentation.ImageTool
 
 @Composable
 fun UtilitiesMenuScreen(
@@ -47,6 +52,7 @@ fun UtilitiesMenuScreen(
     onPassword: () -> Unit = {},
     onCounter: () -> Unit = {},
     onRename: () -> Unit = {},
+    onImageTool: (ImageTool) -> Unit = {},
 ) {
     UtilityScaffold(
         title = stringResource(R.string.util_title),
@@ -76,6 +82,30 @@ fun UtilitiesMenuScreen(
             ColorImage,
             onRename,
         )
+        UtilityMenuCard(
+            Icons.Rounded.Compress,
+            R.string.img_compress,
+            R.string.img_compress_desc,
+            ColorImage,
+        ) { onImageTool(ImageTool.COMPRESS) }
+        UtilityMenuCard(
+            Icons.Rounded.PhotoSizeSelectLarge,
+            R.string.img_resize,
+            R.string.img_resize_desc,
+            ColorImage,
+        ) { onImageTool(ImageTool.RESIZE) }
+        UtilityMenuCard(
+            Icons.Rounded.RotateRight,
+            R.string.img_rotate,
+            R.string.img_rotate_desc,
+            ColorImage,
+        ) { onImageTool(ImageTool.ROTATE) }
+        UtilityMenuCard(
+            Icons.Rounded.Tune,
+            R.string.img_adjust,
+            R.string.img_adjust_desc,
+            ColorImage,
+        ) { onImageTool(ImageTool.ADJUST) }
     }
 }
 

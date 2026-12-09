@@ -51,7 +51,7 @@
   "estado": "SI",
   "esfuerzo": "",
   "enfoque": "",
-  "nota": "La web también edita el texto que ya tiene el PDF y la app solo agrega texto (W-140)"
+  "nota": "La app también busca y reemplaza texto existente (EditTextPdfUseCase); revisar fidelidad frente a la web (W-140)"
  },
  {
   "key": "pdf/firmar",
@@ -138,19 +138,19 @@
   "key": "hash/calcular",
   "nombre": "Hash e integridad",
   "categoria": "Seguridad",
-  "estado": "NO",
+  "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "`MessageDigest` (SHA-256, SHA-1, MD5)"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades, commit 78e6970); sin probar en teléfono"
  },
  {
   "key": "texto/contrasena",
   "nombre": "Generador de contraseñas",
   "categoria": "Seguridad",
-  "estado": "NO",
+  "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "`SecureRandom`"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades, commit 78e6970); sin probar en teléfono"
  },
  {
   "key": "documentos/cv",
@@ -366,7 +366,7 @@
   "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "Mismo algoritmo de columnas que la web; 1 prueba falla (rama `claude/paridad-excel-hash`)"
+  "nota": "Mismo algoritmo de columnas que la web; pruebas verdes en `claude/app-paridad`; sin probar en teléfono"
  },
  {
   "key": "convertir/word-pdf",
@@ -426,19 +426,19 @@
   "key": "imagen/comprimir",
   "nombre": "Comprimir imagen",
   "categoria": "Imagen",
-  "estado": "NO",
+  "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "`Bitmap` y `Canvas`; por lotes"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > imagen); sin probar en teléfono"
  },
  {
   "key": "imagen/redimensionar",
   "nombre": "Redimensionar",
   "categoria": "Imagen",
-  "estado": "NO",
+  "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": ""
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > imagen); sin probar en teléfono"
  },
  {
   "key": "imagen/recortar",
@@ -453,10 +453,10 @@
   "key": "imagen/rotar",
   "nombre": "Rotar y voltear",
   "categoria": "Imagen",
-  "estado": "NO",
+  "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": ""
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > imagen); sin probar en teléfono"
  },
  {
   "key": "imagen/fondo",
@@ -489,10 +489,10 @@
   "key": "imagen/ajustar",
   "nombre": "Ajustar imagen",
   "categoria": "Imagen",
-  "estado": "NO",
+  "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "`ColorMatrix`: brillo, contraste, saturación, blanco y negro, enderezar"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > imagen); sin probar en teléfono"
  },
  {
   "key": "multimedia/audio",
@@ -588,10 +588,10 @@
   "key": "archivos/renombrar",
   "nombre": "Renombrar archivos",
   "categoria": "Archivos",
-  "estado": "NO",
+  "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "Lógica pura ya escrita en la web (`renameBatch.ts`), portar a Kotlin"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades, commit 78e6970); sin probar en teléfono"
  },
  {
   "key": "qr/crear",
@@ -615,10 +615,10 @@
   "key": "texto/contar",
   "nombre": "Contador de palabras",
   "categoria": "Texto",
-  "estado": "NO",
+  "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": ""
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades, commit 78e6970); sin probar en teléfono"
  },
  {
   "key": "texto/comparar",

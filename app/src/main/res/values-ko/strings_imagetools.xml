@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_compress">이미지 압축</string>
+    <string name="img_compress_desc">품질을 선택해 사진 용량을 줄입니다</string>
+    <string name="img_resize">이미지 크기 조절</string>
+    <string name="img_resize_desc">비율, 긴 변 또는 정확한 크기로 변경합니다</string>
+    <string name="img_rotate">회전 및 뒤집기</string>
+    <string name="img_rotate_desc">이미지를 회전하거나 반전합니다</string>
+    <string name="img_adjust">이미지 조정</string>
+    <string name="img_adjust_desc">밝기, 대비, 채도, 흑백</string>
+    <string name="img_pick">이미지 선택</string>
+    <string name="img_count">선택한 이미지: %1$d개</string>
+    <string name="img_truncated">처음 %1$d개의 이미지만 사용됩니다</string>
+    <string name="img_original_size">원본: %1$d × %2$d px</string>
+    <string name="img_quality">품질: %1$d %%</string>
+    <string name="img_quality_note">PNG는 화질이 떨어지지 않습니다. 압축 효과는 JPG와 WebP에서만 나타납니다.</string>
+    <string name="img_format">출력 형식</string>
+    <string name="img_format_original">원본</string>
+    <string name="img_mode_percent">비율</string>
+    <string name="img_mode_side">긴 변</string>
+    <string name="img_mode_exact">크기 지정</string>
+    <string name="img_percent">크기: %1$d %%</string>
+    <string name="img_max_side">긴 변 (px)</string>
+    <string name="img_width">너비 (px)</string>
+    <string name="img_height">높이 (px)</string>
+    <string name="img_keep_ratio">비율 유지</string>
+    <string name="img_final_size">변경 후: %1$d × %2$d px</string>
+    <string name="img_rotate_left">왼쪽으로 회전</string>
+    <string name="img_rotate_right">오른쪽으로 회전</string>
+    <string name="img_flip_h">좌우 반전</string>
+    <string name="img_flip_v">상하 반전</string>
+    <string name="img_reset">초기화</string>
+    <string name="img_brightness">밝기</string>
+    <string name="img_contrast">대비</string>
+    <string name="img_saturation">채도</string>
+    <string name="img_grayscale">흑백</string>
+    <string name="img_working">처리 중 %1$d / %2$d…</string>
+    <string name="img_cancel">취소</string>
+    <string name="img_results">결과</string>
+    <string name="img_saved_summary">다운로드에 저장됨: %1$d / %2$d</string>
+    <string name="img_err_read">이 이미지를 읽을 수 없습니다</string>
+    <string name="img_err_too_big">이미지가 이 기기에서 처리하기에는 너무 큽니다</string>
+    <string name="img_err_write">이미지를 저장할 수 없습니다</string>
+    <string name="img_exif_note">새 이미지에는 숨겨진 정보(위치, 카메라)가 남지 않습니다.</string>
+</resources>

@@ -39,6 +39,10 @@ class NavigationLogicTest {
             NavRoutes.UtilityPassword.route,
             NavRoutes.UtilityCounter.route,
             NavRoutes.UtilityRename.route,
+            NavRoutes.ImageCompress.route,
+            NavRoutes.ImageResize.route,
+            NavRoutes.ImageRotate.route,
+            NavRoutes.ImageAdjust.route,
         )
 
     @Test

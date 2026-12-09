@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_compress">Compresser une image</string>
+    <string name="img_compress_desc">Réduisez le poids de vos photos en choisissant la qualité</string>
+    <string name="img_resize">Redimensionner une image</string>
+    <string name="img_resize_desc">Changez la taille par pourcentage, plus grand côté ou dimensions exactes</string>
+    <string name="img_rotate">Pivoter et retourner</string>
+    <string name="img_rotate_desc">Faites pivoter ou inversez vos images</string>
+    <string name="img_adjust">Ajuster l’image</string>
+    <string name="img_adjust_desc">Luminosité, contraste, saturation et noir et blanc</string>
+    <string name="img_pick">Choisir des images</string>
+    <string name="img_count">Images choisies : %1$d</string>
+    <string name="img_truncated">Seules les %1$d premières images seront utilisées</string>
+    <string name="img_original_size">Original : %1$d × %2$d px</string>
+    <string name="img_quality">Qualité : %1$d %%</string>
+    <string name="img_quality_note">Le PNG ne perd pas en qualité : la compression ne se voit qu’en JPG et WebP.</string>
+    <string name="img_format">Format de sortie</string>
+    <string name="img_format_original">Original</string>
+    <string name="img_mode_percent">Pourcentage</string>
+    <string name="img_mode_side">Plus grand côté</string>
+    <string name="img_mode_exact">Dimensions</string>
+    <string name="img_percent">Taille : %1$d %%</string>
+    <string name="img_max_side">Plus grand côté (px)</string>
+    <string name="img_width">Largeur (px)</string>
+    <string name="img_height">Hauteur (px)</string>
+    <string name="img_keep_ratio">Conserver les proportions</string>
+    <string name="img_final_size">Résultat : %1$d × %2$d px</string>
+    <string name="img_rotate_left">Pivoter à gauche</string>
+    <string name="img_rotate_right">Pivoter à droite</string>
+    <string name="img_flip_h">Retourner horizontalement</string>
+    <string name="img_flip_v">Retourner verticalement</string>
+    <string name="img_reset">Réinitialiser</string>
+    <string name="img_brightness">Luminosité</string>
+    <string name="img_contrast">Contraste</string>
+    <string name="img_saturation">Saturation</string>
+    <string name="img_grayscale">Noir et blanc</string>
+    <string name="img_working">Traitement %1$d sur %2$d…</string>
+    <string name="img_cancel">Annuler</string>
+    <string name="img_results">Résultat</string>
+    <string name="img_saved_summary">Enregistrées dans Téléchargements : %1$d sur %2$d</string>
+    <string name="img_err_read">Impossible de lire cette image</string>
+    <string name="img_err_too_big">L’image est trop grande pour cet appareil</string>
+    <string name="img_err_write">Impossible d’écrire l’image</string>
+    <string name="img_exif_note">Les nouvelles images ne conservent pas les informations cachées (position, appareil photo).</string>
+</resources>

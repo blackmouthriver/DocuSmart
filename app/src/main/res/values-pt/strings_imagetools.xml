@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_compress">Comprimir imagem</string>
+    <string name="img_compress_desc">Reduza o tamanho das fotos escolhendo a qualidade</string>
+    <string name="img_resize">Redimensionar imagem</string>
+    <string name="img_resize_desc">Altere o tamanho por porcentagem, lado maior ou medidas exatas</string>
+    <string name="img_rotate">Girar e inverter</string>
+    <string name="img_rotate_desc">Gire ou espelhe suas imagens</string>
+    <string name="img_adjust">Ajustar imagem</string>
+    <string name="img_adjust_desc">Brilho, contraste, saturação e preto e branco</string>
+    <string name="img_pick">Escolher imagens</string>
+    <string name="img_count">Imagens escolhidas: %1$d</string>
+    <string name="img_truncated">Somente as primeiras %1$d imagens serão usadas</string>
+    <string name="img_original_size">Original: %1$d × %2$d px</string>
+    <string name="img_quality">Qualidade: %1$d %%</string>
+    <string name="img_quality_note">O PNG não perde qualidade: a compressão só aparece em JPG e WebP.</string>
+    <string name="img_format">Formato de saída</string>
+    <string name="img_format_original">Original</string>
+    <string name="img_mode_percent">Porcentagem</string>
+    <string name="img_mode_side">Lado maior</string>
+    <string name="img_mode_exact">Medidas</string>
+    <string name="img_percent">Tamanho: %1$d %%</string>
+    <string name="img_max_side">Lado maior (px)</string>
+    <string name="img_width">Largura (px)</string>
+    <string name="img_height">Altura (px)</string>
+    <string name="img_keep_ratio">Manter proporção</string>
+    <string name="img_final_size">Ficará com %1$d × %2$d px</string>
+    <string name="img_rotate_left">Girar à esquerda</string>
+    <string name="img_rotate_right">Girar à direita</string>
+    <string name="img_flip_h">Inverter na horizontal</string>
+    <string name="img_flip_v">Inverter na vertical</string>
+    <string name="img_reset">Redefinir</string>
+    <string name="img_brightness">Brilho</string>
+    <string name="img_contrast">Contraste</string>
+    <string name="img_saturation">Saturação</string>
+    <string name="img_grayscale">Preto e branco</string>
+    <string name="img_working">Processando %1$d de %2$d…</string>
+    <string name="img_cancel">Cancelar</string>
+    <string name="img_results">Resultado</string>
+    <string name="img_saved_summary">Salvas em Downloads: %1$d de %2$d</string>
+    <string name="img_err_read">Não foi possível ler esta imagem</string>
+    <string name="img_err_too_big">A imagem é grande demais para este dispositivo</string>
+    <string name="img_err_write">Não foi possível gravar a imagem</string>
+    <string name="img_exif_note">As imagens novas não mantêm informações ocultas (localização, câmera).</string>
+</resources>

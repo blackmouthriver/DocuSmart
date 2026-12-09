@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_compress">Comprimeix la imatge</string>
+    <string name="img_compress_desc">Redueix el pes de les fotos triant la qualitat</string>
+    <string name="img_resize">Redimensiona la imatge</string>
+    <string name="img_resize_desc">Canvia la mida per percentatge, costat més llarg o mesures exactes</string>
+    <string name="img_rotate">Gira i volteja</string>
+    <string name="img_rotate_desc">Gira o reflecteix les imatges</string>
+    <string name="img_adjust">Ajusta la imatge</string>
+    <string name="img_adjust_desc">Brillantor, contrast, saturació i blanc i negre</string>
+    <string name="img_pick">Tria imatges</string>
+    <string name="img_count">Imatges triades: %1$d</string>
+    <string name="img_truncated">Només s’usaran les primeres %1$d imatges</string>
+    <string name="img_original_size">Original: %1$d × %2$d px</string>
+    <string name="img_quality">Qualitat: %1$d %%</string>
+    <string name="img_quality_note">El PNG no perd qualitat: la compressió només es nota en JPG i WebP.</string>
+    <string name="img_format">Format de sortida</string>
+    <string name="img_format_original">Original</string>
+    <string name="img_mode_percent">Percentatge</string>
+    <string name="img_mode_side">Costat més llarg</string>
+    <string name="img_mode_exact">Mesures</string>
+    <string name="img_percent">Mida: %1$d %%</string>
+    <string name="img_max_side">Costat més llarg (px)</string>
+    <string name="img_width">Amplada (px)</string>
+    <string name="img_height">Alçada (px)</string>
+    <string name="img_keep_ratio">Mantén la proporció</string>
+    <string name="img_final_size">Quedarà en %1$d × %2$d px</string>
+    <string name="img_rotate_left">Gira a l’esquerra</string>
+    <string name="img_rotate_right">Gira a la dreta</string>
+    <string name="img_flip_h">Volteja horitzontalment</string>
+    <string name="img_flip_v">Volteja verticalment</string>
+    <string name="img_reset">Restableix</string>
+    <string name="img_brightness">Brillantor</string>
+    <string name="img_contrast">Contrast</string>
+    <string name="img_saturation">Saturació</string>
+    <string name="img_grayscale">Blanc i negre</string>
+    <string name="img_working">Processant %1$d de %2$d…</string>
+    <string name="img_cancel">Cancel·la</string>
+    <string name="img_results">Resultat</string>
+    <string name="img_saved_summary">Desades a Baixades: %1$d de %2$d</string>
+    <string name="img_err_read">No s’ha pogut llegir aquesta imatge</string>
+    <string name="img_err_too_big">La imatge és massa gran per a aquest dispositiu</string>
+    <string name="img_err_write">No s’ha pogut escriure la imatge</string>
+    <string name="img_exif_note">Les imatges noves no conserven la informació oculta (ubicació, càmera).</string>
+</resources>

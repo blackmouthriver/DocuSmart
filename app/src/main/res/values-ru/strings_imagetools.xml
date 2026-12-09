@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_compress">Сжатие изображения</string>
+    <string name="img_compress_desc">Уменьшите размер фото, выбрав качество</string>
+    <string name="img_resize">Изменение размера</string>
+    <string name="img_resize_desc">Измените размер в процентах, по длинной стороне или точными размерами</string>
+    <string name="img_rotate">Поворот и отражение</string>
+    <string name="img_rotate_desc">Поворачивайте или отражайте изображения</string>
+    <string name="img_adjust">Настройка изображения</string>
+    <string name="img_adjust_desc">Яркость, контраст, насыщенность и чёрно-белый режим</string>
+    <string name="img_pick">Выбрать изображения</string>
+    <string name="img_count">Выбрано изображений: %1$d</string>
+    <string name="img_truncated">Будут использованы только первые %1$d изображений</string>
+    <string name="img_original_size">Оригинал: %1$d × %2$d px</string>
+    <string name="img_quality">Качество: %1$d %%</string>
+    <string name="img_quality_note">PNG не теряет качество: сжатие заметно только в JPG и WebP.</string>
+    <string name="img_format">Формат результата</string>
+    <string name="img_format_original">Как в оригинале</string>
+    <string name="img_mode_percent">Проценты</string>
+    <string name="img_mode_side">Длинная сторона</string>
+    <string name="img_mode_exact">Размеры</string>
+    <string name="img_percent">Размер: %1$d %%</string>
+    <string name="img_max_side">Длинная сторона (px)</string>
+    <string name="img_width">Ширина (px)</string>
+    <string name="img_height">Высота (px)</string>
+    <string name="img_keep_ratio">Сохранять пропорции</string>
+    <string name="img_final_size">Получится %1$d × %2$d px</string>
+    <string name="img_rotate_left">Повернуть влево</string>
+    <string name="img_rotate_right">Повернуть вправо</string>
+    <string name="img_flip_h">Отразить по горизонтали</string>
+    <string name="img_flip_v">Отразить по вертикали</string>
+    <string name="img_reset">Сбросить</string>
+    <string name="img_brightness">Яркость</string>
+    <string name="img_contrast">Контраст</string>
+    <string name="img_saturation">Насыщенность</string>
+    <string name="img_grayscale">Чёрно-белое</string>
+    <string name="img_working">Обработка %1$d из %2$d…</string>
+    <string name="img_cancel">Отмена</string>
+    <string name="img_results">Результат</string>
+    <string name="img_saved_summary">Сохранено в «Загрузки»: %1$d из %2$d</string>
+    <string name="img_err_read">Не удалось прочитать это изображение</string>
+    <string name="img_err_too_big">Изображение слишком большое для этого устройства</string>
+    <string name="img_err_write">Не удалось записать изображение</string>
+    <string name="img_exif_note">Новые изображения не сохраняют скрытые данные (местоположение, камера).</string>
+</resources>
