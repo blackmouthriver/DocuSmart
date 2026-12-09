@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="converter_error_read_csv">Die CSV-Datei konnte nicht gelesen werden</string>
+    <string name="converter_error_empty_csv">Die CSV-Datei ist leer</string>
+    <string name="converter_error_csv_too_large">Die CSV-Datei ist zu groß (maximal %1$d MB)</string>
+    <string name="converter_error_csv_too_many_rows">Die CSV-Datei hat zu viele Zeilen für ein Excel-Blatt (maximal %1$d)</string>
+    <string name="converter_excel_sheet_default">Tabelle1</string>
+</resources>

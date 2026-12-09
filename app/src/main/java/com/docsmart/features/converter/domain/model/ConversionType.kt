@@ -123,6 +123,13 @@ enum class ConversionType(
         outputExtension = "html",
     ),
 
+    CSV_TO_EXCEL(
+        fromFormat = "CSV",
+        toFormat = "Excel",
+        fromExtensions = listOf("csv", "tsv", "txt"),
+        outputExtension = "xlsx",
+    ),
+
     // ── PowerPoint ────────────────────────────────────
     PPT_TO_PDF(
         fromFormat = "PowerPoint",

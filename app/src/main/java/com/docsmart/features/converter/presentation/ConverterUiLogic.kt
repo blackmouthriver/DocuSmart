@@ -63,6 +63,7 @@ internal fun ConversionType.getCategoryForUi(): String =
         ConversionType.EXCEL_TO_PDF,
         ConversionType.EXCEL_TO_CSV,
         ConversionType.EXCEL_TO_HTML,
+        ConversionType.CSV_TO_EXCEL,
         -> "Excel"
         ConversionType.PPT_TO_PDF,
         ConversionType.PPT_TO_TXT,
@@ -100,6 +101,9 @@ internal fun getMimeForType(type: ConversionType): String =
         ConversionType.EXCEL_TO_PDF,
         ConversionType.EXCEL_TO_CSV,
         ConversionType.EXCEL_TO_HTML,
+        // Un .csv llega con MIME text/csv, text/comma-separated-values, application/vnd.ms-excel o
+        // octet-stream segun el proveedor: con un filtro de tipo muchos no se podrian elegir.
+        ConversionType.CSV_TO_EXCEL,
         -> "*/*"
         ConversionType.PPT_TO_PDF,
         ConversionType.PPT_TO_TXT,

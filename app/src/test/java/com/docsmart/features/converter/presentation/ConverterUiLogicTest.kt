@@ -72,10 +72,12 @@ class ConverterUiLogicTest {
 
     @Test
     fun `la categoria coincide con el formato de origen de cada tipo`() {
-        // fromFormat es "Imagen"/"PDF"/"Word"/"Excel"/"PowerPoint" para todos los tipos.
-        ConversionType.entries.forEach { type ->
+        // fromFormat es "Imagen"/"PDF"/"Word"/"Excel"/"PowerPoint" para todos los tipos, salvo CSV a Excel:
+        // no hay seccion "CSV", asi que se agrupa con las conversiones de Excel.
+        ConversionType.entries.filter { it != ConversionType.CSV_TO_EXCEL }.forEach { type ->
             type.getCategoryForUi() shouldBe type.fromFormat
         }
+        ConversionType.CSV_TO_EXCEL.getCategoryForUi() shouldBe "Excel"
     }
 
     @Test

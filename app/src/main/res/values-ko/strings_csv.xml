@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="converter_error_read_csv">CSV 파일을 읽을 수 없습니다</string>
+    <string name="converter_error_empty_csv">CSV 파일이 비어 있습니다</string>
+    <string name="converter_error_csv_too_large">CSV 파일이 너무 큽니다 (최대 %1$d MB)</string>
+    <string name="converter_error_csv_too_many_rows">CSV 파일의 행이 Excel 시트에 비해 너무 많습니다 (최대 %1$d행)</string>
+    <string name="converter_excel_sheet_default">Sheet1</string>
+</resources>

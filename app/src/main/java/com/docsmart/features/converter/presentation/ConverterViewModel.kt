@@ -71,6 +71,7 @@ class ConverterViewModel
         private val wordToHtml: WordToHtmlUseCase,
         private val excelToPdf: ExcelToPdfUseCase,
         private val excelToCsv: ExcelToCsvUseCase,
+        private val csvToExcel: CsvToExcelUseCase,
         private val excelToHtml: ExcelToHtmlUseCase,
         private val pptToPdf: PptToPdfUseCase,
         private val pptToText: PptToTextUseCase,
@@ -394,6 +395,7 @@ class ConverterViewModel
                 ConversionType.WORD_TO_HTML -> wordToHtml(uri, fileName)
                 ConversionType.EXCEL_TO_PDF -> excelToPdf(uri, fileName)
                 ConversionType.EXCEL_TO_CSV -> excelToCsv(uri, fileName)
+                ConversionType.CSV_TO_EXCEL -> csvToExcel(uri, fileName)
                 ConversionType.EXCEL_TO_HTML -> excelToHtml(uri, fileName)
                 ConversionType.PPT_TO_PDF -> pptToPdf(uri, fileName)
                 ConversionType.PPT_TO_TXT -> pptToText(uri, fileName)

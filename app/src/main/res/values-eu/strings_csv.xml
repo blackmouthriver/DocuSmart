@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="converter_error_read_csv">Ezin izan da CSV fitxategia irakurri</string>
+    <string name="converter_error_empty_csv">CSV fitxategia hutsik dago</string>
+    <string name="converter_error_csv_too_large">CSV fitxategia handiegia da (gehienez %1$d MB)</string>
+    <string name="converter_error_csv_too_many_rows">CSV fitxategiak lerro gehiegi ditu Excel orri baterako (gehienez %1$d)</string>
+    <string name="converter_excel_sheet_default">Orria1</string>
+</resources>

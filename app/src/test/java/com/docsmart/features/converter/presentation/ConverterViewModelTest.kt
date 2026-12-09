@@ -100,6 +100,7 @@ class ConverterViewModelTest {
                 wordToHtml = mockk(),
                 excelToPdf = mockk(),
                 excelToCsv = mockk(),
+                csvToExcel = mockk(),
                 excelToHtml = mockk(),
                 pptToPdf = mockk(),
                 pptToText = mockk(),

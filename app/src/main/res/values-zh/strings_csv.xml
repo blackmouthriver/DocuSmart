@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="converter_error_read_csv">无法读取 CSV 文件</string>
+    <string name="converter_error_empty_csv">CSV 文件为空</string>
+    <string name="converter_error_csv_too_large">CSV 文件太大（最大 %1$d MB）</string>
+    <string name="converter_error_csv_too_many_rows">CSV 文件的行数超过 Excel 工作表的上限（最多 %1$d 行）</string>
+    <string name="converter_excel_sheet_default">Sheet1</string>
+</resources>

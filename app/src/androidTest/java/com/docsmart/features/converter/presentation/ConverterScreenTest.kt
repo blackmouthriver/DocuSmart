@@ -89,6 +89,7 @@ class ConverterScreenTest {
             wordToHtml = mockk(relaxed = true),
             excelToPdf = mockk(relaxed = true),
             excelToCsv = mockk(relaxed = true),
+            csvToExcel = mockk(relaxed = true),
             excelToHtml = mockk(relaxed = true),
             pptToPdf = mockk(relaxed = true),
             pptToText = mockk(relaxed = true),

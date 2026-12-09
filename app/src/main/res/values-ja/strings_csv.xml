@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="converter_error_read_csv">CSV ファイルを読み込めませんでした</string>
+    <string name="converter_error_empty_csv">CSV ファイルが空です</string>
+    <string name="converter_error_csv_too_large">CSV ファイルが大きすぎます (最大 %1$d MB)</string>
+    <string name="converter_error_csv_too_many_rows">CSV ファイルの行数が Excel のシートの上限を超えています (最大 %1$d 行)</string>
+    <string name="converter_excel_sheet_default">Sheet1</string>
+</resources>
