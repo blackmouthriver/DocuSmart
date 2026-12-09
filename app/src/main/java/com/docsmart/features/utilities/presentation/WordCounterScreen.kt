@@ -31,6 +31,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.docsmart.R
 import com.docsmart.core.ui.theme.ErrorRed
+import com.docsmart.features.utilities.domain.Readability
+import com.docsmart.features.utilities.domain.ReadabilityTool
+import com.docsmart.features.utilities.domain.ReadingLevel
 import com.docsmart.features.utilities.domain.TextCounter
 import com.docsmart.features.utilities.domain.TextStats
 import com.docsmart.features.utilities.domain.WordCount
@@ -61,6 +64,7 @@ private val CHAR_LIMITS =
 private data class CounterResult(
     val stats: TextStats,
     val top: List<WordCount>,
+    val readability: Readability?,
 )
 
 @Composable
@@ -71,7 +75,7 @@ fun WordCounterScreen(
     val context = LocalContext.current
     val locale: Locale = LocalConfiguration.current.locales[0]
     var text by rememberSaveable { mutableStateOf("") }
-    val result by produceState(CounterResult(TextCounter.stats("", locale), emptyList()), text, locale) {
+    val result by produceState(CounterResult(TextCounter.stats("", locale), emptyList(), null), text, locale) {
         // Con textos largos no se recalcula en cada tecla: se espera un instante y se hace fuera del hilo principal.
         delay(DEBOUNCE_MS)
         value =
@@ -79,6 +83,7 @@ fun WordCounterScreen(
                 CounterResult(
                     TextCounter.stats(text, locale),
                     TextCounter.topWords(text, locale, minLength = TextCounter.minWordLength(locale.language)),
+                    ReadabilityTool.readability(text, locale.language),
                 )
             }
     }
@@ -106,6 +111,7 @@ fun WordCounterScreen(
         }
         StatsCard(result.stats)
         if (result.top.isNotEmpty()) TopWordsCard(result.top)
+        if (text.isNotEmpty()) ReadabilityCard(result.readability, locale.language)
         if (text.isNotEmpty()) LimitsCard(result.stats.characters)
     }
 }
@@ -189,6 +195,55 @@ private fun TopWordsCard(top: List<WordCount>) {
         }
     }
 }
+
+private fun ReadingLevel.labelRes(): Int =
+    when (this) {
+        ReadingLevel.VERY_EASY -> R.string.wc_level_very_easy
+        ReadingLevel.EASY -> R.string.wc_level_easy
+        ReadingLevel.FAIRLY_EASY -> R.string.wc_level_fairly_easy
+        ReadingLevel.STANDARD -> R.string.wc_level_standard
+        ReadingLevel.FAIRLY_HARD -> R.string.wc_level_fairly_hard
+        ReadingLevel.HARD -> R.string.wc_level_hard
+        ReadingLevel.VERY_HARD -> R.string.wc_level_very_hard
+    }
+
+/** Nivel de lectura: solo en los idiomas con fórmula; pide un mínimo de palabras para dar un resultado. */
+@Composable
+private fun ReadabilityCard(
+    readability: Readability?,
+    language: String,
+) {
+    if (!ReadabilityTool.hasFormula(language)) return
+    UtilityCard {
+        SectionTitle(R.string.wc_reading_level)
+        if (readability == null) {
+            Text(
+                text = stringResource(R.string.wc_readability_short, ReadabilityTool.MIN_WORDS),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            Text(
+                text =
+                    stringResource(
+                        R.string.wc_readability_result,
+                        readability.score,
+                        stringResource(readability.level.labelRes()),
+                    ),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+            LinearProgressIndicator(progress = { readability.score / MAX_SCORE }, modifier = Modifier.fillMaxWidth())
+            Text(
+                text = stringResource(R.string.wc_readability_formula, readability.formula),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+private const val MAX_SCORE = 100f
 
 @Composable
 private fun LimitsCard(characters: Int) {

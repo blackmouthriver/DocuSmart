@@ -167,7 +167,7 @@ object TextCounter {
         return out
     }
 
-    private fun sentenceCount(
+    internal fun sentenceCount(
         text: String,
         locale: Locale,
     ): Int {

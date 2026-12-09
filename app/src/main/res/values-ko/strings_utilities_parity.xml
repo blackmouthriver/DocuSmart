@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pw_mode_password">비밀번호</string>
+    <string name="pw_mode_phrase">문구</string>
+    <string name="pw_words">단어 수: %1$d</string>
+    <string name="pw_separator">구분 기호</string>
+    <string name="pw_sep_space">공백</string>
+    <string name="pw_capitalize">첫 글자 대문자</string>
+    <string name="pw_add_number">숫자 하나 추가</string>
+    <string name="wc_reading_level">읽기 난이도</string>
+    <string name="wc_level_very_easy">매우 쉬움</string>
+    <string name="wc_level_easy">쉬움</string>
+    <string name="wc_level_fairly_easy">다소 쉬움</string>
+    <string name="wc_level_standard">보통</string>
+    <string name="wc_level_fairly_hard">다소 어려움</string>
+    <string name="wc_level_hard">어려움</string>
+    <string name="wc_level_very_hard">매우 어려움</string>
+    <string name="wc_readability_result">100점 중 %1$d점 · %2$s</string>
+    <string name="wc_readability_formula">공식: %1$s</string>
+    <string name="wc_readability_short">읽기 난이도를 보려면 %1$d단어 이상 입력하세요</string>
+</resources>

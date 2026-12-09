@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pw_mode_password">Pasahitza</string>
+    <string name="pw_mode_phrase">Esaldia</string>
+    <string name="pw_words">Hitzak: %1$d</string>
+    <string name="pw_separator">Bereizlea</string>
+    <string name="pw_sep_space">Zuriunea</string>
+    <string name="pw_capitalize">Hitz bakoitzaren lehen letra larriz</string>
+    <string name="pw_add_number">Gehitu zifra bat</string>
+    <string name="wc_reading_level">Irakurketa-maila</string>
+    <string name="wc_level_very_easy">Oso erraza</string>
+    <string name="wc_level_easy">Erraza</string>
+    <string name="wc_level_fairly_easy">Nahiko erraza</string>
+    <string name="wc_level_standard">Normala</string>
+    <string name="wc_level_fairly_hard">Nahiko zaila</string>
+    <string name="wc_level_hard">Zaila</string>
+    <string name="wc_level_very_hard">Oso zaila</string>
+    <string name="wc_readability_result">100etik %1$d · %2$s</string>
+    <string name="wc_readability_formula">Formula: %1$s</string>
+    <string name="wc_readability_short">Idatzi gutxienez %1$d hitz irakurketa-maila ikusteko</string>
+</resources>

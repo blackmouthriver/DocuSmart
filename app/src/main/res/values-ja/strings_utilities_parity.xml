@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pw_mode_password">パスワード</string>
+    <string name="pw_mode_phrase">フレーズ</string>
+    <string name="pw_words">単語数: %1$d</string>
+    <string name="pw_separator">区切り文字</string>
+    <string name="pw_sep_space">スペース</string>
+    <string name="pw_capitalize">先頭を大文字にする</string>
+    <string name="pw_add_number">数字を1つ追加</string>
+    <string name="wc_reading_level">読みやすさ</string>
+    <string name="wc_level_very_easy">とても易しい</string>
+    <string name="wc_level_easy">易しい</string>
+    <string name="wc_level_fairly_easy">やや易しい</string>
+    <string name="wc_level_standard">標準</string>
+    <string name="wc_level_fairly_hard">やや難しい</string>
+    <string name="wc_level_hard">難しい</string>
+    <string name="wc_level_very_hard">とても難しい</string>
+    <string name="wc_readability_result">100点中 %1$d 点 · %2$s</string>
+    <string name="wc_readability_formula">計算式: %1$s</string>
+    <string name="wc_readability_short">読みやすさを表示するには %1$d 語以上入力してください</string>
+</resources>

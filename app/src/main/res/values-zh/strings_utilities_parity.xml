@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pw_mode_password">密码</string>
+    <string name="pw_mode_phrase">口令短语</string>
+    <string name="pw_words">单词数：%1$d</string>
+    <string name="pw_separator">分隔符</string>
+    <string name="pw_sep_space">空格</string>
+    <string name="pw_capitalize">每个单词首字母大写</string>
+    <string name="pw_add_number">添加一个数字</string>
+    <string name="wc_reading_level">阅读难度</string>
+    <string name="wc_level_very_easy">非常容易</string>
+    <string name="wc_level_easy">容易</string>
+    <string name="wc_level_fairly_easy">比较容易</string>
+    <string name="wc_level_standard">中等</string>
+    <string name="wc_level_fairly_hard">比较难</string>
+    <string name="wc_level_hard">难</string>
+    <string name="wc_level_very_hard">非常难</string>
+    <string name="wc_readability_result">%1$d 分（满分 100）· %2$s</string>
+    <string name="wc_readability_formula">公式：%1$s</string>
+    <string name="wc_readability_short">至少输入 %1$d 个词才能显示阅读难度</string>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pw_mode_password">Senha</string>
+    <string name="pw_mode_phrase">Frase</string>
+    <string name="pw_words">Palavras: %1$d</string>
+    <string name="pw_separator">Separador</string>
+    <string name="pw_sep_space">Espaço</string>
+    <string name="pw_capitalize">Primeira letra maiúscula</string>
+    <string name="pw_add_number">Adicionar um dígito</string>
+    <string name="wc_reading_level">Nível de leitura</string>
+    <string name="wc_level_very_easy">Muito fácil</string>
+    <string name="wc_level_easy">Fácil</string>
+    <string name="wc_level_fairly_easy">Bastante fácil</string>
+    <string name="wc_level_standard">Padrão</string>
+    <string name="wc_level_fairly_hard">Um pouco difícil</string>
+    <string name="wc_level_hard">Difícil</string>
+    <string name="wc_level_very_hard">Muito difícil</string>
+    <string name="wc_readability_result">%1$d de 100 · %2$s</string>
+    <string name="wc_readability_formula">Fórmula: %1$s</string>
+    <string name="wc_readability_short">Escreva pelo menos %1$d palavras para ver o nível de leitura</string>
+</resources>

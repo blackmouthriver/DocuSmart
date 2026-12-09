@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pw_mode_password">Пароль</string>
+    <string name="pw_mode_phrase">Фраза</string>
+    <string name="pw_words">Слов: %1$d</string>
+    <string name="pw_separator">Разделитель</string>
+    <string name="pw_sep_space">Пробел</string>
+    <string name="pw_capitalize">Заглавная буква в каждом слове</string>
+    <string name="pw_add_number">Добавить цифру</string>
+    <string name="wc_reading_level">Уровень чтения</string>
+    <string name="wc_level_very_easy">Очень легко</string>
+    <string name="wc_level_easy">Легко</string>
+    <string name="wc_level_fairly_easy">Довольно легко</string>
+    <string name="wc_level_standard">Средне</string>
+    <string name="wc_level_fairly_hard">Довольно сложно</string>
+    <string name="wc_level_hard">Сложно</string>
+    <string name="wc_level_very_hard">Очень сложно</string>
+    <string name="wc_readability_result">%1$d из 100 · %2$s</string>
+    <string name="wc_readability_formula">Формула: %1$s</string>
+    <string name="wc_readability_short">Напишите не менее %1$d слов, чтобы увидеть уровень чтения</string>
+</resources>

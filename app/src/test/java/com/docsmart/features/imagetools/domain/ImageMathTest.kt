@@ -122,7 +122,10 @@ class ImageMathTest {
 
     // --- giro y espejo: se compara contra transformar una cuadricula de verdad ---
 
-    private fun Grid.rotateRight(): Grid = (0 until first().size).map { c -> indices.reversed().map { r -> this[r][c] } }
+    private fun Grid.rotateRight(): Grid {
+        val columns = first().size
+        return (0 until columns).map { c -> indices.reversed().map { r -> this[r][c] } }
+    }
 
     private fun Grid.flipH(): Grid = map { it.reversed() }
 

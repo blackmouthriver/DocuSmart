@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pw_mode_password">Contrasenya</string>
+    <string name="pw_mode_phrase">Frase</string>
+    <string name="pw_words">Paraules: %1$d</string>
+    <string name="pw_separator">Separador</string>
+    <string name="pw_sep_space">Espai</string>
+    <string name="pw_capitalize">Primera lletra en majúscula</string>
+    <string name="pw_add_number">Afegeix una xifra</string>
+    <string name="wc_reading_level">Nivell de lectura</string>
+    <string name="wc_level_very_easy">Molt fàcil</string>
+    <string name="wc_level_easy">Fàcil</string>
+    <string name="wc_level_fairly_easy">Força fàcil</string>
+    <string name="wc_level_standard">Normal</string>
+    <string name="wc_level_fairly_hard">Una mica difícil</string>
+    <string name="wc_level_hard">Difícil</string>
+    <string name="wc_level_very_hard">Molt difícil</string>
+    <string name="wc_readability_result">%1$d de 100 · %2$s</string>
+    <string name="wc_readability_formula">Fórmula: %1$s</string>
+    <string name="wc_readability_short">Escriu almenys %1$d paraules per veure el nivell de lectura</string>
+</resources>
