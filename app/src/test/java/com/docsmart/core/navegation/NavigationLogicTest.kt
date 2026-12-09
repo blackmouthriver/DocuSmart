@@ -43,6 +43,7 @@ class NavigationLogicTest {
             NavRoutes.ImageResize.route,
             NavRoutes.ImageRotate.route,
             NavRoutes.ImageAdjust.route,
+            NavRoutes.ImageToText.route,
         )
 
     @Test

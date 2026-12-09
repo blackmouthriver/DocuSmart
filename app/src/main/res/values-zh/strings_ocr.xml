@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ocr_title">图片转文字 (OCR)</string>
+    <string name="ocr_desc">在设备上提取照片和截图中的文字</string>
+    <string name="ocr_working">正在识别 %1$d / %2$d…</string>
+    <string name="ocr_join_lines">合并每个段落的行</string>
+    <string name="ocr_result">识别出的文字</string>
+    <string name="ocr_none">图片中未找到文字</string>
+    <string name="ocr_failed">没有文字或无法读取的图片：%1$d</string>
+    <string name="ocr_latin_note">支持拉丁字母（英语、西班牙语、法语、德语、意大利语、葡萄牙语等）。暂不支持中文、日文、韩文和西里尔字母。</string>
+    <string name="ocr_save_txt">另存为 .txt</string>
+</resources>

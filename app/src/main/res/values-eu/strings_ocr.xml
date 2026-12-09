@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ocr_title">Irudia testu bihurtu (OCR)</string>
+    <string name="ocr_desc">Atera argazkien eta pantaila-argazkien testua zure gailuan</string>
+    <string name="ocr_working">Ezagutzen: %1$d / %2$d…</string>
+    <string name="ocr_join_lines">Elkartu paragrafo bakoitzaren lerroak</string>
+    <string name="ocr_result">Ezagututako testua</string>
+    <string name="ocr_none">Ez da testurik aurkitu irudietan</string>
+    <string name="ocr_failed">Testurik gabeko edo irakurri ezin izan diren irudiak: %1$d</string>
+    <string name="ocr_latin_note">Alfabeto latinoa ezagutzen du (euskara, gaztelania, ingelesa, frantsesa, alemana, italiera, portugesa…). Txinera, japoniera, koreera eta zirilikoa oraindik ez.</string>
+    <string name="ocr_save_txt">Gorde .txt gisa</string>
+</resources>

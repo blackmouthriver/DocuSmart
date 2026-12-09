@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ocr_title">Image en texte (OCR)</string>
+    <string name="ocr_desc">Extrayez le texte de photos et de captures sur votre appareil</string>
+    <string name="ocr_working">Reconnaissance %1$d sur %2$d…</string>
+    <string name="ocr_join_lines">Regrouper les lignes de chaque paragraphe</string>
+    <string name="ocr_result">Texte reconnu</string>
+    <string name="ocr_none">Aucun texte trouvé dans les images</string>
+    <string name="ocr_failed">Images sans texte ou illisibles : %1$d</string>
+    <string name="ocr_latin_note">Reconnaît l’alphabet latin (français, anglais, espagnol, allemand, italien, portugais…). Pas encore le chinois, le japonais, le coréen ni le cyrillique.</string>
+    <string name="ocr_save_txt">Enregistrer en .txt</string>
+</resources>

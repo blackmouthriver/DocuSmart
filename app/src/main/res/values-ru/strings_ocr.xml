@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ocr_title">Изображение в текст (OCR)</string>
+    <string name="ocr_desc">Извлекайте текст из фото и скриншотов на устройстве</string>
+    <string name="ocr_working">Распознавание %1$d из %2$d…</string>
+    <string name="ocr_join_lines">Объединять строки каждого абзаца</string>
+    <string name="ocr_result">Распознанный текст</string>
+    <string name="ocr_none">На изображениях текст не найден</string>
+    <string name="ocr_failed">Изображения без текста или не прочитанные: %1$d</string>
+    <string name="ocr_latin_note">Распознаёт латинский алфавит (английский, испанский, французский, немецкий, итальянский, португальский…). Китайский, японский, корейский и кириллица пока не поддерживаются.</string>
+    <string name="ocr_save_txt">Сохранить как .txt</string>
+</resources>

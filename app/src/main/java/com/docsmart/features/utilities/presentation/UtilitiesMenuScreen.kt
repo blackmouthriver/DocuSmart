@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Compress
+import androidx.compose.material.icons.rounded.DocumentScanner
 import androidx.compose.material.icons.rounded.DriveFileRenameOutline
 import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.Password
@@ -53,6 +54,7 @@ fun UtilitiesMenuScreen(
     onCounter: () -> Unit = {},
     onRename: () -> Unit = {},
     onImageTool: (ImageTool) -> Unit = {},
+    onImageToText: () -> Unit = {},
 ) {
     UtilityScaffold(
         title = stringResource(R.string.util_title),
@@ -106,6 +108,13 @@ fun UtilitiesMenuScreen(
             R.string.img_adjust_desc,
             ColorImage,
         ) { onImageTool(ImageTool.ADJUST) }
+        UtilityMenuCard(
+            Icons.Rounded.DocumentScanner,
+            R.string.ocr_title,
+            R.string.ocr_desc,
+            ColorImage,
+            onImageToText,
+        )
     }
 }
 

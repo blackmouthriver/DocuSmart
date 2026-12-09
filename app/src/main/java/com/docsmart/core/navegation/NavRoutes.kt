@@ -90,6 +90,8 @@ sealed class NavRoutes(
 
     data object ImageAdjust : NavRoutes("img_adjust")
 
+    data object ImageToText : NavRoutes("img_ocr")
+
     data object Premium : NavRoutes("premium")
 
     data object Scanner : NavRoutes("scanner")

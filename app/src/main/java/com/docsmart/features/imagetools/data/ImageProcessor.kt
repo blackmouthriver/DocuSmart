@@ -146,6 +146,25 @@ class ImageProcessor
                 }
             }
 
+        /** Imagen enderezada y reducida (lado mayor [OCR_SIDE]) lista para reconocer texto; nulo si no se pudo leer. */
+        suspend fun decodeForOcr(uri: Uri): Bitmap? =
+            withContext(Dispatchers.IO) {
+                try {
+                    decode(uri, OCR_SIDE)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: IOException) {
+                    Timber.w("ImageProcessor: ${e.javaClass.simpleName} al preparar el OCR")
+                    null
+                } catch (e: SecurityException) {
+                    Timber.w("ImageProcessor: ${e.javaClass.simpleName} al preparar el OCR")
+                    null
+                } catch (e: OutOfMemoryError) {
+                    Timber.w("ImageProcessor: ${e.javaClass.simpleName} al preparar el OCR")
+                    null
+                }
+            }
+
         private fun outputDir(): File = File(context.cacheDir, "imagetools").apply { mkdirs() }
 
         /** Medidas del original ya enderezado (con EXIF de 90/270 grados, ancho y alto se cambian). */
@@ -264,6 +283,9 @@ class ImageProcessor
             /** Lado mayor al decodificar: 4096 px son ~64 MB como ARGB_8888. */
             const val MAX_DECODE_SIDE = 4096
             const val THUMB_SIDE = 768
+
+            /** Suficiente para leer texto pequeño sin gastar más de ~36 MB por imagen. */
+            const val OCR_SIDE = 3072
             const val OUTPUT_QUALITY = 92
 
             // Orientaciones EXIF que giran 90 o 270 grados (ancho y alto se intercambian).

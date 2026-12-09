@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ocr_title">Imatge a text (OCR)</string>
+    <string name="ocr_desc">Extreu el text de fotos i captures al teu dispositiu</string>
+    <string name="ocr_working">Reconeixent %1$d de %2$d…</string>
+    <string name="ocr_join_lines">Uneix les línies de cada paràgraf</string>
+    <string name="ocr_result">Text reconegut</string>
+    <string name="ocr_none">No s’ha trobat text a les imatges</string>
+    <string name="ocr_failed">Imatges sense text o que no s’han pogut llegir: %1$d</string>
+    <string name="ocr_latin_note">Reconeix l’alfabet llatí (català, castellà, anglès, francès, alemany, italià, portuguès…). El xinès, el japonès, el coreà i el ciríl·lic encara no.</string>
+    <string name="ocr_save_txt">Desa com a .txt</string>
+</resources>

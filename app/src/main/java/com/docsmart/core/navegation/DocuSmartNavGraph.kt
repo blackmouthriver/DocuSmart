@@ -34,6 +34,7 @@ import com.docsmart.features.agenda.presentation.AgendaScreen
 import com.docsmart.features.converter.domain.model.ConversionType
 import com.docsmart.features.converter.presentation.ConverterScreen
 import com.docsmart.features.home.presentation.HomeScreen
+import com.docsmart.features.imagetools.presentation.ImageToTextScreen
 import com.docsmart.features.imagetools.presentation.ImageTool
 import com.docsmart.features.imagetools.presentation.ImageToolScreen
 import com.docsmart.features.library.presentation.LibraryScreen
@@ -192,6 +193,7 @@ fun DocuSmartNavGraph(
                 onImageTool = { tool ->
                     navController.navigate(imageToolRoute(tool).route) { launchSingleTop = true }
                 },
+                onImageToText = { navController.navigate(NavRoutes.ImageToText.route) { launchSingleTop = true } },
             )
         }
         composable(NavRoutes.UtilityHash.route) {
@@ -205,6 +207,9 @@ fun DocuSmartNavGraph(
         }
         composable(NavRoutes.UtilityRename.route) {
             RenameFilesScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
+        }
+        composable(NavRoutes.ImageToText.route) {
+            ImageToTextScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
         }
         ImageTool.entries.forEach { tool ->
             composable(imageToolRoute(tool).route) {
@@ -410,6 +415,7 @@ internal val SCREEN_NAMES_BY_ROUTE =
         "img_resize" to "ImageResize",
         "img_rotate" to "ImageRotate",
         "img_adjust" to "ImageAdjust",
+        "img_ocr" to "ImageToText",
     )
 
 internal fun imageToolRoute(tool: ImageTool): NavRoutes =

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ocr_title">画像からテキスト (OCR)</string>
+    <string name="ocr_desc">端末上で写真やスクリーンショットの文字を抽出します</string>
+    <string name="ocr_working">認識中 %1$d / %2$d…</string>
+    <string name="ocr_join_lines">段落ごとに行をつなげる</string>
+    <string name="ocr_result">認識したテキスト</string>
+    <string name="ocr_none">画像に文字が見つかりませんでした</string>
+    <string name="ocr_failed">文字がない、または読み取れなかった画像: %1$d</string>
+    <string name="ocr_latin_note">ラテン文字（英語、スペイン語、フランス語、ドイツ語、イタリア語、ポルトガル語など）に対応しています。中国語、日本語、韓国語、キリル文字にはまだ対応していません。</string>
+    <string name="ocr_save_txt">.txt で保存</string>
+</resources>
