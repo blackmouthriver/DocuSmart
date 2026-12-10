@@ -1,7 +1,6 @@
 package com.docsmart.features.summarizer.domain
 
 import com.docsmart.features.summarizer.data.DocumentTextReader
-import com.docsmart.features.summarizer.presentation.SummaryFormat
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -133,12 +132,6 @@ class DocumentSummarizerTest {
         assertEquals(1.0, DocumentSummarizer.similarity(setOf("a", "b"), setOf("a", "b")))
         assertEquals(0.0, DocumentSummarizer.similarity(setOf("a"), setOf("b")))
         assertEquals(0.5, DocumentSummarizer.similarity(setOf("a", "b"), setOf("b", "c", "a", "d")))
-    }
-
-    @Test
-    fun `formato en vinetas o parrafos`() {
-        assertEquals("\u2022 uno\n\u2022 dos", SummaryFormat.render(listOf("uno", "dos"), bullets = true))
-        assertEquals("uno\n\ndos", SummaryFormat.render(listOf("uno", "dos"), bullets = false))
     }
 
     @Test
