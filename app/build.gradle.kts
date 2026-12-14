@@ -449,6 +449,9 @@ dependencies {
     // androidx.core:core (declarado directo más abajo), no en core-ktx.
     implementation(libs.androidx.documentfile)
     implementation(libs.androidx.exifinterface)
+    implementation(libs.androidx.media3.common)
+    implementation(libs.androidx.media3.effect)
+    implementation(libs.androidx.media3.transformer)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
     // buildHealth: transitivas de androidx.core-ktx/activity-compose/etc. que

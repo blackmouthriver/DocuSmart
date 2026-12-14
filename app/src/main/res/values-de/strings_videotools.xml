@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_title">Video drehen</string>
+    <string name="vid_desc">Drehe oder spiegele ein Video und speichere es als MP4, ohne das Handy zu verlassen.</string>
+    <string name="vid_pick">Video wählen</string>
+    <string name="vid_note">Ein neues MP4 wird in Downloads gespeichert, der Ton bleibt unverändert; das Original wird nicht angetastet. Je nach Länge kann es dauern.</string>
+    <string name="vid_transform">Was tun</string>
+    <string name="vid_rotate_right">Nach rechts drehen</string>
+    <string name="vid_rotate_left">Nach links drehen</string>
+    <string name="vid_rotate_180">Um 180° drehen</string>
+    <string name="vid_flip_horizontal">Horizontal spiegeln</string>
+    <string name="vid_flip_vertical">Vertikal spiegeln</string>
+    <string name="vid_apply">Drehen und speichern</string>
+    <string name="vid_working">Wird verarbeitet… %1$d %%</string>
+    <string name="vid_error">Dieses Video konnte nicht verarbeitet werden; möglicherweise nutzt es ein Format, das dein Handy nicht unterstützt</string>
+</resources>

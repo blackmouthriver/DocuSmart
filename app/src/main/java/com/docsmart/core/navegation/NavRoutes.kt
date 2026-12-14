@@ -96,6 +96,8 @@ sealed class NavRoutes(
 
     data object Archives : NavRoutes("archives")
 
+    data object RotateVideo : NavRoutes("rotate-video")
+
     data object Premium : NavRoutes("premium")
 
     data object Scanner : NavRoutes("scanner")

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_title">Girar vídeo</string>
+    <string name="vid_desc">Gira o volta un vídeo i desa’l com a MP4, sense sortir del telèfon.</string>
+    <string name="vid_pick">Tria un vídeo</string>
+    <string name="vid_note">Es desa un MP4 nou a Baixades amb l’àudio intacte; l’original no es toca. Pot trigar segons la durada.</string>
+    <string name="vid_transform">Què fer</string>
+    <string name="vid_rotate_right">Girar a la dreta</string>
+    <string name="vid_rotate_left">Girar a l’esquerra</string>
+    <string name="vid_rotate_180">Girar 180°</string>
+    <string name="vid_flip_horizontal">Voltar horitzontalment</string>
+    <string name="vid_flip_vertical">Voltar verticalment</string>
+    <string name="vid_apply">Gira i desa</string>
+    <string name="vid_working">Processant… %1$d %%</string>
+    <string name="vid_error">No s’ha pogut processar aquest vídeo; pot tenir un format que el telèfon no admet</string>
+</resources>

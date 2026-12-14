@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_title">動画を回転</string>
+    <string name="vid_desc">動画を回転または反転して、スマートフォンの中で MP4 として保存できます。</string>
+    <string name="vid_pick">動画を選択</string>
+    <string name="vid_note">新しい MP4 が音声そのままでダウンロードに保存されます。元の動画は変更されません。長さによっては時間がかかります。</string>
+    <string name="vid_transform">操作</string>
+    <string name="vid_rotate_right">右に回転</string>
+    <string name="vid_rotate_left">左に回転</string>
+    <string name="vid_rotate_180">180° 回転</string>
+    <string name="vid_flip_horizontal">左右反転</string>
+    <string name="vid_flip_vertical">上下反転</string>
+    <string name="vid_apply">回転して保存</string>
+    <string name="vid_working">処理中… %1$d %%</string>
+    <string name="vid_error">この動画は処理できませんでした。スマートフォンが対応していない形式の可能性があります</string>
+</resources>

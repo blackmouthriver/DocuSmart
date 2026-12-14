@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_title">Rotate video</string>
+    <string name="vid_desc">Rotate or flip a video and save it as MP4, without leaving your phone.</string>
+    <string name="vid_pick">Choose a video</string>
+    <string name="vid_note">A new MP4 is saved to Downloads with the audio intact; the original is not touched. It may take a while depending on the length.</string>
+    <string name="vid_transform">What to do</string>
+    <string name="vid_rotate_right">Rotate right</string>
+    <string name="vid_rotate_left">Rotate left</string>
+    <string name="vid_rotate_180">Rotate 180°</string>
+    <string name="vid_flip_horizontal">Flip horizontally</string>
+    <string name="vid_flip_vertical">Flip vertically</string>
+    <string name="vid_apply">Rotate and save</string>
+    <string name="vid_working">Processing… %1$d %%</string>
+    <string name="vid_error">This video could not be processed; it may use a format your phone does not support</string>
+</resources>

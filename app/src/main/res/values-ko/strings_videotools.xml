@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_title">동영상 회전</string>
+    <string name="vid_desc">동영상을 회전하거나 뒤집어 휴대전화 안에서 MP4로 저장합니다.</string>
+    <string name="vid_pick">동영상 선택</string>
+    <string name="vid_note">오디오는 그대로 둔 새 MP4가 다운로드에 저장되며 원본은 변경되지 않습니다. 길이에 따라 시간이 걸릴 수 있습니다.</string>
+    <string name="vid_transform">작업</string>
+    <string name="vid_rotate_right">오른쪽으로 회전</string>
+    <string name="vid_rotate_left">왼쪽으로 회전</string>
+    <string name="vid_rotate_180">180° 회전</string>
+    <string name="vid_flip_horizontal">좌우 반전</string>
+    <string name="vid_flip_vertical">상하 반전</string>
+    <string name="vid_apply">회전하고 저장</string>
+    <string name="vid_working">처리 중… %1$d %%</string>
+    <string name="vid_error">이 동영상을 처리할 수 없습니다. 휴대전화가 지원하지 않는 형식일 수 있습니다</string>
+</resources>

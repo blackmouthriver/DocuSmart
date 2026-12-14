@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_title">Pivoter une vidéo</string>
+    <string name="vid_desc">Faites pivoter ou retournez une vidéo et enregistrez-la en MP4, sans quitter votre téléphone.</string>
+    <string name="vid_pick">Choisir une vidéo</string>
+    <string name="vid_note">Un nouveau MP4 est enregistré dans Téléchargements avec le son intact ; l’original n’est pas modifié. Cela peut prendre du temps selon la durée.</string>
+    <string name="vid_transform">Que faire</string>
+    <string name="vid_rotate_right">Pivoter à droite</string>
+    <string name="vid_rotate_left">Pivoter à gauche</string>
+    <string name="vid_rotate_180">Pivoter de 180°</string>
+    <string name="vid_flip_horizontal">Retourner horizontalement</string>
+    <string name="vid_flip_vertical">Retourner verticalement</string>
+    <string name="vid_apply">Pivoter et enregistrer</string>
+    <string name="vid_working">Traitement… %1$d %%</string>
+    <string name="vid_error">Impossible de traiter cette vidéo ; son format n’est peut-être pas pris en charge par votre téléphone</string>
+</resources>

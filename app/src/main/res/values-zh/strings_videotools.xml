@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_title">旋转视频</string>
+    <string name="vid_desc">旋转或翻转视频，并在手机上直接保存为 MP4。</string>
+    <string name="vid_pick">选择视频</string>
+    <string name="vid_note">新的 MP4 会保存到“下载”，音频保持不变，原视频不会被改动。根据时长可能需要一些时间。</string>
+    <string name="vid_transform">操作</string>
+    <string name="vid_rotate_right">向右旋转</string>
+    <string name="vid_rotate_left">向左旋转</string>
+    <string name="vid_rotate_180">旋转 180°</string>
+    <string name="vid_flip_horizontal">水平翻转</string>
+    <string name="vid_flip_vertical">垂直翻转</string>
+    <string name="vid_apply">旋转并保存</string>
+    <string name="vid_working">正在处理… %1$d %%</string>
+    <string name="vid_error">无法处理此视频，可能是手机不支持的格式</string>
+</resources>

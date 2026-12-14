@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_title">Поворот видео</string>
+    <string name="vid_desc">Поверните или отразите видео и сохраните его как MP4, не выходя из телефона.</string>
+    <string name="vid_pick">Выбрать видео</string>
+    <string name="vid_note">Новый MP4 сохраняется в «Загрузки» с неизменным звуком; оригинал не затрагивается. Может занять время в зависимости от длительности.</string>
+    <string name="vid_transform">Что сделать</string>
+    <string name="vid_rotate_right">Повернуть вправо</string>
+    <string name="vid_rotate_left">Повернуть влево</string>
+    <string name="vid_rotate_180">Повернуть на 180°</string>
+    <string name="vid_flip_horizontal">Отразить по горизонтали</string>
+    <string name="vid_flip_vertical">Отразить по вертикали</string>
+    <string name="vid_apply">Повернуть и сохранить</string>
+    <string name="vid_working">Обработка… %1$d %%</string>
+    <string name="vid_error">Не удалось обработать это видео; возможно, его формат не поддерживается телефоном</string>
+</resources>

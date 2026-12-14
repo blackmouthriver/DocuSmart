@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_title">Girar video</string>
+    <string name="vid_desc">Gira o voltea un video y guárdalo como MP4, sin salir del teléfono.</string>
+    <string name="vid_pick">Elegir un video</string>
+    <string name="vid_note">Se guarda un MP4 nuevo en Descargas con el audio intacto; el original no se toca. Puede tardar según la duración.</string>
+    <string name="vid_transform">Qué hacer</string>
+    <string name="vid_rotate_right">Girar a la derecha</string>
+    <string name="vid_rotate_left">Girar a la izquierda</string>
+    <string name="vid_rotate_180">Girar 180°</string>
+    <string name="vid_flip_horizontal">Voltear horizontal</string>
+    <string name="vid_flip_vertical">Voltear vertical</string>
+    <string name="vid_apply">Girar y guardar</string>
+    <string name="vid_working">Procesando… %1$d %%</string>
+    <string name="vid_error">No se pudo procesar este video; puede tener un formato que el teléfono no admite</string>
+</resources>

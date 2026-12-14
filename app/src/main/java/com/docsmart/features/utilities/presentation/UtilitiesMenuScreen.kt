@@ -19,6 +19,7 @@ import androidx.compose.material.icons.rounded.FolderZip
 import androidx.compose.material.icons.rounded.Password
 import androidx.compose.material.icons.rounded.PhotoSizeSelectLarge
 import androidx.compose.material.icons.rounded.RotateRight
+import androidx.compose.material.icons.rounded.ScreenRotation
 import androidx.compose.material.icons.rounded.Summarize
 import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.Tune
@@ -59,6 +60,7 @@ fun UtilitiesMenuScreen(
     onImageToText: () -> Unit = {},
     onSummarize: () -> Unit = {},
     onArchives: () -> Unit = {},
+    onRotateVideo: () -> Unit = {},
 ) {
     UtilityScaffold(
         title = stringResource(R.string.util_title),
@@ -132,6 +134,13 @@ fun UtilitiesMenuScreen(
             R.string.arc_desc,
             InfoCyan,
             onArchives,
+        )
+        UtilityMenuCard(
+            Icons.Rounded.ScreenRotation,
+            R.string.vid_title,
+            R.string.vid_desc,
+            ColorImage,
+            onRotateVideo,
         )
     }
 }

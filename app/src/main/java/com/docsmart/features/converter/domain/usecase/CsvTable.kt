@@ -8,7 +8,7 @@ package com.docsmart.features.converter.domain.usecase
 internal object CsvTable {
     val DELIMITERS = listOf(',', ';', '\t', '|')
 
-    private const val BOM = '﻿'
+    private const val BOM = '\uFEFF'
     private const val SAMPLE_CHARS = 20_000
     private const val SAMPLE_LINES = 10
     private const val MAX_EXACT_DIGITS = 15

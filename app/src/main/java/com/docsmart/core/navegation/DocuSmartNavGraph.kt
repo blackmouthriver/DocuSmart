@@ -63,6 +63,7 @@ import com.docsmart.features.utilities.presentation.PasswordScreen
 import com.docsmart.features.utilities.presentation.RenameFilesScreen
 import com.docsmart.features.utilities.presentation.UtilitiesMenuScreen
 import com.docsmart.features.utilities.presentation.WordCounterScreen
+import com.docsmart.features.videotools.presentation.VideoRotateScreen
 import com.docsmart.features.viewer.presentation.ViewerScreen
 import timber.log.Timber
 import java.io.File
@@ -198,6 +199,7 @@ fun DocuSmartNavGraph(
                 onImageToText = { navController.navigate(NavRoutes.ImageToText.route) { launchSingleTop = true } },
                 onSummarize = { navController.navigate(NavRoutes.Summarize.route) { launchSingleTop = true } },
                 onArchives = { navController.navigate(NavRoutes.Archives.route) { launchSingleTop = true } },
+                onRotateVideo = { navController.navigate(NavRoutes.RotateVideo.route) { launchSingleTop = true } },
             )
         }
         composable(NavRoutes.UtilityHash.route) {
@@ -220,6 +222,9 @@ fun DocuSmartNavGraph(
         }
         composable(NavRoutes.Archives.route) {
             ArchiveScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
+        }
+        composable(NavRoutes.RotateVideo.route) {
+            VideoRotateScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
         }
         ImageTool.entries.forEach { tool ->
             composable(imageToolRoute(tool).route) {
@@ -428,6 +433,7 @@ internal val SCREEN_NAMES_BY_ROUTE =
         "img_ocr" to "ImageToText",
         "summarize" to "Summarize",
         "archives" to "Archives",
+        "rotate-video" to "RotateVideo",
     )
 
 internal fun imageToolRoute(tool: ImageTool): NavRoutes =

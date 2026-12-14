@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_title">Girar vídeo</string>
+    <string name="vid_desc">Gire ou espelhe um vídeo e salve como MP4, sem sair do celular.</string>
+    <string name="vid_pick">Escolher um vídeo</string>
+    <string name="vid_note">Um novo MP4 é salvo em Downloads com o áudio intacto; o original não é alterado. Pode demorar conforme a duração.</string>
+    <string name="vid_transform">O que fazer</string>
+    <string name="vid_rotate_right">Girar para a direita</string>
+    <string name="vid_rotate_left">Girar para a esquerda</string>
+    <string name="vid_rotate_180">Girar 180°</string>
+    <string name="vid_flip_horizontal">Espelhar na horizontal</string>
+    <string name="vid_flip_vertical">Espelhar na vertical</string>
+    <string name="vid_apply">Girar e salvar</string>
+    <string name="vid_working">Processando… %1$d %%</string>
+    <string name="vid_error">Não foi possível processar este vídeo; ele pode ter um formato que o celular não suporta</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_title">Ruota video</string>
+    <string name="vid_desc">Ruota o capovolgi un video e salvalo come MP4, senza uscire dal telefono.</string>
+    <string name="vid_pick">Scegli un video</string>
+    <string name="vid_note">Un nuovo MP4 viene salvato in Download con l’audio intatto; l’originale non viene toccato. Può richiedere tempo a seconda della durata.</string>
+    <string name="vid_transform">Cosa fare</string>
+    <string name="vid_rotate_right">Ruota a destra</string>
+    <string name="vid_rotate_left">Ruota a sinistra</string>
+    <string name="vid_rotate_180">Ruota di 180°</string>
+    <string name="vid_flip_horizontal">Capovolgi orizzontalmente</string>
+    <string name="vid_flip_vertical">Capovolgi verticalmente</string>
+    <string name="vid_apply">Ruota e salva</string>
+    <string name="vid_working">Elaborazione… %1$d %%</string>
+    <string name="vid_error">Impossibile elaborare questo video; potrebbe avere un formato non supportato dal telefono</string>
+</resources>

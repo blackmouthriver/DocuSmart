@@ -46,6 +46,7 @@ class NavigationLogicTest {
             NavRoutes.ImageToText.route,
             NavRoutes.Summarize.route,
             NavRoutes.Archives.route,
+            NavRoutes.RotateVideo.route,
         )
 
     @Test

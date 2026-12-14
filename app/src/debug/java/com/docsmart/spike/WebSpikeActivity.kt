@@ -17,6 +17,7 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.widget.Toast
 import androidx.activity.ComponentActivity
+import androidx.activity.addCallback
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.webkit.WebViewAssetLoader
 import java.io.File
@@ -57,6 +58,15 @@ class WebSpikeActivity : ComponentActivity() {
 
         webView = WebView(this)
         setContentView(webView)
+        // Atras navega dentro de la web; si no hay historial, cierra la pantalla como siempre.
+        onBackPressedDispatcher.addCallback(this) {
+            if (webView.canGoBack()) {
+                webView.goBack()
+            } else {
+                isEnabled = false
+                onBackPressedDispatcher.onBackPressed()
+            }
+        }
         webView.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -142,11 +152,6 @@ class WebSpikeActivity : ComponentActivity() {
                 }
             }
         }
-
-    @Deprecated("Spike: se usa para poder cerrar con atras dentro de la web")
-    override fun onBackPressed() {
-        if (webView.canGoBack()) webView.goBack() else super.onBackPressed()
-    }
 
     override fun onDestroy() {
         webView.destroy()

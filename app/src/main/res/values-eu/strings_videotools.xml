@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vid_title">Biratu bideoa</string>
+    <string name="vid_desc">Biratu edo irauli bideo bat eta gorde MP4 gisa, telefonoa utzi gabe.</string>
+    <string name="vid_pick">Aukeratu bideo bat</string>
+    <string name="vid_note">MP4 berri bat gordetzen da Deskargetan, audioa aldatu gabe; jatorrizkoari ez zaio ezer egiten. Iraupenaren arabera denbora behar lezake.</string>
+    <string name="vid_transform">Zer egin</string>
+    <string name="vid_rotate_right">Biratu eskuinera</string>
+    <string name="vid_rotate_left">Biratu ezkerrera</string>
+    <string name="vid_rotate_180">Biratu 180°</string>
+    <string name="vid_flip_horizontal">Irauli horizontalki</string>
+    <string name="vid_flip_vertical">Irauli bertikalki</string>
+    <string name="vid_apply">Biratu eta gorde</string>
+    <string name="vid_working">Prozesatzen… %1$d %%</string>
+    <string name="vid_error">Ezin izan da bideo hau prozesatu; telefonoak onartzen ez duen formatua izan dezake</string>
+</resources>
