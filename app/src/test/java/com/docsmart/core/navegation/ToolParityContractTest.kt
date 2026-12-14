@@ -13,8 +13,37 @@ import org.junit.jupiter.api.Test
  *
  * Esta prueba falla si la app enlaza una herramienta que la copia no marca como `si`, o si la copia
  * marca `si` una herramienta que la app no enlaza: así la paridad no se desalinea en silencio.
+ *
+ * La web describe la app PUBLICADA, así que hay dos excepciones declaradas a mano:
+ * [PENDING_IN_WEB] (ya en el código, aún sin publicar) y [HIDDEN_IN_APP].
  */
 class ToolParityContractTest {
+    private companion object {
+        /** Enlazadas en esta versión; en la web deben pasar a `si` cuando se publique. */
+        val PENDING_IN_WEB =
+            setOf(
+                "heic-a-jpg",
+                "imagen-a-gif",
+                "png-a-ico",
+                "pdf-a-excel",
+                "csv-a-excel",
+                "calcular-hash",
+                "generador-de-contrasenas",
+                "contador-de-palabras",
+                "renombrar-archivos",
+                "comprimir-imagen",
+                "redimensionar-imagen",
+                "rotar-imagen",
+                "ajustar-imagen",
+                "imagen-a-texto",
+                "resumir-pdf",
+                "girar-video",
+            )
+
+        /** La web las marca `si`, pero la app las tiene ocultas (`HIDDEN_FROM_UI`): no se enlazan. */
+        val HIDDEN_IN_APP = setOf("powerpoint-a-pdf")
+    }
+
     private val parity: Map<String, String> = loadParity()
 
     private fun loadParity(): Map<String, String> {
@@ -36,15 +65,22 @@ class ToolParityContractTest {
     }
 
     @Test
-    fun `toda herramienta que la app enlaza esta declarada como si`() {
+    fun `toda herramienta que la app enlaza esta declarada como si o espera a la web`() {
         val linked = WebToolLinks.ROUTES.keys
-        val notDeclared = linked.filter { parity[it] != "si" }
+        val notDeclared = linked.filter { parity[it] != "si" && it !in PENDING_IN_WEB }
         assertEquals(emptyList<String>(), notDeclared, "la app enlaza herramientas que el contrato no marca como si")
     }
 
     @Test
+    fun `la lista de pendientes en la web no guarda entradas viejas`() {
+        // Cuando la web marque `si` una de estas (al publicar la app), hay que sacarla de la lista.
+        assertEquals(emptyList<String>(), PENDING_IN_WEB.filter { parity[it] == "si" })
+        assertEquals(emptyList<String>(), PENDING_IN_WEB.filter { it !in parity || it !in WebToolLinks.ROUTES })
+    }
+
+    @Test
     fun `toda herramienta declarada como si esta enlazada en la app`() {
-        val declared = parity.filterValues { it == "si" }.keys
+        val declared = parity.filterValues { it == "si" }.keys - HIDDEN_IN_APP
         val missing = declared.filter { it !in WebToolLinks.ROUTES }
         assertEquals(emptyList<String>(), missing, "el contrato marca como si herramientas que la app no enlaza")
     }

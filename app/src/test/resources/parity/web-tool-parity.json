@@ -101,7 +101,7 @@
       "app": "si"
     },
     "pdf-a-excel": {
-      "app": "si"
+      "app": "planeada"
     },
     "word-a-pdf": {
       "app": "si"
@@ -128,16 +128,16 @@
       "app": "si"
     },
     "heic-a-jpg": {
-      "app": "si"
+      "app": "planeada"
     },
     "imagen-a-gif": {
-      "app": "si"
+      "app": "planeada"
     },
     "imagen-a-avif": {
       "app": "evaluar"
     },
     "png-a-ico": {
-      "app": "si"
+      "app": "planeada"
     },
     "svg-a-png": {
       "app": "evaluar"
@@ -150,6 +150,75 @@
     },
     "imagen-a-webp": {
       "app": "si"
+    },
+    "cuenta-de-cobro": {
+      "app": "evaluar"
+    },
+    "hoja-de-vida": {
+      "app": "evaluar"
+    },
+    "video-a-mp3": {
+      "app": "evaluar"
+    },
+    "convertir-video": {
+      "app": "evaluar"
+    },
+    "recortar-audio-video": {
+      "app": "evaluar"
+    },
+    "comprimir-video": {
+      "app": "evaluar"
+    },
+    "quitar-metadatos": {
+      "app": "evaluar"
+    },
+    "imagen-a-texto": {
+      "app": "evaluar"
+    },
+    "leer-codigo-qr": {
+      "app": "si"
+    },
+    "contador-de-palabras": {
+      "app": "evaluar"
+    },
+    "comparar-textos": {
+      "app": "evaluar"
+    },
+    "generador-de-contrasenas": {
+      "app": "evaluar"
+    },
+    "powerpoint-a-pdf": {
+      "app": "si"
+    },
+    "pdf-a-powerpoint": {
+      "app": "evaluar"
+    },
+    "csv-a-excel": {
+      "app": "evaluar"
+    },
+    "excel-a-csv": {
+      "app": "evaluar"
+    },
+    "audio-a-texto": {
+      "app": "evaluar"
+    },
+    "resumir-pdf": {
+      "app": "evaluar"
+    },
+    "girar-video": {
+      "app": "evaluar"
+    },
+    "video-a-gif": {
+      "app": "evaluar"
+    },
+    "unir-videos": {
+      "app": "evaluar"
+    },
+    "renombrar-archivos": {
+      "app": "evaluar"
+    },
+    "imagen-a-bmp": {
+      "app": "evaluar"
     }
   }
 }

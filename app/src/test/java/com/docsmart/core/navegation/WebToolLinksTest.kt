@@ -13,6 +13,26 @@ import java.io.File
 
 /** W-18 (App Links): enlaces de docusmart.online que abren una herramienta de la app. */
 class WebToolLinksTest {
+    private companion object {
+        val SCREEN_ROUTES =
+            listOf(
+                NavRoutes.Scanner,
+                NavRoutes.PdfPassword,
+                NavRoutes.QrReader,
+                NavRoutes.UtilityHash,
+                NavRoutes.UtilityPassword,
+                NavRoutes.UtilityCounter,
+                NavRoutes.UtilityRename,
+                NavRoutes.ImageCompress,
+                NavRoutes.ImageResize,
+                NavRoutes.ImageRotate,
+                NavRoutes.ImageAdjust,
+                NavRoutes.ImageToText,
+                NavRoutes.Summarize,
+                NavRoutes.RotateVideo,
+            ).map { it.route } + "qr_creator"
+    }
+
     @Test
     fun `una herramienta en español abre la herramienta de la app`() {
         assertEquals("pdf_tools?initialTool=MERGE", routeForWebLink("https", "docusmart.online", "/unir-pdf"))
@@ -43,11 +63,25 @@ class WebToolLinksTest {
         assertNull(routeForWebLink("https", "docusmart.online", "/"))
         assertNull(routeForWebLink("https", "docusmart.online", "/privacidad"))
         assertNull(routeForWebLink("https", "docusmart.online", "/guias/unir-pdf-en-el-celular"))
-        assertNull(routeForWebLink("https", "docusmart.online", "/comprimir-imagen")) // solo en la web
+        assertNull(routeForWebLink("https", "docusmart.online", "/quitar-fondo")) // solo en la web
+        // La web hace 7Z, RAR y contraseña: se queda en la web hasta que la app iguale eso.
+        assertNull(routeForWebLink("https", "docusmart.online", "/comprimir-archivos"))
+        assertNull(routeForWebLink("https", "docusmart.online", "/descomprimir-archivos"))
         assertNull(routeForWebLink("https", "evil.example", "/unir-pdf"))
         assertNull(routeForWebLink("http", "docusmart.online", "/unir-pdf"))
         assertNull(routeForWebLink("content", "docusmart.online", "/unir-pdf"))
         assertNull(routeForWebLink("https", "docusmart.online", null))
+    }
+
+    @Test
+    fun `las herramientas nuevas abren su pantalla`() {
+        fun open(path: String) = routeForWebLink("https", "docusmart.online", path)
+        assertEquals(NavRoutes.UtilityHash.route, open("/calcular-hash"))
+        assertEquals(NavRoutes.ImageCompress.route, open("/comprimir-imagen"))
+        assertEquals(NavRoutes.Summarize.route, open("/resumir-pdf"))
+        assertEquals(NavRoutes.RotateVideo.route, open("/girar-video"))
+        assertEquals(NavRoutes.QrReader.route, open("/leer-codigo-qr"))
+        assertEquals("converter?initialType=CSV_TO_EXCEL", open("/csv-a-excel"))
     }
 
     @Test
@@ -65,10 +99,7 @@ class WebToolLinksTest {
                     PdfTool.valueOf(route.substringAfter("=")).also { assertTrue(it != PdfTool.NONE, tool) }
                 route.startsWith("converter?initialType=") -> ConversionType.valueOf(route.substringAfter("="))
                 else ->
-                    assertTrue(
-                        route in setOf(NavRoutes.Scanner.route, NavRoutes.PdfPassword.route, "qr_creator"),
-                        "$tool -> $route",
-                    )
+                    assertTrue(route in SCREEN_ROUTES, "$tool -> $route")
             }
         }
         for (tool in WebToolLinks.PATHS.values) assertTrue(tool in WebToolLinks.ROUTES, tool)
