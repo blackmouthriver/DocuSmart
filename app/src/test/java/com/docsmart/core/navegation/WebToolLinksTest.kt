@@ -2,6 +2,7 @@ package com.docsmart.core.navegation
 
 import android.content.Intent
 import com.docsmart.features.converter.domain.model.ConversionType
+import com.docsmart.features.converter.domain.model.HIDDEN_FROM_UI
 import com.docsmart.features.pdftools.presentation.PdfTool
 import com.docsmart.webLinkRoute
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -82,6 +83,18 @@ class WebToolLinksTest {
         assertEquals(NavRoutes.RotateVideo.route, open("/girar-video"))
         assertEquals(NavRoutes.QrReader.route, open("/leer-codigo-qr"))
         assertEquals("converter?initialType=CSV_TO_EXCEL", open("/csv-a-excel"))
+    }
+
+    @Test
+    fun `ningun enlace abre una conversion oculta en la app`() {
+        // Antes /word-a-pdf, /excel-a-pdf y /pdf-a-word abrian conversiones ocultas por calidad.
+        val hidden =
+            WebToolLinks.ROUTES.filterValues { route ->
+                route.startsWith("converter?initialType=") &&
+                    ConversionType.valueOf(route.substringAfter("=")) in HIDDEN_FROM_UI
+            }
+        assertEquals(emptyMap<String, String>(), hidden)
+        assertNull(routeForWebLink("https", "docusmart.online", "/word-a-pdf"))
     }
 
     @Test

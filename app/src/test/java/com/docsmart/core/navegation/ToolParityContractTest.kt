@@ -41,7 +41,7 @@ class ToolParityContractTest {
             )
 
         /** La web las marca `si`, pero la app las tiene ocultas (`HIDDEN_FROM_UI`): no se enlazan. */
-        val HIDDEN_IN_APP = setOf("powerpoint-a-pdf")
+        val HIDDEN_IN_APP = setOf("powerpoint-a-pdf", "pdf-a-word", "word-a-pdf", "excel-a-pdf")
     }
 
     private val parity: Map<String, String> = loadParity()
