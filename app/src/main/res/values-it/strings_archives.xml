@@ -18,11 +18,12 @@
     <string name="arc_pick_archive">Scegli uno ZIP, TAR, TGZ o GZ</string>
     <string name="arc_extract_note">Poi scegli la cartella dove salvare i file; viene creata una sottocartella con il nome dell’archivio. Per 7Z e RAR usa il web.</string>
     <string name="arc_choose_folder">Scegli la cartella ed estrai</string>
-    <string name="arc_extracting">Estrazione… %1$d file</string>
-    <string name="arc_done">Fatto: %1$d file estratti in «%2$s»</string>
+    <string name="arc_extracting">Estrazione… File: %1$d</string>
+    <string name="arc_done">Fatto. File estratti: %1$d, in «%2$s»</string>
     <string name="arc_error_read">Impossibile aprire il file; potrebbe essere danneggiato</string>
     <string name="arc_error_unsupported">Formato non supportato: qui si aprono ZIP, TAR, TGZ e GZ</string>
     <string name="arc_error_protected">Lo ZIP è protetto da password; qui non si può aprire</string>
     <string name="arc_error_too_big">Il contenuto è troppo grande (massimo %1$d GB o %2$d file)</string>
     <string name="arc_error_write">Impossibile scrivere nella cartella scelta</string>
+    <string name="arc_error_unsafe">Lo ZIP tenta di salvare file fuori dalla cartella scelta; per sicurezza non viene estratto</string>
 </resources>

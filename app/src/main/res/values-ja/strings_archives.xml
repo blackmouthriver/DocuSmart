@@ -25,4 +25,5 @@
     <string name="arc_error_protected">この ZIP はパスワードで保護されているため、ここでは開けません</string>
     <string name="arc_error_too_big">内容が大きすぎます (最大 %1$d GB または %2$d 個のファイル)</string>
     <string name="arc_error_write">選択したフォルダに書き込めませんでした</string>
+    <string name="arc_error_unsafe">この ZIP は選択したフォルダの外にファイルを書き込もうとするため、安全のため展開しません</string>
 </resources>

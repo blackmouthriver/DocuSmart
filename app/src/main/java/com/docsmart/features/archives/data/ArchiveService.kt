@@ -11,6 +11,7 @@ import com.docsmart.features.archives.domain.ArchiveProtectedException
 import com.docsmart.features.archives.domain.ArchiveReader
 import com.docsmart.features.archives.domain.ArchiveSink
 import com.docsmart.features.archives.domain.ArchiveTooBigException
+import com.docsmart.features.archives.domain.ArchiveUnsafePathException
 import com.docsmart.features.archives.domain.ArchiveWriteException
 import com.docsmart.features.archives.domain.ZipBuilder
 import com.docsmart.features.archives.domain.ZipLevel
@@ -40,6 +41,9 @@ sealed interface ExtractResult {
     data object Unsupported : ExtractResult
 
     data object Protected : ExtractResult
+
+    /** El ZIP trae rutas que intentan salir de la carpeta: no se extrae. */
+    data object UnsafePath : ExtractResult
 
     data class TooBig(
         val maxMegabytes: Long,
@@ -114,6 +118,8 @@ class ArchiveService
                     throw e
                 } catch (e: ArchiveProtectedException) {
                     ExtractResult.Protected
+                } catch (e: ArchiveUnsafePathException) {
+                    ExtractResult.UnsafePath
                 } catch (e: ArchiveTooBigException) {
                     ExtractResult.TooBig(e.limits.maxBytes / BYTES_PER_MB, e.limits.maxFiles)
                 } catch (e: ArchiveFormatException) {

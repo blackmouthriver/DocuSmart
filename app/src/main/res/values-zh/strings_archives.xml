@@ -25,4 +25,5 @@
     <string name="arc_error_protected">该 ZIP 有密码，无法在此打开</string>
     <string name="arc_error_too_big">内容太大（最多 %1$d GB 或 %2$d 个文件）</string>
     <string name="arc_error_write">无法写入所选文件夹</string>
+    <string name="arc_error_unsafe">该 ZIP 试图在所选文件夹之外写入文件，出于安全考虑不予解压</string>
 </resources>

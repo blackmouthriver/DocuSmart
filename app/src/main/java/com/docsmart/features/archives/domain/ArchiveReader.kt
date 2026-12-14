@@ -29,6 +29,9 @@ class ArchiveFormatException(
 /** ZIP con contraseña: `java.util.zip` no sabe abrirlo. */
 class ArchiveProtectedException : IOException("ZIP con contraseña")
 
+/** El sistema rechazo el ZIP porque alguna ruta intenta salir de la carpeta de destino ("..", "/"). */
+class ArchiveUnsafePathException : IOException("ZIP con rutas peligrosas")
+
 /** El contenido supera los topes de [ArchiveLimits]. */
 class ArchiveTooBigException(
     val limits: ArchiveLimits,
@@ -250,6 +253,7 @@ internal object ZipOpener {
             // Nombres que no son UTF-8: se prueba con la codificacion de MS-DOS.
             openLegacy(file, e)
         } catch (e: ZipException) {
+            rejectUnsafePath(e)
             val message = e.message.orEmpty().lowercase()
             when {
                 "flag" in message || "encrypt" in message -> throw ArchiveProtectedException()
@@ -266,10 +270,21 @@ internal object ZipOpener {
         try {
             ZipFile(file, legacyCharset())
         } catch (e: ZipException) {
+            rejectUnsafePath(e)
             throw ArchiveFormatException("ZIP dañado: ${cause.javaClass.simpleName}")
         } catch (e: IllegalArgumentException) {
             throw ArchiveFormatException("ZIP dañado: ${e.javaClass.simpleName}")
         }
+
+    /**
+     * Desde Android 14 `ZipFile` rechaza el ZIP entero ("Invalid zip entry path") si alguna entrada tiene ".." o
+     * empieza por "/". Se respeta esa proteccion del sistema y se avisa con un mensaje propio.
+     */
+    fun rejectUnsafePath(error: ZipException) {
+        if (error.message.orEmpty().contains("zip entry path", ignoreCase = true)) {
+            throw ArchiveUnsafePathException()
+        }
+    }
 
     private fun legacyCharset(): Charset {
         val supported = Charset.isSupported(LEGACY_CHARSET)

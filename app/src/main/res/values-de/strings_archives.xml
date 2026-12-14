@@ -18,11 +18,12 @@
     <string name="arc_pick_archive">ZIP, TAR, TGZ oder GZ wählen</string>
     <string name="arc_extract_note">Danach wählst du den Ordner für die Dateien; es wird ein Unterordner mit dem Namen des Archivs angelegt. Für 7Z und RAR nutze das Web.</string>
     <string name="arc_choose_folder">Ordner wählen und entpacken</string>
-    <string name="arc_extracting">Wird entpackt… %1$d Dateien</string>
-    <string name="arc_done">Fertig: %1$d Dateien nach „%2$s“ entpackt</string>
+    <string name="arc_extracting">Wird entpackt… Dateien: %1$d</string>
+    <string name="arc_done">Fertig. Entpackte Dateien: %1$d, in „%2$s“</string>
     <string name="arc_error_read">Die Datei konnte nicht geöffnet werden; sie ist möglicherweise beschädigt</string>
     <string name="arc_error_unsupported">Nicht unterstütztes Format: Hier öffnen sich ZIP, TAR, TGZ und GZ</string>
     <string name="arc_error_protected">Das ZIP ist passwortgeschützt und kann hier nicht geöffnet werden</string>
     <string name="arc_error_too_big">Der Inhalt ist zu groß (maximal %1$d GB oder %2$d Dateien)</string>
     <string name="arc_error_write">In den gewählten Ordner konnte nicht geschrieben werden</string>
+    <string name="arc_error_unsafe">Das ZIP versucht, Dateien außerhalb des gewählten Ordners zu speichern; aus Sicherheitsgründen wird es nicht entpackt</string>
 </resources>

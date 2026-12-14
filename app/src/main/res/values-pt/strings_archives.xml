@@ -18,11 +18,12 @@
     <string name="arc_pick_archive">Escolher um ZIP, TAR, TGZ ou GZ</string>
     <string name="arc_extract_note">Depois você escolhe a pasta onde os arquivos serão salvos; é criada uma subpasta com o nome do compactado. Para 7Z e RAR use a web.</string>
     <string name="arc_choose_folder">Escolher pasta e extrair</string>
-    <string name="arc_extracting">Extraindo… %1$d arquivos</string>
-    <string name="arc_done">Pronto: %1$d arquivos extraídos em «%2$s»</string>
+    <string name="arc_extracting">Extraindo… Arquivos: %1$d</string>
+    <string name="arc_done">Pronto. Arquivos extraídos: %1$d, em «%2$s»</string>
     <string name="arc_error_read">Não foi possível abrir o arquivo; ele pode estar danificado</string>
     <string name="arc_error_unsupported">Formato não suportado: aqui abrem ZIP, TAR, TGZ e GZ</string>
     <string name="arc_error_protected">O ZIP tem senha; não é possível abri-lo aqui</string>
     <string name="arc_error_too_big">O conteúdo é grande demais (máximo %1$d GB ou %2$d arquivos)</string>
     <string name="arc_error_write">Não foi possível gravar na pasta escolhida</string>
+    <string name="arc_error_unsafe">O ZIP tenta gravar arquivos fora da pasta escolhida; por segurança ele não é extraído</string>
 </resources>

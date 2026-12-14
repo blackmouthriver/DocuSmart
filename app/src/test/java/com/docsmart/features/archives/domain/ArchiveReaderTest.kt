@@ -15,6 +15,7 @@ import java.io.InputStream
 import java.nio.file.Path
 import java.util.zip.GZIPOutputStream
 import java.util.zip.ZipEntry
+import java.util.zip.ZipException
 import java.util.zip.ZipOutputStream
 
 private const val OCTAL_SIZE_DIGITS = 11
@@ -229,5 +230,13 @@ class ArchiveReaderTest {
         assertEquals(4L, entry.size)
         assertTrue(entry.path == "a.txt" && !entry.isDirectory)
         assertArrayEquals("hola".toByteArray(), reader.readBytes())
+    }
+
+    @Test
+    fun `el rechazo de Android 14 por rutas peligrosas tiene su propio error`() {
+        assertThrows(ArchiveUnsafePathException::class.java) {
+            ZipOpener.rejectUnsafePath(ZipException("Invalid zip entry path: ../fuera.txt"))
+        }
+        ZipOpener.rejectUnsafePath(ZipException("invalid END header"))
     }
 }

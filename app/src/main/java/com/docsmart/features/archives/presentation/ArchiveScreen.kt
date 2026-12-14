@@ -212,6 +212,7 @@ private fun ExtractResultCard(
             ExtractResult.Unreadable -> stringResource(R.string.arc_error_read)
             ExtractResult.Unsupported -> stringResource(R.string.arc_error_unsupported)
             ExtractResult.Protected -> stringResource(R.string.arc_error_protected)
+            ExtractResult.UnsafePath -> stringResource(R.string.arc_error_unsafe)
             is ExtractResult.TooBig ->
                 stringResource(R.string.arc_error_too_big, result.maxMegabytes / MB_PER_GB, result.maxFiles)
             ExtractResult.WriteFailed -> stringResource(R.string.arc_error_write)

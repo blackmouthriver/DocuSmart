@@ -18,11 +18,12 @@
     <string name="arc_pick_archive">Aukeratu ZIP, TAR, TGZ edo GZ bat</string>
     <string name="arc_extract_note">Gero fitxategiak gordetzeko karpeta aukeratzen duzu; konprimituaren izena duen azpikarpeta bat sortzen da. 7Z eta RARrako erabili weba.</string>
     <string name="arc_choose_folder">Aukeratu karpeta eta atera</string>
-    <string name="arc_extracting">Ateratzen… %1$d fitxategi</string>
-    <string name="arc_done">Eginda: %1$d fitxategi atera dira «%2$s» karpetan</string>
+    <string name="arc_extracting">Ateratzen… Fitxategiak: %1$d</string>
+    <string name="arc_done">Eginda. Ateratako fitxategiak: %1$d, «%2$s» karpetan</string>
     <string name="arc_error_read">Ezin izan da fitxategia ireki; hondatuta egon daiteke</string>
     <string name="arc_error_unsupported">Formatu bateraezina: hemen ZIP, TAR, TGZ eta GZ irekitzen dira</string>
     <string name="arc_error_protected">ZIPak pasahitza du; hemen ezin da ireki</string>
     <string name="arc_error_too_big">Edukia handiegia da (gehienez %1$d GB edo %2$d fitxategi)</string>
     <string name="arc_error_write">Ezin izan da aukeratutako karpetan idatzi</string>
+    <string name="arc_error_unsafe">ZIPa aukeratutako karpetatik kanpo idazten saiatzen da; segurtasunagatik ez da ateratzen</string>
 </resources>

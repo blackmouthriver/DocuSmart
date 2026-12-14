@@ -25,4 +25,5 @@
     <string name="arc_error_protected">ZIP защищён паролем; здесь его открыть нельзя</string>
     <string name="arc_error_too_big">Содержимое слишком большое (максимум %1$d ГБ или файлов: %2$d)</string>
     <string name="arc_error_write">Не удалось записать в выбранную папку</string>
+    <string name="arc_error_unsafe">ZIP пытается записать файлы вне выбранной папки; из соображений безопасности он не распаковывается</string>
 </resources>
