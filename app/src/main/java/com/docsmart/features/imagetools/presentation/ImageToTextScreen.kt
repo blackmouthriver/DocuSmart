@@ -21,7 +21,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -36,6 +35,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.docsmart.R
 import com.docsmart.features.utilities.presentation.SectionTitle
+import com.docsmart.features.utilities.presentation.SwitchRow
 import com.docsmart.features.utilities.presentation.UtilityCard
 import com.docsmart.features.utilities.presentation.UtilityScaffold
 import com.docsmart.features.utilities.presentation.copyText
@@ -117,10 +117,7 @@ private fun ResultCard(
             Text(stringResource(R.string.ocr_none), color = MaterialTheme.colorScheme.error)
         } else {
             SectionTitle(R.string.ocr_result)
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(text = stringResource(R.string.ocr_join_lines), modifier = Modifier.weight(1f))
-                Switch(checked = state.joinLines, onCheckedChange = viewModel::setJoinLines)
-            }
+            SwitchRow(R.string.ocr_join_lines, state.joinLines, viewModel::setJoinLines)
             SelectionContainer {
                 Text(text = text, modifier = Modifier.fillMaxWidth().heightIn(min = 120.dp))
             }

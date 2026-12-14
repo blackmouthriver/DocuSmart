@@ -141,7 +141,7 @@
   "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades, commit 78e6970); sin probar en teléfono"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades, commit 78e6970); probado en teléfono (Edge 30 Neo, Android 14, 2026-12-14)"
  },
  {
   "key": "texto/contrasena",
@@ -150,7 +150,7 @@
   "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades, commit 78e6970); sin probar en teléfono"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades, commit 78e6970); probado en teléfono (Edge 30 Neo, Android 14, 2026-12-14)"
  },
  {
   "key": "documentos/cv",
@@ -231,7 +231,7 @@
   "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > Imagen a texto, hasta 20 imágenes, alfabeto latino); sin probar en teléfono"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > Imagen a texto, hasta 20 imágenes, alfabeto latino); probado en teléfono (Edge 30 Neo, Android 14, 2026-12-14)"
  },
  {
   "key": "convertir/img-pdf",
@@ -366,7 +366,7 @@
   "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "Mismo algoritmo de columnas que la web; pruebas verdes en `claude/app-paridad`; sin probar en teléfono"
+  "nota": "Mismo algoritmo de columnas que la web; pruebas verdes en `claude/app-paridad`; probado en teléfono (Edge 30 Neo, Android 14, 2026-12-14)"
  },
  {
   "key": "convertir/word-pdf",
@@ -411,7 +411,7 @@
   "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "Hecho en la rama `claude/app-paridad` (Convertidor, `CsvToExcelUseCase` con el `XlsxWriter` propio, sin POI); detecta separador y codificación, deja como texto ceros a la izquierda y teléfonos; sin probar en teléfono"
+  "nota": "Hecho en la rama `claude/app-paridad` (Convertidor, `CsvToExcelUseCase` con el `XlsxWriter` propio, sin POI); detecta separador y codificación, deja como texto ceros a la izquierda y teléfonos; probado en teléfono (Edge 30 Neo, Android 14, 2026-12-14)"
  },
  {
   "key": "convertir/excel-csv",
@@ -429,7 +429,7 @@
   "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > imagen); sin probar en teléfono"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > imagen); probado en teléfono (Edge 30 Neo, Android 14, 2026-12-14)"
  },
  {
   "key": "imagen/redimensionar",
@@ -438,7 +438,7 @@
   "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > imagen); sin probar en teléfono"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > imagen); probado en teléfono (Edge 30 Neo, Android 14, 2026-12-14)"
  },
  {
   "key": "imagen/recortar",
@@ -456,7 +456,7 @@
   "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > imagen); sin probar en teléfono"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > imagen); probado en teléfono (Edge 30 Neo, Android 14, 2026-12-14)"
  },
  {
   "key": "imagen/fondo",
@@ -492,7 +492,7 @@
   "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > imagen); sin probar en teléfono"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > imagen); probado en teléfono (Edge 30 Neo, Android 14, 2026-12-14)"
  },
  {
   "key": "multimedia/audio",
@@ -534,10 +534,10 @@
   "key": "multimedia/girar",
   "nombre": "Girar video",
   "categoria": "Multimedia",
-  "estado": "NO",
+  "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "Media3 Transformer (rotación)"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > Girar video, Media3 Transformer 1.11.1: giros de 90/180 y espejos, MP4 en Descargas); probado en teléfono (Edge 30 Neo, Android 14, 2026-12-14) con un video sin audio: falta comprobar que el audio se conserva"
  },
  {
   "key": "multimedia/gif",
@@ -573,7 +573,7 @@
   "estado": "PARCIAL",
   "esfuerzo": "L",
   "enfoque": "N/E",
-  "nota": "ZIP sin contraseña hecho en la rama `claude/app-paridad` (Utilidades > Comprimir y extraer, `java.util.zip`, 3 niveles); sin probar en teléfono. Falta 7Z (commons-compress y XZ) y contraseña ZIP"
+  "nota": "ZIP sin contraseña hecho en la rama `claude/app-paridad` (Utilidades > Comprimir y extraer, `java.util.zip`, 3 niveles); probado en teléfono (Edge 30 Neo, Android 14, 2026-12-14). Falta 7Z (commons-compress y XZ) y contraseña ZIP"
  },
  {
   "key": "archivos/extraer",
@@ -582,7 +582,7 @@
   "estado": "PARCIAL",
   "esfuerzo": "L",
   "enfoque": "N/E",
-  "nota": "ZIP, TAR, TGZ y GZ hechos en la rama `claude/app-paridad` (Utilidades > Comprimir y extraer; rutas seguras, topes de 1 GB y 20.000 archivos, nombres CP850); sin probar en teléfono. Falta ZIP con contraseña, 7Z y RAR (revisar licencia)"
+  "nota": "ZIP, TAR, TGZ y GZ hechos en la rama `claude/app-paridad` (Utilidades > Comprimir y extraer; rutas seguras, topes de 1 GB y 20.000 archivos, nombres CP850); probado en teléfono (Edge 30 Neo, Android 14, 2026-12-14). Falta ZIP con contraseña, 7Z y RAR (revisar licencia)"
  },
  {
   "key": "archivos/renombrar",
@@ -591,7 +591,7 @@
   "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades, commit 78e6970); sin probar en teléfono"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades, commit 78e6970); probado en teléfono (Edge 30 Neo, Android 14, 2026-12-14)"
  },
  {
   "key": "qr/crear",
@@ -618,7 +618,7 @@
   "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades, commit 78e6970); sin probar en teléfono"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades, commit 78e6970); probado en teléfono (Edge 30 Neo, Android 14, 2026-12-14)"
  },
  {
   "key": "texto/comparar",
@@ -636,6 +636,6 @@
   "estado": "RAMA",
   "esfuerzo": "S",
   "enfoque": "N",
-  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > Resumir PDF): port de `summarize.ts` de la web (12 idiomas, TextRank, 3 largos, viñetas, sin encabezados repetidos, OCR si el PDF es escaneado); sin probar en teléfono"
+  "nota": "Hecho en la rama `claude/app-paridad` (Utilidades > Resumir PDF): port de `summarize.ts` de la web (12 idiomas, TextRank, 3 largos, viñetas, sin encabezados repetidos, OCR si el PDF es escaneado); probado en teléfono (Edge 30 Neo, Android 14, 2026-12-14)"
  }
 ]

@@ -20,13 +20,11 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -98,10 +96,7 @@ private fun OptionsCard(
         OptionField(R.string.rn_replace, options.replace) { onChange(options.copy(replace = it)) }
         OptionField(R.string.rn_prefix, options.prefix) { onChange(options.copy(prefix = it)) }
         OptionField(R.string.rn_suffix, options.suffix) { onChange(options.copy(suffix = it)) }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(text = stringResource(R.string.rn_numbering), modifier = Modifier.weight(1f))
-            Switch(checked = options.numbering, onCheckedChange = { onChange(options.copy(numbering = it)) })
-        }
+        SwitchRow(R.string.rn_numbering, options.numbering) { onChange(options.copy(numbering = it)) }
         if (options.numbering) {
             Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 val half = Modifier.weight(1f)

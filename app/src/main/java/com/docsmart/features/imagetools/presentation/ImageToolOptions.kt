@@ -18,11 +18,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -36,6 +34,7 @@ import com.docsmart.features.imagetools.domain.Orientation
 import com.docsmart.features.imagetools.domain.ResizeMode
 import com.docsmart.features.imagetools.domain.ResizeOptions
 import com.docsmart.features.utilities.presentation.SectionTitle
+import com.docsmart.features.utilities.presentation.SwitchRow
 import com.docsmart.features.utilities.presentation.UtilityCard
 
 private const val FIELD_MAX_CHARS = 5
@@ -147,10 +146,7 @@ private fun ExactFields(
         NumberField(R.string.img_width, options.width, half) { onOptions(options.copy(width = it)) }
         NumberField(R.string.img_height, options.height, half) { onOptions(options.copy(height = it)) }
     }
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-        Text(text = stringResource(R.string.img_keep_ratio), modifier = Modifier.weight(1f))
-        Switch(checked = options.keepRatio, onCheckedChange = { onOptions(options.copy(keepRatio = it)) })
-    }
+    SwitchRow(R.string.img_keep_ratio, options.keepRatio) { onOptions(options.copy(keepRatio = it)) }
 }
 
 @Composable
@@ -226,10 +222,7 @@ internal fun AdjustOptionsCard(
         AdjustSlider(R.string.img_saturation, options.saturation, enabled = !options.grayscale) {
             onOptions(options.copy(saturation = it))
         }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(text = stringResource(R.string.img_grayscale), modifier = Modifier.weight(1f))
-            Switch(checked = options.grayscale, onCheckedChange = { onOptions(options.copy(grayscale = it)) })
-        }
+        SwitchRow(R.string.img_grayscale, options.grayscale) { onOptions(options.copy(grayscale = it)) }
         TextButton(onClick = onReset, enabled = !options.isIdentity) { Text(stringResource(R.string.img_reset)) }
         FormatChips(format, onFormat)
     }
