@@ -14,8 +14,8 @@ import org.junit.jupiter.api.Test
  * Esta prueba falla si la app enlaza una herramienta que la copia no marca como `si`, o si la copia
  * marca `si` una herramienta que la app no enlaza: así la paridad no se desalinea en silencio.
  *
- * La web describe la app PUBLICADA, así que hay dos excepciones declaradas a mano:
- * [PENDING_IN_WEB] (ya en el código, aún sin publicar) y [HIDDEN_IN_APP].
+ * La web describe la app PUBLICADA, así que hay una excepción declarada a mano:
+ * [PENDING_IN_WEB] (ya en el código, aún sin publicar).
  */
 class ToolParityContractTest {
     private companion object {
@@ -40,9 +40,6 @@ class ToolParityContractTest {
                 "resumir-pdf",
                 "girar-video",
             )
-
-        /** La web las marca `si`, pero la app las tiene ocultas (`HIDDEN_FROM_UI`): no se enlazan. */
-        val HIDDEN_IN_APP = setOf("powerpoint-a-pdf", "pdf-a-word", "word-a-pdf", "excel-a-pdf")
     }
 
     private val parity: Map<String, String> = loadParity()
@@ -81,7 +78,7 @@ class ToolParityContractTest {
 
     @Test
     fun `toda herramienta declarada como si esta enlazada en la app`() {
-        val declared = parity.filterValues { it == "si" }.keys - HIDDEN_IN_APP
+        val declared = parity.filterValues { it == "si" }.keys
         val missing = declared.filter { it !in WebToolLinks.ROUTES }
         assertEquals(emptyList<String>(), missing, "el contrato marca como si herramientas que la app no enlaza")
     }

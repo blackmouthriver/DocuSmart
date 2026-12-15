@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
@@ -34,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
+import com.docsmart.BuildConfig
 import com.docsmart.R
 import com.docsmart.core.ads.AdConstants
 import com.docsmart.core.ui.components.DailyLimitDialog
@@ -43,11 +45,11 @@ import com.docsmart.core.ui.components.TooltipIconButton
 import com.docsmart.core.ui.theme.*
 import com.docsmart.features.converter.domain.model.ConversionResult
 import com.docsmart.features.converter.domain.model.ConversionType
-import com.docsmart.features.converter.domain.model.HIDDEN_FROM_UI
 import com.docsmart.features.converter.presentation.components.BatchConversionSuccess
 import com.docsmart.features.converter.presentation.components.ConversionProgress
 import com.docsmart.features.converter.presentation.components.ConversionSuccess
 import com.docsmart.features.scanner.presentation.rememberDocumentScannerAction
+import com.docsmart.features.webhost.domain.WebToolRoutes
 
 // Extraído de ConverterScreen (detekt: LongMethod) -- las 5 secciones por
 // categoría (Imagen/PDF/Word/Excel/PowerPoint) eran código casi idéntico
@@ -76,6 +78,8 @@ fun ConverterScreen(
     // el visor ya existente para el archivo recién convertido, en vez de
     // dejar la pantalla de éxito como destino final del flujo.
     onOpenDocument: (String) -> Unit = {},
+    // Conversiones que hace la web embebida (Word a PDF...): abre su herramienta en vez del flujo nativo.
+    onOpenWebTool: (String) -> Unit = {},
     viewModel: ConverterViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -267,23 +271,42 @@ fun ConverterScreen(
                 )
             }
 
-            val allTypes = ConversionType.entries.filterNot { it in HIDDEN_FROM_UI }
-            CONVERSION_CATEGORIES.forEach { category ->
-                val types = allTypes.filter { it.getCategoryForUi() == category.title }
-                if (types.isNotEmpty()) {
-                    item {
-                        ConversionSection(
-                            title = category.title,
-                            icon = category.icon,
-                            color = category.color,
-                            types = types,
-                            onTypeSelected = { viewModel.onTypeSelected(it) },
-                        )
-                    }
-                }
+            conversionSections(visibleConversionTypes(BuildConfig.WEB_HOST_BUNDLED)) {
+                openOrSelect(it, onOpenWebTool, viewModel::onTypeSelected)
             }
         }
     }
+}
+
+// Secciones de la grilla por categoría (extraído de ConverterScreen por detekt: LongMethod).
+private fun LazyListScope.conversionSections(
+    allTypes: List<ConversionType>,
+    onTypeSelected: (ConversionType) -> Unit,
+) {
+    CONVERSION_CATEGORIES.forEach { category ->
+        val types = allTypes.filter { it.getCategoryForUi() == category.title }
+        if (types.isNotEmpty()) {
+            item {
+                ConversionSection(
+                    title = category.title,
+                    icon = category.icon,
+                    color = category.color,
+                    types = types,
+                    onTypeSelected = onTypeSelected,
+                )
+            }
+        }
+    }
+}
+
+// Una conversión que hace la web embebida abre su herramienta; las demás siguen el flujo nativo.
+private fun openOrSelect(
+    type: ConversionType,
+    onOpenWebTool: (String) -> Unit,
+    onSelectNative: (ConversionType) -> Unit,
+) {
+    val webTool = WebToolRoutes.toolFor(type)
+    if (webTool != null && BuildConfig.WEB_HOST_BUNDLED) onOpenWebTool(webTool) else onSelectNative(type)
 }
 
 // Extraído de ConverterScreen (detekt: LongMethod) -- efectos y diálogo de

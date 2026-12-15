@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhost_unavailable">Tresna hau ez dago erabilgarri aplikazioaren bertsio honetan.</string>
+    <string name="webhost_save_title">Zer egin nahi duzu fitxategiarekin?</string>
+    <string name="webhost_crashed">Tresna itxi egin da memoria falta zelako. Saiatu fitxategi txikiago batekin.</string>
+</resources>

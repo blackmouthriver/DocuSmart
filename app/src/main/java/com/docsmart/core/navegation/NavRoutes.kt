@@ -47,6 +47,12 @@ sealed class NavRoutes(
         }
     }
 
+    /** Herramienta de la web embebida (features/webhost): `webtool/word-a-pdf`. */
+    data object WebTool : NavRoutes("webtool/{tool}") {
+        // La clave son letras minúsculas, números y guiones: no necesita codificarse (y esto corre en pruebas JVM).
+        fun createRoute(tool: String): String = "webtool/$tool"
+    }
+
     data object PdfTools : NavRoutes(
         "pdf_tools?initialTool={initialTool}&initialFileUri={initialFileUri}",
     ) {

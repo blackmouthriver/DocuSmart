@@ -3,6 +3,8 @@
 package com.docsmart.features.converter.presentation
 
 import com.docsmart.features.converter.domain.model.ConversionType
+import com.docsmart.features.converter.domain.model.HIDDEN_FROM_UI
+import com.docsmart.features.webhost.domain.WebToolRoutes
 
 // Lógica pura (sin Compose ni Android) de ConverterScreen, extraída para poder
 // testearla en JVM: agrupación de tipos por categoría, MIME del selector de
@@ -37,8 +39,16 @@ internal fun resolveInitialType(
     currentType: ConversionType?,
 ): ConversionType? {
     if (initialType == null || currentType != null) return null
-    return ConversionType.entries.find { it.name == initialType }
+    // Una conversión oculta (calidad insuficiente) no se abre por un enlace o acceso rápido.
+    return ConversionType.entries.find { it.name == initialType && it !in HIDDEN_FROM_UI }
 }
+
+/**
+ * Conversiones que muestra la grilla. Las ocultas que la web hace bien (WebToolRoutes.CONVERSIONS) se
+ * muestran solo si el build trae la web empaquetada; al elegirlas se abre la herramienta web embebida.
+ */
+internal fun visibleConversionTypes(webHostBundled: Boolean): List<ConversionType> =
+    ConversionType.entries.filter { it !in HIDDEN_FROM_UI || (webHostBundled && it in WebToolRoutes.CONVERSIONS) }
 
 internal fun ConversionType.getCategoryForUi(): String =
     when (this) {

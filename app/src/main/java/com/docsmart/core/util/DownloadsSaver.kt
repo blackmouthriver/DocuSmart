@@ -27,6 +27,9 @@ object DownloadsSaver {
             "csv" -> "text/csv"
             "jpg", "jpeg" -> "image/jpeg"
             "png" -> "image/png"
+            "docx" -> "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            "xlsx" -> "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+            "pptx" -> "application/vnd.openxmlformats-officedocument.presentationml.presentation"
             else -> "application/octet-stream"
         }
 

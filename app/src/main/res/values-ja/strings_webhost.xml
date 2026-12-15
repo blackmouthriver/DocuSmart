@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhost_unavailable">このツールは、このバージョンのアプリでは利用できません。</string>
+    <string name="webhost_save_title">ファイルをどうしますか？</string>
+    <string name="webhost_crashed">メモリ不足のためツールが終了しました。もっと小さいファイルで試してください。</string>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhost_unavailable">Cet outil n’est pas disponible dans cette version de l’application.</string>
+    <string name="webhost_save_title">Que veux-tu faire du fichier ?</string>
+    <string name="webhost_crashed">L’outil s’est fermé faute de mémoire. Essaie avec un fichier plus petit.</string>
+</resources>

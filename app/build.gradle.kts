@@ -1,4 +1,6 @@
 import com.android.build.api.variant.HasUnitTest
+import groovy.json.JsonSlurper
+import java.security.MessageDigest
 import java.util.Properties
 
 // Firma de release: valores reales en keystore.properties (gitignored, ver
@@ -55,6 +57,20 @@ configurations.all {
     exclude(group = "org.jetbrains", module = "annotations-java5")
 }
 
+// Empaqueta, dentro de la app, el build de la web (docusmart-web/dist) que necesitan las herramientas
+// que corren embebidas (features/webhost). NO se copia todo el dist (400 MB): se parte de las páginas de
+// esas herramientas en cada idioma (app/webhost-tools.json) y se siguen sus referencias hasta cerrar el
+// conjunto (scripts, estilos, wasm, fuentes). Los modelos de IA, imágenes de SEO, OCR y el resto del sitio
+// se quedan fuera.
+//
+// El dist se lee, nunca se escribe ni se compila desde aquí: lo genera la sesión de la web. Ruta:
+// -Pdocusmart.webDist=... o, por defecto, ../docusmart-web/dist junto a este repo. Si no existe, la app se
+// compila igual y BuildConfig.WEB_HOST_BUNDLED queda en false (las conversiones web siguen ocultas).
+val webDistDir: File =
+    (findProperty("docusmart.webDist") as String?)?.let { file(it) }
+        ?: rootProject.projectDir.resolve("../docusmart-web/dist")
+val webHostBundled = File(webDistDir, "assets").isDirectory
+
 android {
     namespace = "com.docsmart"
     compileSdk = 36
@@ -65,6 +81,8 @@ android {
         targetSdk = 36
         versionCode = 12
         versionName = "1.1.6"
+        // true si el dist de la web estaba disponible al compilar (tarea syncWebAssets, más abajo).
+        buildConfigField("boolean", "WEB_HOST_BUNDLED", webHostBundled.toString())
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Libera el registro de llamadas de MockK tras cada prueba (fuga de heap, ronda 20).
         testInstrumentationRunnerArguments["listener"] = "com.docsmart.core.ui.test.ClearMocksListener"
@@ -187,6 +205,115 @@ androidComponents {
                     .using(module("androidx.sqlite:sqlite-bundled-jvm:${libs.versions.sqlite.get()}"))
             }
         }
+    }
+}
+
+abstract class SyncWebAssetsTask : DefaultTask() {
+    @get:Internal
+    abstract val webDist: DirectoryProperty
+
+    @get:InputFile
+    abstract val toolsJson: RegularFileProperty
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    // El dist pesa cientos de MB: no se declara como entrada (calcular su huella tardaría más que copiar);
+    // la tarea decide sola con una marca hecha con las fechas del dist y el contenido de toolsJson.
+    init {
+        outputs.upToDateWhen { false }
+    }
+
+    private val referenced = Regex("""[A-Za-z0-9_.\-]+\.(?:js|mjs|css|wasm|woff2?|ttf|otf|png|svg|webp|json|bin|gz)""")
+    private val textExtensions = setOf("html", "js", "mjs", "css")
+
+    // Directorios del dist que no sirven a estas herramientas (aunque algún script los nombre).
+    private val excluded =
+        setOf("models", "img", "ocr", "ort", "assistant", "smarthy", "guias", "7z", "avif", "heic", "app", "assets") +
+            setOf("en", "pt", "fr", "it", "de", "ca", "eu", "ru", "ja", "ko", "zh")
+
+    // Motores de otras herramientas (IA, AVIF, 7-Zip, HEIC, video, OCR) que los mapas de importación
+    // perezosa del sitio nombran, pero que estas herramientas no cargan.
+    private val unrelatedAssets = Regex("(?i)(ort-wasm|avif_enc|avif_dec|7zz|heif|libheif|ffmpeg|tesseract|onnx|whisper)")
+
+    @TaskAction
+    fun sync() {
+        val dist = webDist.get().asFile
+        val out = outputDir.get().asFile
+        val tools = JsonSlurper().parse(toolsJson.get().asFile) as Map<*, *>
+
+        @Suppress("UNCHECKED_CAST")
+        val pages =
+            (tools["tools"] as Map<String, Map<String, String>>).values.flatMap { slugs ->
+                slugs.map { (lang, slug) -> if (lang == "es") "$slug.html" else "$lang/$slug.html" }
+            }
+        val stamp = stampOf(dist, pages)
+        val stampFile = File(out, ".stamp")
+        if (stampFile.exists() && stampFile.readText() == stamp) return
+
+        out.deleteRecursively()
+        val target = File(out, "web").apply { mkdirs() }
+        val assets = File(dist, "assets").listFiles().orEmpty().associateBy { it.name }
+
+        val copy = linkedSetOf<File>()
+        val queue = ArrayDeque<File>()
+        val seenDirs = linkedSetOf<String>()
+
+        fun add(file: File) {
+            if (copy.add(file) && file.extension.lowercase() in textExtensions) queue.add(file)
+        }
+        pages.map { File(dist, it) }.forEach { page ->
+            if (!page.isFile) throw GradleException("Falta ${page.relativeTo(dist)} en $dist: ¿dist viejo o incompleto?")
+            add(page)
+        }
+        while (queue.isNotEmpty()) {
+            val text = queue.removeFirst().readText()
+            referenced.findAll(text).forEach { match ->
+                if (!unrelatedAssets.containsMatchIn(match.value)) assets[match.value]?.let(::add)
+            }
+            dist.listFiles().orEmpty().filter { it.isDirectory && it.name !in excluded }.forEach { dir ->
+                if (text.contains("/${dir.name}/")) seenDirs.add(dir.name)
+            }
+        }
+        seenDirs.forEach { name -> File(dist, name).walkTopDown().filter { it.isFile }.forEach(copy::add) }
+
+        var bytes = 0L
+        copy.forEach { file ->
+            val relative = file.relativeTo(dist).path.replace('\\', '/')
+            // El empaquetado de Android descomprime y renombra los .gz: se guardan con otra extensión.
+            val name = if (relative.endsWith(".gz")) relative.removeSuffix(".gz") + ".gzdata" else relative
+            val dest = File(target, name).apply { parentFile.mkdirs() }
+            file.copyTo(dest, overwrite = true)
+            bytes += file.length()
+        }
+        stampFile.writeText(stamp)
+        logger.lifecycle(
+            "web-assets: ${copy.size} archivos, ${bytes / 1024 / 1024} MB (carpetas: ${seenDirs.joinToString()})",
+        )
+    }
+
+    private fun stampOf(
+        dist: File,
+        pages: List<String>,
+    ): String {
+        val sha = MessageDigest.getInstance("SHA-256")
+        sha.update(toolsJson.get().asFile.readBytes())
+        sha.update((excluded.sorted().toString() + unrelatedAssets.pattern).toByteArray())
+        sha.update(File(dist, "assets").lastModified().toString().toByteArray())
+        pages.forEach { sha.update("$it:${File(dist, it).lastModified()}".toByteArray()) }
+        return sha.digest().joinToString("") { "%02x".format(it) }
+    }
+}
+
+if (webHostBundled) {
+    val syncWebAssets =
+        tasks.register<SyncWebAssetsTask>("syncWebAssets") {
+            webDist.set(webDistDir)
+            toolsJson.set(layout.projectDirectory.file("webhost-tools.json"))
+            outputDir.set(layout.buildDirectory.dir("generated/web-assets"))
+        }
+    androidComponents.onVariants { variant ->
+        variant.sources.assets?.addGeneratedSourceDirectory(syncWebAssets, SyncWebAssetsTask::outputDir)
     }
 }
 
@@ -557,6 +684,8 @@ dependencies {
     // bcpkix-jdk15on:1.70 transitivo (misma versión que la declaración
     // explícita de bcpkix-jdk15on más abajo), así que el exclude de
     // bouncycastle que tenía itext7-core no hacía falta repetirlo acá.
+    // Anfitrión web (features/webhost): WebViewAssetLoader y scripts al inicio del documento.
+    implementation("androidx.webkit:webkit:1.11.0-alpha02")
     implementation("com.itextpdf:forms:7.2.5")
     implementation("com.itextpdf:io:7.2.5")
     implementation("com.itextpdf:kernel:7.2.5")
@@ -763,8 +892,6 @@ dependencies {
     androidTestRuntimeOnly("io.mockk:mockk-agent-android:1.13.13")
     androidTestRuntimeOnly("io.mockk:mockk-agent:1.13.13")
     debugImplementation(libs.androidx.compose.ui.tooling)
-    // Spike del anfitrion web (WP2): solo debug, para servir el build de la web desde assets.
-    debugImplementation("androidx.webkit:webkit:1.11.0-alpha02")
     // El manifest de la actividad de test (ComposeTestActivity) se consume
     // vía manifest merge, no por código Kotlin compilado contra esta librería.
     debugRuntimeOnly(libs.androidx.compose.ui.test.manifest)

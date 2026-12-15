@@ -64,6 +64,22 @@ class DownloadsSaverTest {
     }
 
     @Test
+    fun `mimeTypeForExtension reconoce los formatos de Office que entregan las herramientas web`() {
+        assertEquals(
+            "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            DownloadsSaver.mimeTypeForExtension("docx"),
+        )
+        assertEquals(
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            DownloadsSaver.mimeTypeForExtension("xlsx"),
+        )
+        assertEquals(
+            "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            DownloadsSaver.mimeTypeForExtension("pptx"),
+        )
+    }
+
+    @Test
     fun `mimeTypeForExtension cae a octet-stream para una extension desconocida`() {
         assertEquals("application/octet-stream", DownloadsSaver.mimeTypeForExtension("xyz"))
     }

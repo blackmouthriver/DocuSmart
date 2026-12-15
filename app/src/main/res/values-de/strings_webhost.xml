@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhost_unavailable">Dieses Werkzeug ist in dieser Version der App nicht verfügbar.</string>
+    <string name="webhost_save_title">Was möchtest du mit der Datei tun?</string>
+    <string name="webhost_crashed">Das Werkzeug wurde wegen Speichermangels beendet. Versuche es mit einer kleineren Datei.</string>
+</resources>

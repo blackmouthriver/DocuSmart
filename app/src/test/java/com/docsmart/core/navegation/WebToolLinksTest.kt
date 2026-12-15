@@ -4,6 +4,7 @@ import android.content.Intent
 import com.docsmart.features.converter.domain.model.ConversionType
 import com.docsmart.features.converter.domain.model.HIDDEN_FROM_UI
 import com.docsmart.features.pdftools.presentation.PdfTool
+import com.docsmart.features.webhost.domain.WebToolRoutes
 import com.docsmart.webLinkRoute
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
@@ -87,14 +88,15 @@ class WebToolLinksTest {
 
     @Test
     fun `ningun enlace abre una conversion oculta en la app`() {
-        // Antes /word-a-pdf, /excel-a-pdf y /pdf-a-word abrian conversiones ocultas por calidad.
+        // Antes /word-a-pdf, /excel-a-pdf y /pdf-a-word abrian conversiones ocultas por calidad; ahora
+        // abren la herramienta de la web embebida (webtool/...), no la conversion nativa oculta.
         val hidden =
             WebToolLinks.ROUTES.filterValues { route ->
                 route.startsWith("converter?initialType=") &&
                     ConversionType.valueOf(route.substringAfter("=")) in HIDDEN_FROM_UI
             }
         assertEquals(emptyMap<String, String>(), hidden)
-        assertNull(routeForWebLink("https", "docusmart.online", "/word-a-pdf"))
+        assertEquals("webtool/word-a-pdf", routeForWebLink("https", "docusmart.online", "/word-a-pdf"))
     }
 
     @Test
@@ -111,6 +113,7 @@ class WebToolLinksTest {
                 route.startsWith("pdf_tools?initialTool=") ->
                     PdfTool.valueOf(route.substringAfter("=")).also { assertTrue(it != PdfTool.NONE, tool) }
                 route.startsWith("converter?initialType=") -> ConversionType.valueOf(route.substringAfter("="))
+                route.startsWith("webtool/") -> assertTrue(WebToolRoutes.isWebTool(route.substringAfter("/")), tool)
                 else ->
                     assertTrue(route in SCREEN_ROUTES, "$tool -> $route")
             }

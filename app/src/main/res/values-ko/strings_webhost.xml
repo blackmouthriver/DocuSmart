@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webhost_unavailable">이 도구는 이 버전의 앱에서 사용할 수 없습니다.</string>
+    <string name="webhost_save_title">파일을 어떻게 할까요?</string>
+    <string name="webhost_crashed">메모리가 부족해 도구가 종료되었습니다. 더 작은 파일로 다시 시도하세요.</string>
+</resources>

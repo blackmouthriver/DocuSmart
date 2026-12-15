@@ -65,6 +65,8 @@ import com.docsmart.features.utilities.presentation.UtilitiesMenuScreen
 import com.docsmart.features.utilities.presentation.WordCounterScreen
 import com.docsmart.features.videotools.presentation.VideoRotateScreen
 import com.docsmart.features.viewer.presentation.ViewerScreen
+import com.docsmart.features.webhost.domain.WebToolRoutes
+import com.docsmart.features.webhost.presentation.WebToolScreen
 import timber.log.Timber
 import java.io.File
 
@@ -148,6 +150,20 @@ fun DocuSmartNavGraph(
                 initialFileUri = backStackEntry.arguments?.getString("initialFileUri"),
                 initialFileCategory = backStackEntry.arguments?.getString("initialFileCategory"),
                 onOpenDocument = { path -> navController.navigate(NavRoutes.Viewer.createRoute(path)) },
+                onOpenWebTool = { tool -> navController.navigate(NavRoutes.WebTool.createRoute(tool)) },
+            )
+        }
+
+        // ── Herramienta de la web embebida ────────────────────────────────────
+        composable(
+            route = NavRoutes.WebTool.route,
+            arguments = listOf(navArgument("tool") { type = NavType.StringType }),
+        ) { backStackEntry ->
+            val tool = backStackEntry.arguments?.getString("tool").orEmpty()
+            WebToolScreen(
+                tool = tool,
+                title = WebToolRoutes.titleFor(tool),
+                onBack = { navController.popBackStack() },
             )
         }
 

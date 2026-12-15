@@ -1,0 +1,61 @@
+{
+  "_nota": "Herramientas web que corren embebidas (features/webhost). Fuente de la tarea syncWebAssets y de WebToolRoutes (WebToolRoutesTest las compara).",
+  "tools": {
+    "word-a-pdf": {
+      "es": "word-a-pdf",
+      "en": "word-to-pdf",
+      "pt": "word-para-pdf",
+      "fr": "word-en-pdf",
+      "it": "word-in-pdf",
+      "de": "word-in-pdf",
+      "ca": "word-a-pdf",
+      "eu": "wordetik-pdfra",
+      "ru": "word-to-pdf",
+      "ja": "word-to-pdf",
+      "ko": "word-to-pdf",
+      "zh": "word-to-pdf"
+    },
+    "excel-a-pdf": {
+      "es": "excel-a-pdf",
+      "en": "excel-to-pdf",
+      "pt": "excel-para-pdf",
+      "fr": "excel-en-pdf",
+      "it": "excel-in-pdf",
+      "de": "excel-in-pdf",
+      "ca": "excel-a-pdf",
+      "eu": "exceletik-pdfra",
+      "ru": "excel-to-pdf",
+      "ja": "excel-to-pdf",
+      "ko": "excel-to-pdf",
+      "zh": "excel-to-pdf"
+    },
+    "powerpoint-a-pdf": {
+      "es": "powerpoint-a-pdf",
+      "en": "powerpoint-to-pdf",
+      "pt": "powerpoint-para-pdf",
+      "fr": "powerpoint-en-pdf",
+      "it": "powerpoint-in-pdf",
+      "de": "powerpoint-in-pdf",
+      "ca": "powerpoint-a-pdf",
+      "eu": "powerpoint-pdfra",
+      "ru": "powerpoint-to-pdf",
+      "ja": "powerpoint-to-pdf",
+      "ko": "powerpoint-to-pdf",
+      "zh": "powerpoint-to-pdf"
+    },
+    "pdf-a-word": {
+      "es": "pdf-a-word",
+      "en": "pdf-to-word",
+      "pt": "pdf-para-word",
+      "fr": "pdf-en-word",
+      "it": "pdf-in-word",
+      "de": "pdf-in-word",
+      "ca": "pdf-a-word",
+      "eu": "pdftik-wordera",
+      "ru": "pdf-to-word",
+      "ja": "pdf-to-word",
+      "ko": "pdf-to-word",
+      "zh": "pdf-to-word"
+    }
+  }
+}
