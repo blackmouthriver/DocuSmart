@@ -23,6 +23,7 @@ import io.mockk.every
 import io.mockk.just
 import io.mockk.mockk
 import io.mockk.mockkObject
+import io.mockk.mockkStatic
 import io.mockk.runs
 import io.mockk.slot
 import io.mockk.unmockkAll
@@ -301,6 +302,41 @@ class PdfToolsViewModelTest {
             // El nombre se sanea antes de llegar al use case (path traversal).
             coVerify(exactly = 1) { compressPdf(uriA, 40, "mi informe", messages.compress) }
             verify(exactly = 1) { dailyLimitManager.registerPdfTool("COMPRESS") }
+        }
+
+    @Test
+    fun `continueWith abre la herramienta elegida con el PDF resultante ya seleccionado`() =
+        runTest {
+            val output = File.createTempFile("resultado", ".pdf")
+            try {
+                mockkStatic(Uri::class)
+                every { Uri.fromFile(output) } returns uriB
+                selectCompressWithPdf()
+                stubCompress(PdfToolResult.Success(output, "listo"))
+                viewModel.execute(messages)
+
+                viewModel.continueWith(PdfTool.SIGN)
+
+                val state = viewModel.uiState.value
+                state.selectedTool shouldBe PdfTool.SIGN
+                state.selectedPdfs shouldBe listOf(uriB)
+                state.result shouldBe null
+            } finally {
+                output.delete()
+            }
+        }
+
+    @Test
+    fun `continueWith sin resultado o con el archivo borrado no cambia nada`() =
+        runTest {
+            selectCompressWithPdf()
+            viewModel.continueWith(PdfTool.SIGN)
+            viewModel.uiState.value.selectedTool shouldBe PdfTool.COMPRESS
+
+            stubCompress(success("ya-no-existe.pdf"))
+            viewModel.execute(messages)
+            viewModel.continueWith(PdfTool.SIGN)
+            viewModel.uiState.value.selectedTool shouldBe PdfTool.COMPRESS
         }
 
     @Test

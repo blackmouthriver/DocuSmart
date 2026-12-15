@@ -60,6 +60,7 @@ import com.docsmart.features.pdftools.presentation.components.FillFormScreen
 import com.docsmart.features.pdftools.presentation.components.MergePdfScreen
 import com.docsmart.features.pdftools.presentation.components.NumberPagesScreen
 import com.docsmart.features.pdftools.presentation.components.OcrPdfScreen
+import com.docsmart.features.pdftools.presentation.components.PdfNextSteps
 import com.docsmart.features.pdftools.presentation.components.PdfToolsMenu
 import com.docsmart.features.pdftools.presentation.components.RedactPdfScreen
 import com.docsmart.features.pdftools.presentation.components.ReorderPagesScreen
@@ -539,6 +540,13 @@ fun PdfToolsScreen(
                             },
                             onSaveClick = { viewModel.saveToDownloads(context, saveErrorMessage) },
                             onNewOperation = { viewModel.reset() },
+                            modifier = Modifier.padding(horizontal = 20.dp),
+                        )
+                    }
+                    item {
+                        PdfNextSteps(
+                            suggestions = suggestNextPdfTools(uiState.selectedTool),
+                            onSelect = viewModel::continueWith,
                             modifier = Modifier.padding(horizontal = 20.dp),
                         )
                     }

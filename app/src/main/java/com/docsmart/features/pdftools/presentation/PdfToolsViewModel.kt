@@ -811,6 +811,23 @@ class PdfToolsViewModel
             _uiState.update { PdfToolsUiState() }
         }
 
+        /** «¿Y ahora?»: abre [tool] con el PDF que acaba de salir de la herramienta actual ya elegido. */
+        fun continueWith(tool: PdfTool) {
+            val output = (_uiState.value.result as? PdfToolResult.Success)?.outputFile ?: return
+            if (tool == PdfTool.NONE || !output.exists()) return
+            executeJob?.cancel()
+            executeJob = null
+            DocuSmartAnalytics.logPdfTool(tool.name)
+            _uiState.update {
+                PdfToolsUiState(
+                    selectedTool = tool,
+                    selectedPdfs = listOf(Uri.fromFile(output)),
+                    toolUseCount = dailyLimitManager.getPdfToolCount(tool.name),
+                    toolUseLimit = dailyLimitManager.getPdfToolLimit(),
+                )
+            }
+        }
+
         fun dismissError() {
             _uiState.update { it.copy(errorMessage = null) }
         }

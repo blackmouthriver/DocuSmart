@@ -5,6 +5,31 @@ import org.junit.jupiter.api.Test
 
 class PdfToolsLogicTest {
     @Test
+    fun `suggestNextPdfTools sigue el flujo de unir a comprimir y firmar`() {
+        suggestNextPdfTools(PdfTool.MERGE) shouldBe listOf(PdfTool.COMPRESS, PdfTool.SIGN, PdfTool.NUMBER_PAGES)
+        suggestNextPdfTools(PdfTool.COMPRESS) shouldBe listOf(PdfTool.SIGN, PdfTool.MERGE, PdfTool.NUMBER_PAGES)
+    }
+
+    @Test
+    fun `suggestNextPdfTools nunca repite la herramienta que acaba de usarse y completa con las de uso comun`() {
+        PdfTool.entries.forEach { tool ->
+            val next = suggestNextPdfTools(tool)
+            next.contains(tool) shouldBe false
+            next.distinct() shouldBe next
+        }
+        suggestNextPdfTools(PdfTool.WATERMARK) shouldBe listOf(PdfTool.COMPRESS, PdfTool.SIGN, PdfTool.MERGE)
+        suggestNextPdfTools(PdfTool.ROTATE, limit = 5).size shouldBe 5
+    }
+
+    @Test
+    fun `suggestNextPdfTools no sugiere nada si el resultado no continua en otra herramienta`() {
+        suggestNextPdfTools(PdfTool.SPLIT) shouldBe emptyList()
+        suggestNextPdfTools(PdfTool.COMPARE) shouldBe emptyList()
+        suggestNextPdfTools(PdfTool.EXTRACT_IMAGES) shouldBe emptyList()
+        suggestNextPdfTools(PdfTool.NONE) shouldBe emptyList()
+    }
+
+    @Test
     fun `parseInitialPdfTool resuelve un nombre valido del enum`() {
         parseInitialPdfTool("OCR") shouldBe PdfTool.OCR
         parseInitialPdfTool("SIGN") shouldBe PdfTool.SIGN
