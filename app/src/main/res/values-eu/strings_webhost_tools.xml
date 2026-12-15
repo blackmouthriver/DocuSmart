@@ -12,4 +12,6 @@
     <string name="webtool_marca_de_agua_imagen">Ur-marka irudietan</string>
     <string name="webtool_comparar_textos">Testuak alderatu</string>
     <string name="webtool_imagen_a_avif">Iruditik AVIFera</string>
+    <string name="webtool_comprimir_archivos">Konprimitu fitxategiak (ZIP eta 7Z)</string>
+    <string name="webtool_descomprimir_archivos">Deskonprimitu RAR, ZIP eta 7Z</string>
 </resources>

@@ -16,7 +16,7 @@
     <string name="arc_create_zip">Criar ZIP em Downloads</string>
     <string name="arc_creating">Criando o ZIP…</string>
     <string name="arc_pick_archive">Escolher um ZIP, TAR, TGZ ou GZ</string>
-    <string name="arc_extract_note">Depois você escolhe a pasta onde os arquivos serão salvos; é criada uma subpasta com o nome do compactado. Para 7Z e RAR use a web.</string>
+    <string name="arc_extract_note">Depois você escolhe a pasta onde os arquivos serão salvos; é criada uma subpasta com o nome do compactado. Para 7Z e RAR use «Descompactar RAR, ZIP e 7Z».</string>
     <string name="arc_choose_folder">Escolher pasta e extrair</string>
     <string name="arc_extracting">Extraindo… Arquivos: %1$d</string>
     <string name="arc_done">Pronto. Arquivos extraídos: %1$d, em «%2$s»</string>

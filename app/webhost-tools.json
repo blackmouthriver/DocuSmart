@@ -9,6 +9,22 @@
       "dirs": [
         "avif"
       ]
+    },
+    "comprimir-archivos": {
+      "assets": [
+        "7zz.es6"
+      ],
+      "dirs": [
+        "7z"
+      ]
+    },
+    "descomprimir-archivos": {
+      "assets": [
+        "7zz.es6"
+      ],
+      "dirs": [
+        "7z"
+      ]
     }
   },
   "tools": {
@@ -235,6 +251,34 @@
       "ja": "image-to-avif",
       "ko": "image-to-avif",
       "zh": "image-to-avif"
+    },
+    "comprimir-archivos": {
+      "es": "comprimir-archivos",
+      "en": "zip-files",
+      "pt": "compactar-arquivos",
+      "fr": "compresser-fichiers",
+      "it": "comprimere-file",
+      "de": "dateien-komprimieren",
+      "ca": "comprimir-fitxers",
+      "eu": "fitxategiak-konprimitu",
+      "ru": "zip-files",
+      "ja": "zip-files",
+      "ko": "zip-files",
+      "zh": "zip-files"
+    },
+    "descomprimir-archivos": {
+      "es": "descomprimir-archivos",
+      "en": "unzip-files",
+      "pt": "descompactar-arquivos",
+      "fr": "decompresser-fichiers",
+      "it": "decomprimere-file",
+      "de": "dateien-entpacken",
+      "ca": "descomprimir-fitxers",
+      "eu": "fitxategiak-deskonprimitu",
+      "ru": "unzip-files",
+      "ja": "unzip-files",
+      "ko": "unzip-files",
+      "zh": "unzip-files"
     }
   }
 }

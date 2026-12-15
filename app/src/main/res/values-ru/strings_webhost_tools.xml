@@ -12,4 +12,6 @@
     <string name="webtool_marca_de_agua_imagen">Водяной знак на изображениях</string>
     <string name="webtool_comparar_textos">Сравнение текстов</string>
     <string name="webtool_imagen_a_avif">Изображение в AVIF</string>
+    <string name="webtool_comprimir_archivos">Сжать файлы (ZIP и 7Z)</string>
+    <string name="webtool_descomprimir_archivos">Распаковать RAR, ZIP и 7Z</string>
 </resources>

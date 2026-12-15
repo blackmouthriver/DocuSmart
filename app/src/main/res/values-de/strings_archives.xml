@@ -16,7 +16,7 @@
     <string name="arc_create_zip">ZIP in Downloads erstellen</string>
     <string name="arc_creating">ZIP wird erstellt…</string>
     <string name="arc_pick_archive">ZIP, TAR, TGZ oder GZ wählen</string>
-    <string name="arc_extract_note">Danach wählst du den Ordner für die Dateien; es wird ein Unterordner mit dem Namen des Archivs angelegt. Für 7Z und RAR nutze das Web.</string>
+    <string name="arc_extract_note">Danach wählst du den Ordner für die Dateien; es wird ein Unterordner mit dem Namen des Archivs angelegt. Für 7Z und RAR nutze „RAR, ZIP und 7Z entpacken“.</string>
     <string name="arc_choose_folder">Ordner wählen und entpacken</string>
     <string name="arc_extracting">Wird entpackt… Dateien: %1$d</string>
     <string name="arc_done">Fertig. Entpackte Dateien: %1$d, in „%2$s“</string>

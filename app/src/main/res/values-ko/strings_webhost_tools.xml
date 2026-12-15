@@ -12,4 +12,6 @@
     <string name="webtool_marca_de_agua_imagen">이미지에 워터마크 넣기</string>
     <string name="webtool_comparar_textos">텍스트 비교</string>
     <string name="webtool_imagen_a_avif">이미지를 AVIF로</string>
+    <string name="webtool_comprimir_archivos">파일 압축(ZIP 및 7Z)</string>
+    <string name="webtool_descomprimir_archivos">RAR, ZIP, 7Z 압축 해제</string>
 </resources>

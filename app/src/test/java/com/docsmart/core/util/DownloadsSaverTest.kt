@@ -80,6 +80,12 @@ class DownloadsSaverTest {
     }
 
     @Test
+    fun `mimeTypeForExtension reconoce ZIP y 7Z de las herramientas de archivos`() {
+        assertEquals("application/zip", DownloadsSaver.mimeTypeForExtension("zip"))
+        assertEquals("application/x-7z-compressed", DownloadsSaver.mimeTypeForExtension("7z"))
+    }
+
+    @Test
     fun `mimeTypeForExtension cae a octet-stream para una extension desconocida`() {
         assertEquals("application/octet-stream", DownloadsSaver.mimeTypeForExtension("xyz"))
     }

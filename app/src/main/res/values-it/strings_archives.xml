@@ -16,7 +16,7 @@
     <string name="arc_create_zip">Crea lo ZIP in Download</string>
     <string name="arc_creating">Creazione dello ZIP…</string>
     <string name="arc_pick_archive">Scegli uno ZIP, TAR, TGZ o GZ</string>
-    <string name="arc_extract_note">Poi scegli la cartella dove salvare i file; viene creata una sottocartella con il nome dell’archivio. Per 7Z e RAR usa il web.</string>
+    <string name="arc_extract_note">Poi scegli la cartella dove salvare i file; viene creata una sottocartella con il nome dell’archivio. Per 7Z e RAR usa «Decomprimere RAR, ZIP e 7Z».</string>
     <string name="arc_choose_folder">Scegli la cartella ed estrai</string>
     <string name="arc_extracting">Estrazione… File: %1$d</string>
     <string name="arc_done">Fatto. File estratti: %1$d, in «%2$s»</string>

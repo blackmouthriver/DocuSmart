@@ -16,7 +16,7 @@
     <string name="arc_create_zip">Create ZIP in Downloads</string>
     <string name="arc_creating">Creating the ZIP…</string>
     <string name="arc_pick_archive">Choose a ZIP, TAR, TGZ or GZ</string>
-    <string name="arc_extract_note">Then you pick the folder where the files are saved; a subfolder named after the archive is created. For 7Z and RAR use the web.</string>
+    <string name="arc_extract_note">Then you pick the folder where the files are saved; a subfolder named after the archive is created. For 7Z and RAR use “Extract RAR, ZIP and 7Z”.</string>
     <string name="arc_choose_folder">Choose folder and extract</string>
     <string name="arc_extracting">Extracting… Files: %1$d</string>
     <string name="arc_done">Done. Files extracted: %1$d, into “%2$s”</string>

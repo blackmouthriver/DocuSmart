@@ -12,4 +12,6 @@
     <string name="webtool_marca_de_agua_imagen">给图片加水印</string>
     <string name="webtool_comparar_textos">文本对比</string>
     <string name="webtool_imagen_a_avif">图片转 AVIF</string>
+    <string name="webtool_comprimir_archivos">压缩文件（ZIP 和 7Z）</string>
+    <string name="webtool_descomprimir_archivos">解压 RAR、ZIP 和 7Z</string>
 </resources>

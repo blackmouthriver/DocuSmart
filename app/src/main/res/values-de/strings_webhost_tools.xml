@@ -12,4 +12,6 @@
     <string name="webtool_marca_de_agua_imagen">Wasserzeichen auf Bildern</string>
     <string name="webtool_comparar_textos">Texte vergleichen</string>
     <string name="webtool_imagen_a_avif">Bild in AVIF</string>
+    <string name="webtool_comprimir_archivos">Dateien komprimieren (ZIP und 7Z)</string>
+    <string name="webtool_descomprimir_archivos">RAR, ZIP und 7Z entpacken</string>
 </resources>

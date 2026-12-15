@@ -16,7 +16,7 @@
     <string name="arc_create_zip">다운로드에 ZIP 만들기</string>
     <string name="arc_creating">ZIP 만드는 중…</string>
     <string name="arc_pick_archive">ZIP, TAR, TGZ 또는 GZ 선택</string>
-    <string name="arc_extract_note">이후 파일을 저장할 폴더를 선택합니다. 압축 파일 이름의 하위 폴더가 만들어집니다. 7Z와 RAR은 웹을 이용하세요.</string>
+    <string name="arc_extract_note">이후 파일을 저장할 폴더를 선택합니다. 압축 파일 이름의 하위 폴더가 만들어집니다. 7Z와 RAR은 “RAR, ZIP, 7Z 압축 해제”을(를) 이용하세요.</string>
     <string name="arc_choose_folder">폴더 선택 후 풀기</string>
     <string name="arc_extracting">압축 푸는 중… 파일 %1$d개</string>
     <string name="arc_done">완료: 파일 %1$d개를 “%2$s”에 풀었습니다</string>

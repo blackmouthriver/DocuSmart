@@ -38,6 +38,8 @@ class ToolParityContractTest {
                 "ajustar-imagen",
                 "quitar-fondo",
                 "foto-tamano-documento",
+                "comprimir-archivos",
+                "descomprimir-archivos",
                 "imagen-a-texto",
                 "resumir-pdf",
                 "girar-video",

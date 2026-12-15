@@ -12,4 +12,6 @@
     <string name="webtool_marca_de_agua_imagen">Watermark images</string>
     <string name="webtool_comparar_textos">Compare texts</string>
     <string name="webtool_imagen_a_avif">Image to AVIF</string>
+    <string name="webtool_comprimir_archivos">Compress files (ZIP and 7Z)</string>
+    <string name="webtool_descomprimir_archivos">Extract RAR, ZIP and 7Z</string>
 </resources>

@@ -16,7 +16,7 @@
     <string name="arc_create_zip">ダウンロードに ZIP を作成</string>
     <string name="arc_creating">ZIP を作成中…</string>
     <string name="arc_pick_archive">ZIP・TAR・TGZ・GZ を選択</string>
-    <string name="arc_extract_note">続いてファイルの保存先フォルダを選びます。圧縮ファイル名のサブフォルダが作成されます。7Z と RAR はウェブ版をご利用ください。</string>
+    <string name="arc_extract_note">続いてファイルの保存先フォルダを選びます。圧縮ファイル名のサブフォルダが作成されます。7Z と RAR は「RAR・ZIP・7Zを展開」をご利用ください。</string>
     <string name="arc_choose_folder">フォルダを選んで展開</string>
     <string name="arc_extracting">展開中… %1$d 個のファイル</string>
     <string name="arc_done">完了: %1$d 個のファイルを「%2$s」に展開しました</string>

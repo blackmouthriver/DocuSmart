@@ -12,4 +12,6 @@
     <string name="webtool_marca_de_agua_imagen">Marca d\'aigua a imatges</string>
     <string name="webtool_comparar_textos">Comparar textos</string>
     <string name="webtool_imagen_a_avif">Imatge a AVIF</string>
+    <string name="webtool_comprimir_archivos">Comprimir fitxers (ZIP i 7Z)</string>
+    <string name="webtool_descomprimir_archivos">Descomprimir RAR, ZIP i 7Z</string>
 </resources>

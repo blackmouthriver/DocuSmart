@@ -66,7 +66,8 @@ object WebHostScripts {
      * que no hacen falta dentro de la app y tapan botones. Se oculta todo menos la herramienta (`.tp-tool`),
      * y dentro de ella lo que sale de la app o de este origen: compartir la app en redes y calificarla
      * (`.share-app`), enlaces a otras herramientas web no empaquetadas (`.next-steps`) y guardar en Google
-     * Drive o Dropbox (los botones 3.º y 4.º de `.save-options`, que necesitan red).
+     * Drive o Dropbox (los botones 3.º y 4.º de `.save-options`, que necesitan red) y «Agregar una carpeta»
+     * (el WebView no tiene selector de carpetas: abriría el de archivos).
      * Depende de los nombres de clase de la web: si cambian, solo se vería más de la cuenta.
      */
     val HIDE_PAGE_CHROME =
@@ -74,7 +75,8 @@ object WebHostScripts {
         (function () {
           var css = 'header.tp-nav, .skip-link, .tp-hero, main > section:not(.tp-tool), footer, .site-foot,' +
             ' .ds-consent, [class*="assistant"], [class*="smarthy"], [class*="launcher"],' +
-            ' .share-app, .next-steps, .save-options > button:nth-child(n+3) { display: none !important; }' +
+            ' .share-app, .next-steps, .save-options > button:nth-child(n+3),' +
+            ' button:has(+ input[webkitdirectory]) { display: none !important; }' +
             ' .tp-tool { margin-top: 0 !important; padding-top: 12px !important; }' +
             ' body.tool-page { padding-top: 0 !important; }';
           var style = document.createElement('style');

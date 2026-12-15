@@ -9,9 +9,11 @@ import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.Compare
 import androidx.compose.material.icons.rounded.Crop
 import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.FolderZip
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Receipt
 import androidx.compose.material.icons.rounded.Slideshow
+import androidx.compose.material.icons.rounded.Unarchive
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -62,6 +64,18 @@ object WebToolCatalog {
                 ColorImage,
             ),
             WebToolEntry("comparar-textos", R.string.webtool_comparar_textos, Icons.Rounded.Compare, ColorExcel),
+            WebToolEntry(
+                "comprimir-archivos",
+                R.string.webtool_comprimir_archivos,
+                Icons.Rounded.FolderZip,
+                InfoCyan,
+            ),
+            WebToolEntry(
+                "descomprimir-archivos",
+                R.string.webtool_descomprimir_archivos,
+                Icons.Rounded.Unarchive,
+                InfoCyan,
+            ),
         )
 
     @StringRes

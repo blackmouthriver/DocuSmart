@@ -16,7 +16,7 @@
     <string name="arc_create_zip">Crea el ZIP a Baixades</string>
     <string name="arc_creating">Creant el ZIP…</string>
     <string name="arc_pick_archive">Tria un ZIP, TAR, TGZ o GZ</string>
-    <string name="arc_extract_note">Després tries la carpeta on es desen els fitxers; es crea una subcarpeta amb el nom del comprimit. Per a 7Z i RAR fes servir el web.</string>
+    <string name="arc_extract_note">Després tries la carpeta on es desen els fitxers; es crea una subcarpeta amb el nom del comprimit. Per a 7Z i RAR fes servir «Descomprimir RAR, ZIP i 7Z».</string>
     <string name="arc_choose_folder">Tria la carpeta i extreu</string>
     <string name="arc_extracting">Extraient… Fitxers: %1$d</string>
     <string name="arc_done">Fet. Fitxers extrets: %1$d, a «%2$s»</string>

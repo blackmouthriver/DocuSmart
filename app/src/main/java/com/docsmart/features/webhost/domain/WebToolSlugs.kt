@@ -227,4 +227,32 @@ internal val WEB_TOOL_SLUGS: Map<String, Map<String, String>> =
                 "ko" to "image-to-avif",
                 "zh" to "image-to-avif",
             ),
+        "comprimir-archivos" to
+            mapOf(
+                "en" to "zip-files",
+                "pt" to "compactar-arquivos",
+                "fr" to "compresser-fichiers",
+                "it" to "comprimere-file",
+                "de" to "dateien-komprimieren",
+                "ca" to "comprimir-fitxers",
+                "eu" to "fitxategiak-konprimitu",
+                "ru" to "zip-files",
+                "ja" to "zip-files",
+                "ko" to "zip-files",
+                "zh" to "zip-files",
+            ),
+        "descomprimir-archivos" to
+            mapOf(
+                "en" to "unzip-files",
+                "pt" to "descompactar-arquivos",
+                "fr" to "decompresser-fichiers",
+                "it" to "decomprimere-file",
+                "de" to "dateien-entpacken",
+                "ca" to "descomprimir-fitxers",
+                "eu" to "fitxategiak-deskonprimitu",
+                "ru" to "unzip-files",
+                "ja" to "unzip-files",
+                "ko" to "unzip-files",
+                "zh" to "unzip-files",
+            ),
     )

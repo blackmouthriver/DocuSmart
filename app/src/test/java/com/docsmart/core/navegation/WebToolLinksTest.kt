@@ -68,9 +68,10 @@ class WebToolLinksTest {
         assertNull(routeForWebLink("https", "docusmart.online", "/privacidad"))
         assertNull(routeForWebLink("https", "docusmart.online", "/guias/unir-pdf-en-el-celular"))
         assertEquals("img_remove_bg", routeForWebLink("https", "docusmart.online", "/quitar-fondo"))
-        // La web hace 7Z, RAR y contraseña: se queda en la web hasta que la app iguale eso.
-        assertNull(routeForWebLink("https", "docusmart.online", "/comprimir-archivos"))
-        assertNull(routeForWebLink("https", "docusmart.online", "/descomprimir-archivos"))
+        // 7Z, RAR y contraseña los hace la web embebida (el ZIP sencillo sigue en la pantalla nativa).
+        listOf("comprimir-archivos", "descomprimir-archivos").forEach {
+            assertEquals("webtool/$it", routeForWebLink("https", "docusmart.online", "/$it"))
+        }
         assertNull(routeForWebLink("https", "evil.example", "/unir-pdf"))
         assertNull(routeForWebLink("http", "docusmart.online", "/unir-pdf"))
         assertNull(routeForWebLink("content", "docusmart.online", "/unir-pdf"))

@@ -12,4 +12,6 @@
     <string name="webtool_marca_de_agua_imagen">Filigrana sulle immagini</string>
     <string name="webtool_comparar_textos">Confronta testi</string>
     <string name="webtool_imagen_a_avif">Immagine in AVIF</string>
+    <string name="webtool_comprimir_archivos">Comprimere file (ZIP e 7Z)</string>
+    <string name="webtool_descomprimir_archivos">Decomprimere RAR, ZIP e 7Z</string>
 </resources>

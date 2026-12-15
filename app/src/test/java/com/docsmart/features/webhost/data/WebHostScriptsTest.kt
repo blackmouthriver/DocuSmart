@@ -32,7 +32,13 @@ class WebHostScriptsTest {
         val css = WebHostScripts.HIDE_PAGE_CHROME
         assertTrue(css.contains("main > section:not(.tp-tool)"))
         assertTrue(css.contains("header.tp-nav"))
-        val inner = listOf(".share-app", ".next-steps", ".save-options > button:nth-child(n+3)")
+        val inner =
+            listOf(
+                ".share-app",
+                ".next-steps",
+                ".save-options > button:nth-child(n+3)",
+                "button:has(+ input[webkitdirectory])",
+            )
         inner.forEach { assertTrue(css.contains(it), it) }
     }
 }

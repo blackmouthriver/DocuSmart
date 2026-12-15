@@ -16,7 +16,7 @@
     <string name="arc_create_zip">Создать ZIP в «Загрузках»</string>
     <string name="arc_creating">Создание ZIP…</string>
     <string name="arc_pick_archive">Выберите ZIP, TAR, TGZ или GZ</string>
-    <string name="arc_extract_note">Затем вы выбираете папку для файлов; создаётся подпапка с именем архива. Для 7Z и RAR используйте веб-версию.</string>
+    <string name="arc_extract_note">Затем вы выбираете папку для файлов; создаётся подпапка с именем архива. Для 7Z и RAR используйте «Распаковать RAR, ZIP и 7Z».</string>
     <string name="arc_choose_folder">Выбрать папку и распаковать</string>
     <string name="arc_extracting">Распаковка… файлов: %1$d</string>
     <string name="arc_done">Готово: файлов распаковано — %1$d, папка «%2$s»</string>

@@ -19,6 +19,7 @@ Que, cuando la página detecta el anfitrión nativo (`isNativePlatform()`), **la
 - Sin «Compartir la app» ni «Califica la app en Google Play» (`.share-app`).
 - Sin «¿Y ahora?» (`.next-steps`) mientras la app no empaquete las demás herramientas: sus enlaces apuntarían a páginas que no están en el paquete. Alternativa: que la web lea una lista de herramientas disponibles que la app le pase y solo muestre esas.
 - Sin los botones de Google Drive y Dropbox (necesitan red y sus propios SDK).
+- Sin «Agregar una carpeta» (`input[webkitdirectory]`) en Comprimir archivos: el WebView de Android no tiene selector de carpetas y abre el de archivos. Hoy la app lo oculta con `button:has(+ input[webkitdirectory])`.
 - Ningún `fetch`, `<script>` ni imagen a otro origen: la app **bloquea** todo lo que no sea `appassets.androidplatform.net` y lo registra. Hoy, en las 4 herramientas, no hay ninguna petición externa.
 - Los textos «Descargar app», «Probar sin conexión» y similares no tienen sentido dentro de la app.
 
