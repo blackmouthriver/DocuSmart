@@ -2,7 +2,6 @@
 <resources>
     <string name="util_title">Утилиты</string>
     <string name="util_subtitle">Быстрые инструменты, работающие на вашем устройстве</string>
-    <string name="util_privacy_note">Всё обрабатывается на вашем устройстве: ничего не загружается на сервер.</string>
     <string name="util_copy">Копировать</string>
     <string name="util_copied">Скопировано</string>
     <string name="util_share">Поделиться</string>

@@ -2,7 +2,6 @@
 <resources>
     <string name="util_title">Utilitaires</string>
     <string name="util_subtitle">Des outils rapides qui fonctionnent sur ton appareil</string>
-    <string name="util_privacy_note">Tout est traité sur ton appareil : rien n\'est envoyé à un serveur.</string>
     <string name="util_copy">Copier</string>
     <string name="util_copied">Copié</string>
     <string name="util_share">Partager</string>

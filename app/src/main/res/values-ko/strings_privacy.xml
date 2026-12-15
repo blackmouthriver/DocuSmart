@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_seal">파일이 기기 밖으로 나가지 않습니다</string>
+    <string name="privacy_offline_now">오프라인: 모든 처리는 계속 기기에서 이루어집니다</string>
+</resources>

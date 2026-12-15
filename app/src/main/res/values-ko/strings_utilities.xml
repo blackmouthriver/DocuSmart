@@ -2,7 +2,6 @@
 <resources>
     <string name="util_title">유틸리티</string>
     <string name="util_subtitle">기기 안에서 동작하는 빠른 도구</string>
-    <string name="util_privacy_note">모든 작업은 기기에서 처리되며 서버로 업로드되지 않습니다.</string>
     <string name="util_copy">복사</string>
     <string name="util_copied">복사됨</string>
     <string name="util_share">공유</string>

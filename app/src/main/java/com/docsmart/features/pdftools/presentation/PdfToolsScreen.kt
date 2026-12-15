@@ -31,6 +31,7 @@ import com.docsmart.core.ui.components.DocuSmartScreenHeader
 import com.docsmart.core.ui.components.DocuSmartTopBanner
 import com.docsmart.core.ui.components.DocumentType
 import com.docsmart.core.ui.components.FileSourcePickerDialog
+import com.docsmart.core.ui.components.PrivacySeal
 import com.docsmart.core.ui.components.toContentUri
 import com.docsmart.core.ui.theme.accentBorder
 import com.docsmart.core.ui.theme.accentShadow
@@ -471,6 +472,8 @@ fun PdfToolsScreen(
                     )
                 }
             }
+
+            item { PrivacySeal(modifier = Modifier.padding(horizontal = 20.dp)) }
 
             // ── Menú principal ────────────────────────
             if (uiState.selectedTool == PdfTool.NONE) {

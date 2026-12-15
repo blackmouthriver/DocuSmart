@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_seal">ファイルは端末の外に出ません</string>
+    <string name="privacy_offline_now">オフライン：処理は引き続き端末内で行われます</string>
+</resources>

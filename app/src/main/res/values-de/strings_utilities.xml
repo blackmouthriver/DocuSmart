@@ -2,7 +2,6 @@
 <resources>
     <string name="util_title">Hilfsmittel</string>
     <string name="util_subtitle">Schnelle Werkzeuge, die auf deinem Gerät arbeiten</string>
-    <string name="util_privacy_note">Alles wird auf deinem Gerät verarbeitet: nichts wird auf einen Server hochgeladen.</string>
     <string name="util_copy">Kopieren</string>
     <string name="util_copied">Kopiert</string>
     <string name="util_share">Teilen</string>

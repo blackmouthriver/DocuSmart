@@ -2,7 +2,6 @@
 <resources>
     <string name="util_title">Utilitats</string>
     <string name="util_subtitle">Eines ràpides que funcionen al teu dispositiu</string>
-    <string name="util_privacy_note">Tot es processa al teu dispositiu: no es puja res a cap servidor.</string>
     <string name="util_copy">Copia</string>
     <string name="util_copied">Copiat</string>
     <string name="util_share">Comparteix</string>

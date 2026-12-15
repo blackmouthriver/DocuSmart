@@ -2,7 +2,6 @@
 <resources>
     <string name="util_title">ユーティリティ</string>
     <string name="util_subtitle">端末の中で動く手軽なツール</string>
-    <string name="util_privacy_note">すべて端末内で処理され、サーバーには何も送信されません。</string>
     <string name="util_copy">コピー</string>
     <string name="util_copied">コピーしました</string>
     <string name="util_share">共有</string>

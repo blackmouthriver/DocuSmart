@@ -2,7 +2,6 @@
 <resources>
     <string name="util_title">Tresnak</string>
     <string name="util_subtitle">Zure gailuan funtzionatzen duten tresna azkarrak</string>
-    <string name="util_privacy_note">Dena zure gailuan prozesatzen da: ez da ezer zerbitzarira igotzen.</string>
     <string name="util_copy">Kopiatu</string>
     <string name="util_copied">Kopiatuta</string>
     <string name="util_share">Partekatu</string>

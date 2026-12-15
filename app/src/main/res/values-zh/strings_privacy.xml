@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_seal">你的文件不会离开你的设备</string>
+    <string name="privacy_offline_now">已离线：所有处理仍在你的设备上进行</string>
+</resources>

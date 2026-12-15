@@ -2,7 +2,6 @@
 <resources>
     <string name="util_title">Utilità</string>
     <string name="util_subtitle">Strumenti rapidi che funzionano sul tuo dispositivo</string>
-    <string name="util_privacy_note">Tutto viene elaborato sul tuo dispositivo: nulla viene caricato su un server.</string>
     <string name="util_copy">Copia</string>
     <string name="util_copied">Copiato</string>
     <string name="util_share">Condividi</string>

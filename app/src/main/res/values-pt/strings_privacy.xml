@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="privacy_seal">Seu arquivo não sai do seu dispositivo</string>
+    <string name="privacy_offline_now">Sem conexão: tudo continua sendo processado no seu dispositivo</string>
+</resources>

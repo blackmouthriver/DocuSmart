@@ -41,6 +41,7 @@ import com.docsmart.core.ads.AdConstants
 import com.docsmart.core.ui.components.DailyLimitDialog
 import com.docsmart.core.ui.components.DocuSmartScreenHeader
 import com.docsmart.core.ui.components.DocuSmartTopBanner
+import com.docsmart.core.ui.components.PrivacySeal
 import com.docsmart.core.ui.components.TooltipIconButton
 import com.docsmart.core.ui.theme.*
 import com.docsmart.features.converter.domain.model.ConversionResult
@@ -176,6 +177,8 @@ fun ConverterScreen(
                     )
                 }
             }
+
+            item { PrivacySeal(modifier = Modifier.padding(horizontal = 20.dp)) }
 
             // ── Contador de conversiones (usuarios free) ──────────────────────
             if (!isPremium) {

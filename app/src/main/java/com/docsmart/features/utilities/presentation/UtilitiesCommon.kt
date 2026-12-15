@@ -35,6 +35,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.docsmart.R
 import com.docsmart.core.ui.components.DocuSmartTopBanner
+import com.docsmart.core.ui.components.PrivacySeal
 import com.docsmart.core.ui.theme.accentBorder
 import com.docsmart.core.ui.theme.accentShadow
 import timber.log.Timber
@@ -88,7 +89,7 @@ fun shareText(
     context.startActivity(Intent.createChooser(intent, chooserTitle))
 }
 
-/** Estructura común de las utilidades: banner con volver, contenido que se desplaza y la nota de privacidad. */
+/** Estructura común de las utilidades: banner con volver, sello de privacidad y contenido que se desplaza. */
 @Composable
 internal fun UtilityScaffold(
     title: String,
@@ -107,12 +108,8 @@ internal fun UtilityScaffold(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         DocuSmartTopBanner(screenTitle = title, screenSubtitle = subtitle, onBack = onBack, onHome = onHome)
+        PrivacySeal()
         content()
-        Text(
-            text = stringResource(R.string.util_privacy_note),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
 
