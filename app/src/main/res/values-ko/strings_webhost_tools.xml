@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webtool_reparar_pdf">PDF 복구</string>
+    <string name="webtool_quitar_metadatos">메타데이터 제거 (EXIF, GPS, 작성자)</string>
+    <string name="webtool_pdf_a_pdfa">PDF를 PDF/A로</string>
+    <string name="webtool_cuenta_de_cobro">청구서·견적서·영수증 만들기</string>
+    <string name="webtool_hoja_de_vida">이력서를 PDF 또는 Word로</string>
+    <string name="webtool_pdf_a_powerpoint">PDF를 PowerPoint로</string>
+    <string name="webtool_tiff_a_jpg">TIFF를 JPG로</string>
+    <string name="webtool_svg_a_png">SVG를 PNG로</string>
+    <string name="webtool_recortar_imagen">이미지 자르기</string>
+    <string name="webtool_marca_de_agua_imagen">이미지에 워터마크 넣기</string>
+    <string name="webtool_comparar_textos">텍스트 비교</string>
+</resources>

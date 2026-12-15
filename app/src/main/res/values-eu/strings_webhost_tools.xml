@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webtool_reparar_pdf">Konpondu PDFa</string>
+    <string name="webtool_quitar_metadatos">Metadatuak kendu (EXIF, GPS eta egilea)</string>
+    <string name="webtool_pdf_a_pdfa">PDFtik PDF/Ara</string>
+    <string name="webtool_cuenta_de_cobro">Kobrantza-agiria, aurrekontua eta ordainagiria</string>
+    <string name="webtool_hoja_de_vida">Curriculuma PDFn edo Worden</string>
+    <string name="webtool_pdf_a_powerpoint">PDF PowerPointera</string>
+    <string name="webtool_tiff_a_jpg">TIFFetik JPGra</string>
+    <string name="webtool_svg_a_png">SVGtik PNGra</string>
+    <string name="webtool_recortar_imagen">Moztu irudia</string>
+    <string name="webtool_marca_de_agua_imagen">Ur-marka irudietan</string>
+    <string name="webtool_comparar_textos">Testuak alderatu</string>
+</resources>

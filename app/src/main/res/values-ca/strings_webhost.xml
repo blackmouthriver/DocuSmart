@@ -3,4 +3,5 @@
     <string name="webhost_unavailable">Aquesta eina no està disponible en aquesta versió de l’app.</string>
     <string name="webhost_save_title">Què vols fer amb l’arxiu?</string>
     <string name="webhost_crashed">L’eina s’ha tancat per falta de memòria. Prova amb un arxiu més petit.</string>
+    <string name="webtool_desc">S\'obre dins de l\'app; els teus fitxers no surten del telèfon</string>
 </resources>

@@ -38,9 +38,9 @@ class WebToolRoutesTest {
     }
 
     @Test
-    fun `el titulo sale de la conversion`() {
-        assertEquals("Word → PDF", WebToolRoutes.titleFor("word-a-pdf"))
-        assertEquals("no-existe", WebToolRoutes.titleFor("no-existe"))
+    fun `el titulo de una conversion sale de sus formatos y las demas no tienen`() {
+        assertEquals("Word → PDF", WebToolRoutes.conversionTitleFor("word-a-pdf"))
+        assertNull(WebToolRoutes.conversionTitleFor("reparar-pdf"))
     }
 
     @Test

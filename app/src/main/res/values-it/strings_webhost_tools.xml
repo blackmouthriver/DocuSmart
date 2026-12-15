@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webtool_reparar_pdf">Riparare PDF</string>
+    <string name="webtool_quitar_metadatos">Rimuovi metadati (EXIF, GPS e autore)</string>
+    <string name="webtool_pdf_a_pdfa">Da PDF a PDF/A</string>
+    <string name="webtool_cuenta_de_cobro">Preventivo, parcella e ricevuta</string>
+    <string name="webtool_hoja_de_vida">Curriculum vitae in PDF o Word</string>
+    <string name="webtool_pdf_a_powerpoint">PDF in PowerPoint</string>
+    <string name="webtool_tiff_a_jpg">TIFF in JPG</string>
+    <string name="webtool_svg_a_png">SVG in PNG</string>
+    <string name="webtool_recortar_imagen">Ritagliare immagine</string>
+    <string name="webtool_marca_de_agua_imagen">Filigrana sulle immagini</string>
+    <string name="webtool_comparar_textos">Confronta testi</string>
+</resources>

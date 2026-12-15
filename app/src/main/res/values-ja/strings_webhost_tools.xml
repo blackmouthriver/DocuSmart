@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webtool_reparar_pdf">PDFを修復</string>
+    <string name="webtool_quitar_metadatos">メタデータを削除（EXIF・GPS・作成者）</string>
+    <string name="webtool_pdf_a_pdfa">PDFをPDF/Aに</string>
+    <string name="webtool_cuenta_de_cobro">請求書・見積書・領収書の作成</string>
+    <string name="webtool_hoja_de_vida">履歴書をPDFまたはWordで作成</string>
+    <string name="webtool_pdf_a_powerpoint">PDF を PowerPoint に</string>
+    <string name="webtool_tiff_a_jpg">TIFFをJPGに</string>
+    <string name="webtool_svg_a_png">SVGをPNGに</string>
+    <string name="webtool_recortar_imagen">画像をトリミング</string>
+    <string name="webtool_marca_de_agua_imagen">画像に透かしを入れる</string>
+    <string name="webtool_comparar_textos">テキスト比較</string>
+</resources>

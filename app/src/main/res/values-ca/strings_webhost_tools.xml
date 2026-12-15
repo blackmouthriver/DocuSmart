@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webtool_reparar_pdf">Reparar PDF</string>
+    <string name="webtool_quitar_metadatos">Treure metadades (EXIF, GPS i autor)</string>
+    <string name="webtool_pdf_a_pdfa">PDF a PDF/A</string>
+    <string name="webtool_cuenta_de_cobro">Compte de cobrament, pressupost i rebut</string>
+    <string name="webtool_hoja_de_vida">Currículum en PDF o Word</string>
+    <string name="webtool_pdf_a_powerpoint">PDF a PowerPoint</string>
+    <string name="webtool_tiff_a_jpg">TIFF a JPG</string>
+    <string name="webtool_svg_a_png">SVG a PNG</string>
+    <string name="webtool_recortar_imagen">Retallar imatge</string>
+    <string name="webtool_marca_de_agua_imagen">Marca d\'aigua a imatges</string>
+    <string name="webtool_comparar_textos">Comparar textos</string>
+</resources>

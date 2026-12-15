@@ -3,4 +3,5 @@
     <string name="webhost_unavailable">Tresna hau ez dago erabilgarri aplikazioaren bertsio honetan.</string>
     <string name="webhost_save_title">Zer egin nahi duzu fitxategiarekin?</string>
     <string name="webhost_crashed">Tresna itxi egin da memoria falta zelako. Saiatu fitxategi txikiago batekin.</string>
+    <string name="webtool_desc">Aplikazioaren barruan irekitzen da; zure fitxategiak ez dira telefonotik ateratzen</string>
 </resources>

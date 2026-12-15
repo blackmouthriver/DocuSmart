@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webtool_reparar_pdf">Восстановить PDF</string>
+    <string name="webtool_quitar_metadatos">Удалить метаданные (EXIF, GPS и автор)</string>
+    <string name="webtool_pdf_a_pdfa">PDF в PDF/A</string>
+    <string name="webtool_cuenta_de_cobro">Счёт, предложение и квитанция</string>
+    <string name="webtool_hoja_de_vida">Резюме в PDF или Word</string>
+    <string name="webtool_pdf_a_powerpoint">PDF в PowerPoint</string>
+    <string name="webtool_tiff_a_jpg">TIFF в JPG</string>
+    <string name="webtool_svg_a_png">SVG в PNG</string>
+    <string name="webtool_recortar_imagen">Обрезать изображение</string>
+    <string name="webtool_marca_de_agua_imagen">Водяной знак на изображениях</string>
+    <string name="webtool_comparar_textos">Сравнение текстов</string>
+</resources>

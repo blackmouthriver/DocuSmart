@@ -65,8 +65,8 @@ import com.docsmart.features.utilities.presentation.UtilitiesMenuScreen
 import com.docsmart.features.utilities.presentation.WordCounterScreen
 import com.docsmart.features.videotools.presentation.VideoRotateScreen
 import com.docsmart.features.viewer.presentation.ViewerScreen
-import com.docsmart.features.webhost.domain.WebToolRoutes
 import com.docsmart.features.webhost.presentation.WebToolScreen
+import com.docsmart.features.webhost.presentation.webToolTitle
 import timber.log.Timber
 import java.io.File
 
@@ -162,7 +162,7 @@ fun DocuSmartNavGraph(
             val tool = backStackEntry.arguments?.getString("tool").orEmpty()
             WebToolScreen(
                 tool = tool,
-                title = WebToolRoutes.titleFor(tool),
+                title = webToolTitle(tool),
                 onBack = { navController.popBackStack() },
             )
         }
@@ -216,6 +216,7 @@ fun DocuSmartNavGraph(
                 onSummarize = { navController.navigate(NavRoutes.Summarize.route) { launchSingleTop = true } },
                 onArchives = { navController.navigate(NavRoutes.Archives.route) { launchSingleTop = true } },
                 onRotateVideo = { navController.navigate(NavRoutes.RotateVideo.route) { launchSingleTop = true } },
+                onWebTool = { tool -> navController.navigate(NavRoutes.WebTool.createRoute(tool)) },
             )
         }
         composable(NavRoutes.UtilityHash.route) {

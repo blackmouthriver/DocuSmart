@@ -39,6 +39,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.docsmart.BuildConfig
 import com.docsmart.R
 import com.docsmart.core.ui.theme.ColorExcel
 import com.docsmart.core.ui.theme.ColorImage
@@ -47,6 +48,7 @@ import com.docsmart.core.ui.theme.InfoCyan
 import com.docsmart.core.ui.theme.accentBorder
 import com.docsmart.core.ui.theme.accentShadow
 import com.docsmart.features.imagetools.presentation.ImageTool
+import com.docsmart.features.webhost.presentation.WebToolCatalog
 
 @Composable
 fun UtilitiesMenuScreen(
@@ -61,6 +63,7 @@ fun UtilitiesMenuScreen(
     onSummarize: () -> Unit = {},
     onArchives: () -> Unit = {},
     onRotateVideo: () -> Unit = {},
+    onWebTool: (String) -> Unit = {},
 ) {
     UtilityScaffold(
         title = stringResource(R.string.util_title),
@@ -142,6 +145,13 @@ fun UtilitiesMenuScreen(
             ColorImage,
             onRotateVideo,
         )
+        if (BuildConfig.WEB_HOST_BUNDLED) {
+            WebToolCatalog.ENTRIES.forEach { entry ->
+                UtilityMenuCard(entry.icon, entry.titleRes, R.string.webtool_desc, entry.color) {
+                    onWebTool(entry.tool)
+                }
+            }
+        }
     }
 }
 

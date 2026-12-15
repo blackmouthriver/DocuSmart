@@ -3,4 +3,5 @@
     <string name="webhost_unavailable">Questo strumento non è disponibile in questa versione dell’app.</string>
     <string name="webhost_save_title">Cosa vuoi fare con il file?</string>
     <string name="webhost_crashed">Lo strumento si è chiuso per mancanza di memoria. Prova con un file più piccolo.</string>
+    <string name="webtool_desc">Si apre nell\'app; i tuoi file non lasciano il telefono</string>
 </resources>

@@ -39,6 +39,17 @@ class ToolParityContractTest {
                 "imagen-a-texto",
                 "resumir-pdf",
                 "girar-video",
+                "reparar-pdf",
+                "quitar-metadatos",
+                "pdf-a-pdfa",
+                "cuenta-de-cobro",
+                "hoja-de-vida",
+                "pdf-a-powerpoint",
+                "tiff-a-jpg",
+                "svg-a-png",
+                "recortar-imagen",
+                "marca-de-agua-imagen",
+                "comparar-textos",
             )
     }
 

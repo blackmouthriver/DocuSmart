@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="webtool_reparar_pdf">修复 PDF</string>
+    <string name="webtool_quitar_metadatos">删除元数据（EXIF、GPS 和作者）</string>
+    <string name="webtool_pdf_a_pdfa">PDF 转 PDF/A</string>
+    <string name="webtool_cuenta_de_cobro">账单、报价单和收据</string>
+    <string name="webtool_hoja_de_vida">PDF 或 Word 简历</string>
+    <string name="webtool_pdf_a_powerpoint">PDF 转 PowerPoint</string>
+    <string name="webtool_tiff_a_jpg">TIFF 转 JPG</string>
+    <string name="webtool_svg_a_png">SVG 转 PNG</string>
+    <string name="webtool_recortar_imagen">裁剪图片</string>
+    <string name="webtool_marca_de_agua_imagen">给图片加水印</string>
+    <string name="webtool_comparar_textos">文本对比</string>
+</resources>
