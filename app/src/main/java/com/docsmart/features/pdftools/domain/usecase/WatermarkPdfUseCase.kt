@@ -3,10 +3,9 @@ package com.docsmart.features.pdftools.domain.usecase
 import android.content.Context
 import android.net.Uri
 import com.docsmart.R
+import com.docsmart.core.pdf.PdfFontChain
 import com.docsmart.features.pdftools.domain.model.PdfToolResult
-import com.itextpdf.io.font.constants.StandardFonts
 import com.itextpdf.kernel.colors.ColorConstants
-import com.itextpdf.kernel.font.PdfFontFactory
 import com.itextpdf.kernel.pdf.PdfDocument
 import com.itextpdf.kernel.pdf.PdfReader
 import com.itextpdf.kernel.pdf.PdfWriter
@@ -61,10 +60,6 @@ class WatermarkPdfUseCase
             private const val BASE_FONT_SIZE = 40f
             private const val MIN_FONT_SIZE = 8f
             private const val MAX_WIDTH_FACTOR = 1.3f
-
-            // Límite del juego de caracteres Latin-1/WinAnsi que cubre la fuente
-            // estándar Helvetica usada acá -- ver Hallazgo 5 de la auditoría r13.
-            private const val MAX_WINANSI_CODE_POINT = 0xFF
         }
 
         /**
@@ -85,14 +80,13 @@ class WatermarkPdfUseCase
                     return@withContext PdfToolResult.Error(messages.emptyTextError)
                 }
 
-                // Hallazgo real de la auditoría r13 (Media): PdfFontFactory.createFont
-                // (StandardFonts.HELVETICA) solo cubre Latin-1/WinAnsi -- un texto en
-                // ruso/chino/con emoji no fallaba con un error claro sino con la
-                // excepción críptica de iText al codificar el glifo. Agregar una
-                // fuente TTF Unicode embebida implicaría tocar assets/build.gradle.kts,
-                // fuera del alcance de este lote -- se valida ANTES de generar el PDF
-                // y se devuelve un mensaje claro en su lugar.
-                if (watermarkText.any { it.code > MAX_WINANSI_CODE_POINT }) {
+                // Hallazgo real de la auditoría r13 (Media): un texto que la fuente no
+                // puede escribir (hoy, sobre todo emoji) no debe fallar con la excepción
+                // críptica de iText ni salir con "?" en una marca de agua: se valida ANTES
+                // de generar el PDF y se devuelve un mensaje claro. Cirílico, griego,
+                // chino, japonés y coreano sí se escriben (PdfFontChain).
+                val fonts = PdfFontChain.create(context)
+                if (!fonts.supports(watermarkText)) {
                     return@withContext PdfToolResult.Error(
                         context.getString(R.string.pdf_watermark_unsupported_chars_error),
                     )
@@ -110,7 +104,6 @@ class WatermarkPdfUseCase
                         ?: return@withContext PdfToolResult.Error(messages.readError)
 
                     outputFile = createOutputFile(outputFileName ?: "Watermarked")
-                    val font = PdfFontFactory.createFont(StandardFonts.HELVETICA)
                     val gState = PdfExtGState().setFillOpacity(WATERMARK_OPACITY)
 
                     // .use{} en vez de pdf.close() manual (mismo criterio ya
@@ -127,7 +120,7 @@ class WatermarkPdfUseCase
                             // plano -- mismo patrón que CompressPdfUseCase.
                             coroutineContext.ensureActive()
                             val page = pdf.getPage(pageNumber)
-                            drawWatermark(page, watermarkText, font, gState)
+                            drawWatermark(page, watermarkText, fonts, gState)
                         }
                     }
 
@@ -172,12 +165,12 @@ class WatermarkPdfUseCase
         private fun drawWatermark(
             page: com.itextpdf.kernel.pdf.PdfPage,
             text: String,
-            font: com.itextpdf.kernel.font.PdfFont,
+            font: PdfFontChain,
             gState: PdfExtGState,
         ) {
             val pageSize = page.pageSize
             val fontSize = fontSizeToFit(font, text, pageSize.width)
-            val textWidth = font.getWidth(text, fontSize)
+            val textWidth = font.width(text, fontSize)
 
             val angleRad = Math.toRadians(WATERMARK_ANGLE_DEGREES)
             val cos = cos(angleRad).toFloat()
@@ -200,21 +193,20 @@ class WatermarkPdfUseCase
             canvas.saveState()
             canvas.setExtGState(gState)
             canvas.beginText()
-            canvas.setFontAndSize(font, fontSize)
             canvas.setColor(ColorConstants.GRAY, true)
             canvas.setTextMatrix(cos, sin, -sin, cos, startX, startY)
-            canvas.showText(text)
+            font.showText(canvas, text, fontSize)
             canvas.endText()
             canvas.restoreState()
         }
 
         private fun fontSizeToFit(
-            font: com.itextpdf.kernel.font.PdfFont,
+            font: PdfFontChain,
             text: String,
             pageWidth: Float,
         ): Float {
             val maxWidth = pageWidth * MAX_WIDTH_FACTOR
-            val widthAtBase = font.getWidth(text, BASE_FONT_SIZE)
+            val widthAtBase = font.width(text, BASE_FONT_SIZE)
             if (widthAtBase <= maxWidth) return BASE_FONT_SIZE
             return (BASE_FONT_SIZE * (maxWidth / widthAtBase)).coerceAtLeast(MIN_FONT_SIZE)
         }

@@ -15,6 +15,8 @@ import com.docsmart.features.pdftools.domain.usecase.EditTextPdfUseCase
 import com.docsmart.features.pdftools.domain.usecase.NumberPagesMessages
 import com.docsmart.features.pdftools.domain.usecase.NumberPagesUseCase
 import com.docsmart.features.pdftools.domain.usecase.PageNumberFormat
+import com.docsmart.features.pdftools.domain.usecase.WatermarkMessages
+import com.docsmart.features.pdftools.domain.usecase.WatermarkPdfUseCase
 import com.docsmart.features.study.domain.StudyNotesExporter
 import com.itextpdf.kernel.pdf.PdfDocument
 import com.itextpdf.kernel.pdf.PdfReader
@@ -185,6 +187,30 @@ class PdfFontChainTest {
             val text = pdfText((result as PdfToolResult.Success).outputFile)
             assertTrue(text.contains("Иван Łukasz"), text)
             assertFalse(text.contains("Nombre"), text)
+        }
+
+    private val watermarkMessages = WatermarkMessages("vacio", "r", "n", "g", "ok %1\$d", "e %1\$s")
+
+    @Test
+    fun `la marca de agua en cirilico y griego se escribe completa`() =
+        runTest {
+            val uri = uriWith(pdfWith("body"))
+
+            val result = WatermarkPdfUseCase(context)(uri, "КОНФИДЕНЦИАЛЬНО Αθήνα", messages = watermarkMessages)
+
+            val text = pdfText((result as PdfToolResult.Success).outputFile)
+            assertTrue(text.contains("КОНФИДЕНЦИАЛЬНО Αθήνα"), text)
+        }
+
+    @Test
+    fun `la marca de agua con emoji sigue rechazandose con un aviso claro`() =
+        runTest {
+            every { context.getString(R.string.pdf_watermark_unsupported_chars_error) } returns "no soportado"
+            val uri = uriWith(pdfWith("body"))
+
+            val result = WatermarkPdfUseCase(context)(uri, "Hola 😀", messages = watermarkMessages)
+
+            assertEquals("no soportado", (result as PdfToolResult.Error).message)
         }
 
     private companion object {
