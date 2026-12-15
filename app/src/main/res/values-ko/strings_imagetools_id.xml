@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_id_photo">증명사진 크기</string>
+    <string name="img_id_photo_desc">서류 크기에 맞춘 얼굴 사진을 인쇄할 수 있게 만듭니다</string>
+    <string name="img_id_size">사진 크기</string>
+    <string name="img_id_custom">다른 크기</string>
+    <string name="img_id_width">너비 (mm)</string>
+    <string name="img_id_height">높이 (mm)</string>
+    <string name="img_id_layout_single">사진 한 장</string>
+    <string name="img_id_layout_sheet">10 × 15 cm 용지에 여러 장</string>
+    <string name="img_id_note">JPG, 300 dpi로 저장되어 실제 크기로 인쇄됩니다. 머리는 자동으로 가운데에 맞춰집니다. 배경을 바꿀 때는 처음에 Google이 모델을 내려받습니다.</string>
+</resources>

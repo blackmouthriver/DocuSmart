@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_id_photo">Agiri tamainako argazkia</string>
+    <string name="img_id_photo_desc">Aurpegiaren argazkia zure agiriaren neurrikoa, inprimatzeko prest</string>
+    <string name="img_id_size">Argazkiaren neurria</string>
+    <string name="img_id_custom">Beste neurri bat</string>
+    <string name="img_id_width">Zabalera (mm)</string>
+    <string name="img_id_height">Altuera (mm)</string>
+    <string name="img_id_layout_single">Argazki bat</string>
+    <string name="img_id_layout_sheet">10 × 15 cm-ko orria kopiekin</string>
+    <string name="img_id_note">JPG formatuan gordetzen da, 300 ppp-ra, benetako neurrian inprimatzeko. Burua bere kabuz zentratzen da. Atzeko planoa aldatzeko, Google-k eredu bat deskargatzen du lehen aldian.</string>
+</resources>

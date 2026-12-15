@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_id_photo">証明写真サイズ</string>
+    <string name="img_id_photo_desc">書類のサイズに合わせた顔写真を、印刷できる状態で作ります</string>
+    <string name="img_id_size">写真のサイズ</string>
+    <string name="img_id_custom">その他のサイズ</string>
+    <string name="img_id_width">幅 (mm)</string>
+    <string name="img_id_height">高さ (mm)</string>
+    <string name="img_id_layout_single">写真1枚</string>
+    <string name="img_id_layout_sheet">10 × 15 cm の用紙に複数枚</string>
+    <string name="img_id_note">JPG・300 dpiで保存され、実寸で印刷できます。頭は自動で中央に配置されます。背景を変えるときは、初回のみGoogleがモデルをダウンロードします。</string>
+</resources>

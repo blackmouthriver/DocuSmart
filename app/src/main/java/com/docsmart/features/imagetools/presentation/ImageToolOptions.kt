@@ -151,7 +151,7 @@ private fun ExactFields(
 }
 
 @Composable
-private fun NumberField(
+internal fun NumberField(
     labelRes: Int,
     value: Int,
     modifier: Modifier,

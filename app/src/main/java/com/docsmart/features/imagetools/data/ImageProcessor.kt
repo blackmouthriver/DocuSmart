@@ -16,9 +16,11 @@ import com.docsmart.features.converter.domain.usecase.applyExifOrientation
 import com.docsmart.features.converter.domain.usecase.readExifOrientation
 import com.docsmart.features.imagetools.domain.AdjustOptions
 import com.docsmart.features.imagetools.domain.BackgroundFill
-import com.docsmart.features.imagetools.domain.BackgroundMath
+import com.docsmart.features.imagetools.domain.IdLayout
+import com.docsmart.features.imagetools.domain.IdSize
 import com.docsmart.features.imagetools.domain.ImageFormat
 import com.docsmart.features.imagetools.domain.ImageMath
+import com.docsmart.features.imagetools.domain.JpegDpi
 import com.docsmart.features.imagetools.domain.Orientation
 import com.docsmart.features.imagetools.domain.ResizeOptions
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -70,6 +72,16 @@ sealed interface ImageOperation {
     ) : ImageOperation {
         override val suffix get() = "nobg"
     }
+
+    /** Foto tamaño documento: siempre JPG (a 300 ppp), con [fill] nulo = fondo original. */
+    data class IdPhoto(
+        val size: IdSize,
+        val fill: BackgroundFill?,
+        val layout: IdLayout,
+    ) : ImageOperation {
+        override val format get() = ImageFormat.JPEG
+        override val suffix get() = "id-photo"
+    }
 }
 
 sealed interface ProcessResult {
@@ -92,7 +104,8 @@ class ImageProcessor
     @Inject
     constructor(
         @ApplicationContext private val context: Context,
-        private val foreground: ForegroundExtractor,
+        private val cutter: SubjectCutter,
+        private val idPhoto: IdPhotoRenderer,
     ) {
         suspend fun process(
             uri: Uri,
@@ -108,19 +121,16 @@ class ImageProcessor
                     source = decode(uri, MAX_DECODE_SIDE) ?: return@withContext unreadable
                     val format = operation.format ?: ImageFormat.fromName(originalName, source.hasAlpha())
                     result =
-                        if (operation is ImageOperation.RemoveBackground) {
-                            removeBackground(source, operation.fill)
-                        } else {
-                            apply(source, operation, original)
-                                ?: return@withContext ProcessResult.Failure(R.string.img_err_too_big)
-                        }
+                        render(source, operation, original)
+                            ?: return@withContext ProcessResult.Failure(R.string.img_err_too_big)
                     val name = ImageMath.outputName(originalName, operation.suffix, format)
                     val file = File(outputDir(), "${System.nanoTime()}.${format.extension}")
-                    val quality = (operation as? ImageOperation.Compress)?.quality ?: OUTPUT_QUALITY
-                    if (!encode(result, format, quality, file)) {
+                    if (!encode(result, format, qualityOf(operation), file)) {
                         file.delete()
                         return@withContext ProcessResult.Failure(R.string.img_err_write)
                     }
+                    // El codificador de Android deja el JPG sin resolución: se marca para imprimirlo a su tamaño real.
+                    if (operation is ImageOperation.IdPhoto) file.writeBytes(JpegDpi.withDpi(file.readBytes()))
                     ProcessResult.Success(file, name, format, result.width, result.height)
                 } catch (e: CancellationException) {
                     throw e
@@ -212,6 +222,24 @@ class ImageProcessor
             return decoded?.let { applyExifOrientation(it, readExifOrientation(context, uri)) }
         }
 
+        private suspend fun render(
+            source: Bitmap,
+            operation: ImageOperation,
+            original: Pair<Int, Int>,
+        ): Bitmap? =
+            when (operation) {
+                is ImageOperation.RemoveBackground -> cutter.removeBackground(source, operation.fill)
+                is ImageOperation.IdPhoto -> idPhoto.render(source, operation)
+                else -> apply(source, operation, original)
+            }
+
+        private fun qualityOf(operation: ImageOperation): Int =
+            when (operation) {
+                is ImageOperation.Compress -> operation.quality
+                is ImageOperation.IdPhoto -> ID_PHOTO_QUALITY
+                else -> OUTPUT_QUALITY
+            }
+
         private fun apply(
             source: Bitmap,
             operation: ImageOperation,
@@ -222,44 +250,8 @@ class ImageProcessor
                 is ImageOperation.Resize -> resize(source, operation.options, original)
                 is ImageOperation.Rotate -> rotate(source, operation.orientation)
                 is ImageOperation.Adjust -> adjust(source, operation.options)
-                is ImageOperation.RemoveBackground -> source
+                is ImageOperation.RemoveBackground, is ImageOperation.IdPhoto -> source
             }
-
-        /** Recorta el sujeto (reduciendo antes a [BackgroundMath.MAX_SIDE]) y lo pone sobre [fill]. */
-        private suspend fun removeBackground(
-            source: Bitmap,
-            fill: BackgroundFill,
-        ): Bitmap {
-            val (w, h) = BackgroundMath.targetSize(source.width, source.height)
-            val unchanged = w == source.width && h == source.height
-            val input = if (unchanged) source else Bitmap.createScaledBitmap(source, w, h, true)
-            val cutout =
-                try {
-                    foreground.extract(input)
-                } finally {
-                    if (input !== source) input.recycle()
-                }
-            if (!hasSubject(cutout)) {
-                cutout.recycle()
-                throw NoSubjectException()
-            }
-            val color = fill.argb ?: return cutout
-            val out = Bitmap.createBitmap(cutout.width, cutout.height, Bitmap.Config.ARGB_8888)
-            Canvas(out).apply {
-                drawColor(color)
-                drawBitmap(cutout, 0f, 0f, null)
-            }
-            cutout.recycle()
-            return out
-        }
-
-        private fun hasSubject(cutout: Bitmap): Boolean {
-            val probe = Bitmap.createScaledBitmap(cutout, PROBE_SIDE, PROBE_SIDE, true)
-            val pixels = IntArray(PROBE_SIDE * PROBE_SIDE)
-            probe.getPixels(pixels, 0, PROBE_SIDE, 0, 0, PROBE_SIDE, PROBE_SIDE)
-            if (probe !== cutout) probe.recycle()
-            return BackgroundMath.hasSubject(IntArray(pixels.size) { pixels[it] ushr ALPHA_SHIFT })
-        }
 
         private fun resize(
             source: Bitmap,
@@ -342,10 +334,7 @@ class ImageProcessor
             /** Suficiente para leer texto pequeño sin gastar más de ~36 MB por imagen. */
             const val OCR_SIDE = 3072
             const val OUTPUT_QUALITY = 92
-
-            /** Lado de la miniatura con la que se comprueba si el recorte dejó algo. */
-            const val PROBE_SIDE = 32
-            const val ALPHA_SHIFT = 24
+            const val ID_PHOTO_QUALITY = 95
 
             // Orientaciones EXIF que giran 90 o 270 grados (ancho y alto se intercambian).
             val ROTATED_EXIF = setOf(5, 6, 7, 8)

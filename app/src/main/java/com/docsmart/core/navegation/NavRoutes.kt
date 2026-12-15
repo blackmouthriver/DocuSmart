@@ -98,6 +98,8 @@ sealed class NavRoutes(
 
     data object ImageRemoveBg : NavRoutes("img_remove_bg")
 
+    data object ImageIdPhoto : NavRoutes("img_id_photo")
+
     data object ImageToText : NavRoutes("img_ocr")
 
     data object Summarize : NavRoutes("summarize")

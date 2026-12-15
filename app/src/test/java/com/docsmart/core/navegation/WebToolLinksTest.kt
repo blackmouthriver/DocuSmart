@@ -30,6 +30,7 @@ class WebToolLinksTest {
                 NavRoutes.ImageRotate,
                 NavRoutes.ImageAdjust,
                 NavRoutes.ImageRemoveBg,
+                NavRoutes.ImageIdPhoto,
                 NavRoutes.ImageToText,
                 NavRoutes.Summarize,
                 NavRoutes.RotateVideo,

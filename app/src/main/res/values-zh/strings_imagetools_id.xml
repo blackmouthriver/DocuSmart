@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_id_photo">证件照尺寸</string>
+    <string name="img_id_photo_desc">按证件尺寸裁出的人像照片，可直接打印</string>
+    <string name="img_id_size">照片尺寸</string>
+    <string name="img_id_custom">其他尺寸</string>
+    <string name="img_id_width">宽度 (mm)</string>
+    <string name="img_id_height">高度 (mm)</string>
+    <string name="img_id_layout_single">单张照片</string>
+    <string name="img_id_layout_sheet">10 × 15 cm 相纸，含多张副本</string>
+    <string name="img_id_note">以 300 dpi 的 JPG 保存，可按实际尺寸打印。头部会自动居中。更换背景时，首次使用 Google 会下载模型。</string>
+</resources>

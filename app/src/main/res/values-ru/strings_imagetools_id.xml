@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_id_photo">Фото на документы</string>
+    <string name="img_id_photo_desc">Фото лица нужного размера для вашего документа, готовое к печати</string>
+    <string name="img_id_size">Размер фото</string>
+    <string name="img_id_custom">Другой размер</string>
+    <string name="img_id_width">Ширина (мм)</string>
+    <string name="img_id_height">Высота (мм)</string>
+    <string name="img_id_layout_single">Одно фото</string>
+    <string name="img_id_layout_sheet">Лист 10 × 15 см с копиями</string>
+    <string name="img_id_note">Сохраняется в JPG, 300 dpi, чтобы печататься в реальном размере. Голова центрируется автоматически. Чтобы сменить фон, Google в первый раз скачает модель.</string>
+</resources>

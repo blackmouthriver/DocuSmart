@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_id_photo">Foto tamaño documento</string>
+    <string name="img_id_photo_desc">Foto de rostro con la medida de tu documento, lista para imprimir</string>
+    <string name="img_id_size">Medida de la foto</string>
+    <string name="img_id_custom">Otra medida</string>
+    <string name="img_id_width">Ancho (mm)</string>
+    <string name="img_id_height">Alto (mm)</string>
+    <string name="img_id_layout_single">Una foto</string>
+    <string name="img_id_layout_sheet">Hoja de 10 × 15 cm con copias</string>
+    <string name="img_id_note">Se guarda en JPG a 300 ppp para imprimirla a su tamaño real. La cabeza se centra sola. Para cambiar el fondo, Google descarga un modelo la primera vez.</string>
+</resources>

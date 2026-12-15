@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_id_photo">Passbild</string>
+    <string name="img_id_photo_desc">Gesichtsfoto in der Größe deines Dokuments, druckfertig</string>
+    <string name="img_id_size">Fotogröße</string>
+    <string name="img_id_custom">Andere Größe</string>
+    <string name="img_id_width">Breite (mm)</string>
+    <string name="img_id_height">Höhe (mm)</string>
+    <string name="img_id_layout_single">Ein Foto</string>
+    <string name="img_id_layout_sheet">Blatt 10 × 15 cm mit Kopien</string>
+    <string name="img_id_note">Wird als JPG mit 300 dpi gespeichert und druckt in echter Größe. Der Kopf wird automatisch zentriert. Für einen neuen Hintergrund lädt Google beim ersten Mal ein Modell herunter.</string>
+</resources>

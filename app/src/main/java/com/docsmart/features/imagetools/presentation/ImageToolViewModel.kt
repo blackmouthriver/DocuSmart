@@ -13,6 +13,7 @@ import com.docsmart.features.imagetools.data.ImageProcessor
 import com.docsmart.features.imagetools.data.ProcessResult
 import com.docsmart.features.imagetools.domain.AdjustOptions
 import com.docsmart.features.imagetools.domain.BackgroundFill
+import com.docsmart.features.imagetools.domain.IdPhotoOptions
 import com.docsmart.features.imagetools.domain.ImageFormat
 import com.docsmart.features.imagetools.domain.ImageMath
 import com.docsmart.features.imagetools.domain.Orientation
@@ -30,7 +31,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /** Las herramientas de imagen; cada una abre la misma pantalla con sus propias opciones. */
-enum class ImageTool { COMPRESS, RESIZE, ROTATE, ADJUST, REMOVE_BG }
+enum class ImageTool { COMPRESS, RESIZE, ROTATE, ADJUST, REMOVE_BG, ID_PHOTO }
 
 /** Resultado de una imagen de la tanda: [errorRes] distinto de nulo = no se pudo. */
 data class ImageResultRow(
@@ -51,6 +52,7 @@ data class ImageToolUiState(
     val orientation: Orientation = Orientation(),
     val adjust: AdjustOptions = AdjustOptions(),
     val background: BackgroundFill = BackgroundFill.TRANSPARENT,
+    val idPhoto: IdPhotoOptions = IdPhotoOptions(),
     val working: Boolean = false,
     val done: Int = 0,
     val results: List<ImageResultRow> = emptyList(),
@@ -97,6 +99,8 @@ class ImageToolViewModel
         fun setAdjust(options: AdjustOptions) = _state.update { it.copy(adjust = options) }
 
         fun setBackground(fill: BackgroundFill) = _state.update { it.copy(background = fill) }
+
+        fun setIdPhoto(options: IdPhotoOptions) = _state.update { it.copy(idPhoto = options) }
 
         fun turn(change: (Orientation) -> Orientation) = _state.update { it.copy(orientation = change(it.orientation)) }
 
@@ -145,6 +149,8 @@ class ImageToolViewModel
                         s.background,
                         if (s.background.isTransparent) ImageFormat.PNG else s.format,
                     )
+                ImageTool.ID_PHOTO ->
+                    ImageOperation.IdPhoto(s.idPhoto.size, s.idPhoto.background, s.idPhoto.layout)
             }
 
         private suspend fun processOne(

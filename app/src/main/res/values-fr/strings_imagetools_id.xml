@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_id_photo">Photo d\'identité</string>
+    <string name="img_id_photo_desc">Photo du visage au format de votre document, prête à imprimer</string>
+    <string name="img_id_size">Taille de la photo</string>
+    <string name="img_id_custom">Autre taille</string>
+    <string name="img_id_width">Largeur (mm)</string>
+    <string name="img_id_height">Hauteur (mm)</string>
+    <string name="img_id_layout_single">Une photo</string>
+    <string name="img_id_layout_sheet">Planche de 10 × 15 cm avec copies</string>
+    <string name="img_id_note">Enregistrée en JPG à 300 ppp pour être imprimée à sa taille réelle. La tête est centrée automatiquement. Pour changer l\'arrière-plan, Google télécharge un modèle la première fois.</string>
+</resources>

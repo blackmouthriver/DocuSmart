@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_id_photo">Foto de mida document</string>
+    <string name="img_id_photo_desc">Foto del rostre amb la mida del teu document, a punt per imprimir</string>
+    <string name="img_id_size">Mida de la foto</string>
+    <string name="img_id_custom">Una altra mida</string>
+    <string name="img_id_width">Amplada (mm)</string>
+    <string name="img_id_height">Alçada (mm)</string>
+    <string name="img_id_layout_single">Una foto</string>
+    <string name="img_id_layout_sheet">Full de 10 × 15 cm amb còpies</string>
+    <string name="img_id_note">Es desa en JPG a 300 ppp per imprimir-la a mida real. El cap es centra sol. Per canviar el fons, Google descarrega un model la primera vegada.</string>
+</resources>

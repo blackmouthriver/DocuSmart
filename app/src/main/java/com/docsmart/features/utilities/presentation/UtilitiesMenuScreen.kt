@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoFixHigh
+import androidx.compose.material.icons.rounded.Badge
 import androidx.compose.material.icons.rounded.Compress
 import androidx.compose.material.icons.rounded.DocumentScanner
 import androidx.compose.material.icons.rounded.DriveFileRenameOutline
@@ -124,6 +125,12 @@ fun UtilitiesMenuScreen(
             R.string.img_remove_bg_desc,
             ColorImage,
         ) { onImageTool(ImageTool.REMOVE_BG) }
+        UtilityMenuCard(
+            Icons.Rounded.Badge,
+            R.string.img_id_photo,
+            R.string.img_id_photo_desc,
+            ColorImage,
+        ) { onImageTool(ImageTool.ID_PHOTO) }
         UtilityMenuCard(
             Icons.Rounded.DocumentScanner,
             R.string.ocr_title,

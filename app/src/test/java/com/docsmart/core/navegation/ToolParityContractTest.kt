@@ -37,6 +37,7 @@ class ToolParityContractTest {
                 "rotar-imagen",
                 "ajustar-imagen",
                 "quitar-fondo",
+                "foto-tamano-documento",
                 "imagen-a-texto",
                 "resumir-pdf",
                 "girar-video",

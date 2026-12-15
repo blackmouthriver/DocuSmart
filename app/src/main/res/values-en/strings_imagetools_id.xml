@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_id_photo">ID photo size</string>
+    <string name="img_id_photo_desc">Face photo cut to your document\'s size, ready to print</string>
+    <string name="img_id_size">Photo size</string>
+    <string name="img_id_custom">Other size</string>
+    <string name="img_id_width">Width (mm)</string>
+    <string name="img_id_height">Height (mm)</string>
+    <string name="img_id_layout_single">One photo</string>
+    <string name="img_id_layout_sheet">10 × 15 cm sheet with copies</string>
+    <string name="img_id_note">Saved as JPG at 300 dpi so it prints at its real size. The head is centered automatically. To change the background, Google downloads a model the first time.</string>
+</resources>

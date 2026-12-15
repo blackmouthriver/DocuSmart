@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_id_photo">Foto tamanho documento</string>
+    <string name="img_id_photo_desc">Foto do rosto no tamanho do seu documento, pronta para imprimir</string>
+    <string name="img_id_size">Tamanho da foto</string>
+    <string name="img_id_custom">Outro tamanho</string>
+    <string name="img_id_width">Largura (mm)</string>
+    <string name="img_id_height">Altura (mm)</string>
+    <string name="img_id_layout_single">Uma foto</string>
+    <string name="img_id_layout_sheet">Folha de 10 × 15 cm com cópias</string>
+    <string name="img_id_note">Salva em JPG a 300 dpi para imprimir no tamanho real. A cabeça é centralizada sozinha. Para trocar o fundo, o Google baixa um modelo na primeira vez.</string>
+</resources>
