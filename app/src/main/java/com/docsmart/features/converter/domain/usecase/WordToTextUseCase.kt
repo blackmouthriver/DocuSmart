@@ -45,7 +45,7 @@ class WordToTextUseCase
                         )
                     }
 
-                    val (text, pageCount) =
+                    val text =
                         readWordText(wordUri)
                             ?: return@withContext ConversionResult.Error(context.getString(R.string.converter_error_read_word))
 
@@ -62,7 +62,8 @@ class WordToTextUseCase
 
                     ConversionResult.Success(
                         outputFile = outputFile,
-                        pageCount = pageCount.coerceAtLeast(1),
+                        // Un TXT no tiene páginas: la pantalla de resultado muestra solo el peso.
+                        pageCount = 0,
                         fileSizeKb = (outputFile.length() / 1024).toInt(),
                     )
                 } catch (e: CancellationException) {
@@ -91,24 +92,21 @@ class WordToTextUseCase
         // Extraído de invoke() -- además de mantener la complejidad ciclomática
         // bajo el límite de detekt, agrupa toda la lectura OLE2/XWPF en un solo
         // lugar (mismo patrón ya usado en WordToPdfUseCase/WordToHtmlUseCase).
-        private fun readWordText(wordUri: Uri): Pair<String, Int>? {
+        private fun readWordText(wordUri: Uri): String? {
             val sb = StringBuilder()
-            var pageCount = 0
 
             context.contentResolver.openInputStream(wordUri)?.use { rawInput ->
                 // RF-CONV-07: ver WordFormatDetection.kt.
                 val (format, input) = detectWordFormat(rawInput)
 
                 if (format == WordFileFormat.OLE2) {
-                    val blocks = extractLegacyDocBlocks(input)
-                    blocks.forEach { (text, _) -> sb.appendLine(text) }
-                    pageCount = blocks.size
+                    extractLegacyDocBlocks(input).forEach { (text, _) -> sb.appendLine(text) }
                 } else {
-                    pageCount = XWPFDocument(input).use { wordDoc -> appendXwpfText(sb, wordDoc) }
+                    XWPFDocument(input).use { wordDoc -> appendXwpfText(sb, wordDoc) }
                 }
             } ?: return null
 
-            return sb.toString().trim() to pageCount
+            return sb.toString().trim()
         }
 
         // Hallazgo real de la auditoría general 2026-09-17 (B4): mismo problema
@@ -117,7 +115,7 @@ class WordToTextUseCase
         private fun appendXwpfText(
             sb: StringBuilder,
             wordDoc: XWPFDocument,
-        ): Int {
+        ) {
             wordDoc.bodyElements.forEach { element ->
                 when (element) {
                     is XWPFParagraph -> appendXwpfParagraph(sb, element)
@@ -125,7 +123,6 @@ class WordToTextUseCase
                     else -> Unit
                 }
             }
-            return wordDoc.paragraphs.size
         }
 
         private fun appendXwpfParagraph(

@@ -17,6 +17,8 @@ import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.nio.file.Files
+import java.time.LocalDate
+import java.util.Locale
 
 /**
  * Cubre el bug real encontrado en Conversión (docs/requirements/conversion.md):
@@ -27,6 +29,7 @@ class ExcelToCsvUseCaseTest {
     private lateinit var filesDir: File
     private lateinit var context: Context
     private lateinit var useCase: ExcelToCsvUseCase
+    private lateinit var previousLocale: Locale
 
     @BeforeEach
     fun setUp() {
@@ -38,10 +41,14 @@ class ExcelToCsvUseCaseTest {
         // de resultado, no el texto exacto.
         every { context.getString(any()) } returns "error"
         useCase = ExcelToCsvUseCase(context)
+        // El separador depende del idioma: se fija para que la prueba no dependa del equipo.
+        previousLocale = Locale.getDefault()
+        Locale.setDefault(Locale.US)
     }
 
     @AfterEach
     fun tearDown() {
+        Locale.setDefault(previousLocale)
         filesDir.deleteRecursively()
     }
 
@@ -56,7 +63,7 @@ class ExcelToCsvUseCaseTest {
             val outputFile = (result as ConversionResult.Success).outputFile
             assertEquals("csv", outputFile.extension)
             val lines = outputFile.readLines()
-            assertEquals("Nombre,Edad", lines[0])
+            assertEquals("\uFEFFNombre,Edad", lines[0])
             assertEquals("Ana,30", lines[1])
         }
 
@@ -68,7 +75,7 @@ class ExcelToCsvUseCaseTest {
             val result = useCase(mockk<Uri>(), "salida")
 
             val outputFile = (result as ConversionResult.Success).outputFile
-            assertEquals("\"Empresa, S.A.\",\"dijo \"\"hola\"\"\"", outputFile.readLines()[0])
+            assertEquals("\uFEFF\"Empresa, S.A.\",\"dijo \"\"hola\"\"\"", outputFile.readLines()[0])
         }
 
     @Test
@@ -81,12 +88,89 @@ class ExcelToCsvUseCaseTest {
             assertTrue(result is ConversionResult.Error)
         }
 
+    @Test
+    fun `cada valor queda en su columna aunque haya celdas y filas vacias`() =
+        runTest {
+            stubResolver(
+                workbook { book ->
+                    val sheet = book.createSheet("Ventas")
+                    val header = sheet.createRow(0)
+                    listOf("Fecha", "Cant", "Total").forEachIndexed { i, v -> header.createCell(i).setCellValue(v) }
+                    sheet.createRow(2).apply {
+                        createCell(1).setCellValue("Suma")
+                        createCell(2).cellFormula = "1000*6+0.5"
+                        createCell(7).cellStyle = book.createCellStyle()
+                    }
+                },
+            )
+
+            val result = useCase(mockk<Uri>(), "salida") as ConversionResult.Success
+
+            assertEquals("\uFEFFFecha,Cant,Total\r\n,,\r\n,Suma,6000.5\r\n", result.outputFile.readText())
+            assertEquals(0, result.pageCount)
+        }
+
+    @Test
+    fun `fechas en formato ISO, numeros sin formato y punto y coma con coma decimal`() =
+        runTest {
+            Locale.setDefault(Locale.GERMANY)
+            stubResolver(
+                workbook { book ->
+                    val day = book.createCellStyle().apply { dataFormat = 14 }
+                    val money = book.createCellStyle()
+                    money.dataFormat = book.createDataFormat().getFormat("\"$\" #,##0.00")
+                    book.createSheet("Hoja1").createRow(0).apply {
+                        createCell(0).apply {
+                            setCellValue(LocalDate.of(2026, 10, 4))
+                            cellStyle = day
+                        }
+                        createCell(1).apply {
+                            setCellValue(1234567.25)
+                            cellStyle = money
+                        }
+                        createCell(2).setCellValue(true)
+                        createCell(3).setCellValue("a;b")
+                    }
+                },
+            )
+
+            val result = useCase(mockk<Uri>(), "salida") as ConversionResult.Success
+
+            assertEquals("\uFEFF2026-10-04;1234567,25;TRUE;\"a;b\"\r\n", result.outputFile.readText())
+        }
+
+    @Test
+    fun `un CSV por cada hoja visible con datos`() =
+        runTest {
+            stubResolver(
+                workbook { book ->
+                    listOf("Enero", "Oculta", "Vacía", "Año (2)").forEach { book.createSheet(it) }
+                    listOf(0, 1, 3).forEach { book.getSheetAt(it).createRow(0).createCell(0).setCellValue("x$it") }
+                    book.setSheetHidden(1, true)
+                },
+            )
+
+            val result = useCase(mockk<Uri>(), "salida") as ConversionResult.Success
+
+            assertEquals("salida - Enero.csv", result.outputFile.name)
+            assertEquals(listOf("salida - Año -2-.csv"), result.extraFiles.map { it.name })
+        }
+
     // ── helpers ────────────────────────────────────────────────────────────
 
     private fun stubResolver(bytes: ByteArray) {
         val resolver = mockk<ContentResolver>()
         every { resolver.openInputStream(any()) } answers { ByteArrayInputStream(bytes) }
         every { context.contentResolver } returns resolver
+    }
+
+    private fun workbook(fill: (XSSFWorkbook) -> Unit): ByteArray {
+        val out = ByteArrayOutputStream()
+        XSSFWorkbook().use { book ->
+            fill(book)
+            book.write(out)
+        }
+        return out.toByteArray()
     }
 
     private fun createTestXlsx(rows: List<List<String>>): ByteArray {

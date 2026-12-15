@@ -2,6 +2,7 @@ package com.docsmart.features.converter.presentation.components
 
 import android.content.Context
 import android.content.Intent
+import android.text.format.Formatter
 import android.webkit.MimeTypeMap
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -117,11 +118,15 @@ fun ConversionSuccess(
                     }
                     Text(
                         text =
-                            stringResource(
-                                R.string.converter_success_page_count_size,
-                                result.pageCount,
-                                result.fileSizeKb,
-                            ),
+                            if (result.pageCount > 0) {
+                                stringResource(
+                                    R.string.converter_success_page_count_size,
+                                    result.pageCount,
+                                    result.fileSizeKb,
+                                )
+                            } else {
+                                Formatter.formatShortFileSize(context, result.outputFile.length())
+                            },
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

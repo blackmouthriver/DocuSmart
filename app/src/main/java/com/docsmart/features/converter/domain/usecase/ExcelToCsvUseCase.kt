@@ -9,9 +9,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.apache.poi.EncryptedDocumentException
-import org.apache.poi.ss.usermodel.Cell
-import org.apache.poi.ss.usermodel.DataFormatter
-import org.apache.poi.ss.usermodel.FormulaEvaluator
+import org.apache.poi.ss.usermodel.Workbook
 import org.apache.poi.ss.usermodel.WorkbookFactory
 import timber.log.Timber
 import java.io.File
@@ -19,6 +17,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
+
+private val UNSAFE_NAME_CHARS = Regex("[^\\p{L}\\p{N} _-]+")
 
 class ExcelToCsvUseCase
     @Inject
@@ -34,49 +34,24 @@ class ExcelToCsvUseCase
         ): ConversionResult =
             withContext(Dispatchers.IO) {
                 try {
-                    val sb = StringBuilder()
-                    var rowCount = 0
+                    val delimiter = SheetCsv.delimiterFor(Locale.getDefault())
+                    val sheets =
+                        context.contentResolver.openInputStream(excelUri)?.use { input ->
+                            // .use{}: el libro se cierra aunque falle la lectura de una hoja (H4).
+                            WorkbookFactory.create(input).use { workbook -> visibleSheets(workbook, delimiter) }
+                        } ?: return@withContext ConversionResult.Error(context.getString(R.string.converter_error_read_excel))
 
-                    context.contentResolver.openInputStream(excelUri)?.use { input ->
-                        // Hallazgo real de la auditoría del Convertidor (H4): antes
-                        // el workbook se usaba suelto sin `.use{}` -- workbook.close()
-                        // solo se alcanzaba en el camino feliz, así que cualquier
-                        // excepción leyendo/formateando una celda dejaba el Workbook
-                        // sin cerrar. Mismo patrón ya usado en ExcelToPdfUseCase.kt.
-                        WorkbookFactory.create(input).use { workbook ->
-                            // Solo la primera hoja: CSV es de una sola tabla, no soporta múltiples hojas.
-                            val sheet = workbook.getSheetAt(0)
-                            // Hallazgo real de la revisión general 2026-09-16: cell.toString()
-                            // en una celda de fórmula devuelve el texto de la fórmula
-                            // ("=SUM(A1:A2)"), no el resultado calculado -- pérdida
-                            // silenciosa de datos. DataFormatter + FormulaEvaluator la
-                            // evalúa y la formatea igual que Excel lo mostraría.
-                            val evaluator = workbook.creationHelper.createFormulaEvaluator()
-                            val dataFormatter = DataFormatter()
-
-                            sheet.forEach { row ->
-                                val cells = row.map { cell -> escapeCsv(formatCellSafely(cell, dataFormatter, evaluator)) }
-                                if (cells.any { it.isNotBlank() }) {
-                                    sb.appendLine(cells.joinToString(","))
-                                    rowCount++
-                                }
-                            }
-                        }
-                    } ?: return@withContext ConversionResult.Error(context.getString(R.string.converter_error_read_excel))
-
-                    if (rowCount == 0) {
+                    if (sheets.isEmpty()) {
                         return@withContext ConversionResult.Error(context.getString(R.string.converter_error_empty_spreadsheet))
                     }
 
-                    val outputDir = File(context.filesDir, "converted").apply { mkdirs() }
-                    val baseName = fileName ?: generateTimestamp()
-                    val outputFile = File(outputDir, "$baseName.csv")
-                    outputFile.writeText(sb.toString())
-
+                    val files = writeFiles(sheets, fileName ?: generateTimestamp())
                     ConversionResult.Success(
-                        outputFile = outputFile,
-                        pageCount = rowCount,
-                        fileSizeKb = (outputFile.length() / 1024).toInt(),
+                        outputFile = files.first(),
+                        // Un CSV no tiene páginas: la pantalla de resultado muestra solo el peso.
+                        pageCount = 0,
+                        fileSizeKb = (files.first().length() / 1024).toInt(),
+                        extraFiles = files.drop(1),
                     )
                 } catch (e: EncryptedDocumentException) {
                     // Hallazgo real de la auditoría general 2026-09-17/18 (décima
@@ -112,32 +87,36 @@ class ExcelToCsvUseCase
                 }
             }
 
-        // Hallazgo real de la revisión de corrección 2026-09-16: evaluator.evaluate()
-        // puede lanzar (referencia circular, función no soportada por POI,
-        // referencia a otro libro) para UNA celda puntual -- sin este try por
-        // celda, esa excepción no la atrapaba nada más que el catch genérico de
-        // invoke(), abortando TODA la conversión (regresión frente al
-        // cell.toString() anterior, que nunca lanzaba). Mismo criterio que
-        // extractExcelSheets() en ViewerScreen.kt.
-        @Suppress("TooGenericExceptionCaught")
-        private fun formatCellSafely(
-            cell: Cell,
-            dataFormatter: DataFormatter,
-            evaluator: FormulaEvaluator,
-        ): String =
-            try {
-                dataFormatter.formatCellValue(cell, evaluator).trim()
-            } catch (e: Exception) {
-                Timber.w("formatCellSafely: celda sin formato, se usa el texto crudo: ${e.javaClass.simpleName}")
-                cell.toString().trim()
-            }
+        // Nombre de hoja -> CSV, de cada hoja visible y con datos (igual que la web).
+        private fun visibleSheets(
+            workbook: Workbook,
+            delimiter: Char,
+        ): List<Pair<String, String>> {
+            val evaluator = workbook.creationHelper.createFormulaEvaluator()
+            return (0 until workbook.numberOfSheets)
+                .filterNot { workbook.isSheetHidden(it) || workbook.isSheetVeryHidden(it) }
+                .mapNotNull { index ->
+                    val text = SheetCsv.text(workbook.getSheetAt(index), evaluator, delimiter)
+                    text?.let { workbook.getSheetName(index) to it }
+                }
+        }
 
-        private fun escapeCsv(value: String): String =
-            if (value.contains(",") || value.contains("\"") || value.contains("\n")) {
-                "\"${value.replace("\"", "\"\"")}\""
-            } else {
-                value
+        // Un archivo por hoja; con una sola, sin el nombre de la hoja.
+        private fun writeFiles(
+            sheets: List<Pair<String, String>>,
+            baseName: String,
+        ): List<File> {
+            val outputDir = File(context.filesDir, "converted").apply { mkdirs() }
+            val used = mutableSetOf<String>()
+            return sheets.map { (sheet, text) ->
+                val name =
+                    if (sheets.size == 1) baseName else "$baseName - ${sheet.replace(UNSAFE_NAME_CHARS, "-")}"
+                var unique = name
+                var copy = 2
+                while (!used.add(unique.lowercase(Locale.ROOT))) unique = "$name ${copy++}"
+                File(outputDir, "$unique.csv").apply { writeText(text) }
             }
+        }
 
         private fun generateTimestamp() = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
     }

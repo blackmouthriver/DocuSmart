@@ -27,6 +27,7 @@ class ToolParityContractTest {
                 "png-a-ico",
                 "pdf-a-excel",
                 "csv-a-excel",
+                "excel-a-csv",
                 "calcular-hash",
                 "generador-de-contrasenas",
                 "contador-de-palabras",

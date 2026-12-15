@@ -160,15 +160,14 @@ enum class ConversionType(
 // rigurosidad. No confundir con el fix ya aplicado a PptToPdfUseCase: el
 // código se deja corregido, pero la función sigue oculta hasta verificar
 // que el fix realmente resuelve lo que reportó el usuario.
+// 2026-12-14: revisadas en el teléfono con documentos de ejemplo, se muestran WORD_TO_TXT,
+// PPT_TO_TXT y EXCEL_TO_CSV (corregida). El resto sigue oculto (ver el plan, paquete 4).
 val HIDDEN_FROM_UI: Set<ConversionType> =
     setOf(
         ConversionType.PDF_TO_WORD,
         ConversionType.WORD_TO_PDF,
-        ConversionType.WORD_TO_TXT,
         ConversionType.WORD_TO_HTML,
         ConversionType.EXCEL_TO_PDF,
-        ConversionType.EXCEL_TO_CSV,
         ConversionType.EXCEL_TO_HTML,
         ConversionType.PPT_TO_PDF,
-        ConversionType.PPT_TO_TXT,
     )
