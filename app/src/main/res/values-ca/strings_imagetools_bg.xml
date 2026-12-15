@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_remove_bg">Treure el fons</string>
+    <string name="img_remove_bg_desc">Deixa només la persona o l\'objecte i treu el fons de la teva foto</string>
+    <string name="img_bg_title">Fons nou</string>
+    <string name="img_bg_transparent">Transparent</string>
+    <string name="img_bg_white">Blanc</string>
+    <string name="img_bg_blue">Blau clar</string>
+    <string name="img_bg_gray">Gris clar</string>
+    <string name="img_bg_note">La imatge es redueix a 2048 px com a màxim. La primera vegada, Google descarrega el model de reconeixement; després funciona sense connexió.</string>
+    <string name="img_err_bg_unavailable">No s\'ha pogut preparar l\'eliminador de fons. Connecta\'t a internet una vegada perquè Google Play descarregui el model i torna-ho a provar.</string>
+    <string name="img_err_bg_no_subject">No s\'ha trobat cap persona ni objecte clar en aquesta imatge</string>
+</resources>

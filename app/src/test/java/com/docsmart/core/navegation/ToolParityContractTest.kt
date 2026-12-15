@@ -36,6 +36,7 @@ class ToolParityContractTest {
                 "redimensionar-imagen",
                 "rotar-imagen",
                 "ajustar-imagen",
+                "quitar-fondo",
                 "imagen-a-texto",
                 "resumir-pdf",
                 "girar-video",

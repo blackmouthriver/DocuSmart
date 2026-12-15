@@ -53,6 +53,7 @@ private fun ImageTool.titleRes() =
         ImageTool.RESIZE -> R.string.img_resize
         ImageTool.ROTATE -> R.string.img_rotate
         ImageTool.ADJUST -> R.string.img_adjust
+        ImageTool.REMOVE_BG -> R.string.img_remove_bg
     }
 
 private fun ImageTool.descriptionRes() =
@@ -61,6 +62,7 @@ private fun ImageTool.descriptionRes() =
         ImageTool.RESIZE -> R.string.img_resize_desc
         ImageTool.ROTATE -> R.string.img_rotate_desc
         ImageTool.ADJUST -> R.string.img_adjust_desc
+        ImageTool.REMOVE_BG -> R.string.img_remove_bg_desc
     }
 
 @Composable
@@ -151,6 +153,8 @@ private fun ToolOptions(
                 onReset = viewModel::resetAdjust,
                 onFormat = viewModel::setFormat,
             )
+        ImageTool.REMOVE_BG ->
+            BackgroundOptions(state.background, state.format, viewModel::setBackground, viewModel::setFormat)
     }
 }
 

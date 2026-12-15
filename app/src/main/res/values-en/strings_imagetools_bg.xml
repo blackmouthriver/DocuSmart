@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_remove_bg">Remove background</string>
+    <string name="img_remove_bg_desc">Keep only the person or object and remove the background from your photo</string>
+    <string name="img_bg_title">New background</string>
+    <string name="img_bg_transparent">Transparent</string>
+    <string name="img_bg_white">White</string>
+    <string name="img_bg_blue">Light blue</string>
+    <string name="img_bg_gray">Light gray</string>
+    <string name="img_bg_note">The image is reduced to 2048 px at most. The first time, Google downloads the recognition model; after that it works offline.</string>
+    <string name="img_err_bg_unavailable">The background remover could not be prepared. Connect to the internet once so Google Play can download the model, then try again.</string>
+    <string name="img_err_bg_no_subject">No clear person or object was found in this image</string>
+</resources>

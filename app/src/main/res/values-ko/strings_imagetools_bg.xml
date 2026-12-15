@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_remove_bg">배경 제거</string>
+    <string name="img_remove_bg_desc">사람이나 사물만 남기고 사진의 배경을 제거합니다</string>
+    <string name="img_bg_title">새 배경</string>
+    <string name="img_bg_transparent">투명</string>
+    <string name="img_bg_white">흰색</string>
+    <string name="img_bg_blue">연한 파랑</string>
+    <string name="img_bg_gray">연한 회색</string>
+    <string name="img_bg_note">이미지는 최대 2048px로 줄어듭니다. 처음에는 Google이 인식 모델을 내려받고, 이후에는 오프라인에서 작동합니다.</string>
+    <string name="img_err_bg_unavailable">배경 제거를 준비하지 못했습니다. Google Play가 모델을 내려받을 수 있도록 한 번 인터넷에 연결한 뒤 다시 시도하세요.</string>
+    <string name="img_err_bg_no_subject">이 이미지에서 뚜렷한 사람이나 사물을 찾지 못했습니다</string>
+</resources>

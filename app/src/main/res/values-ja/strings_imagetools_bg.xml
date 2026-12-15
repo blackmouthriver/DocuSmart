@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_remove_bg">背景を削除</string>
+    <string name="img_remove_bg_desc">人物や物だけを残して、写真の背景を取り除きます</string>
+    <string name="img_bg_title">新しい背景</string>
+    <string name="img_bg_transparent">透明</string>
+    <string name="img_bg_white">白</string>
+    <string name="img_bg_blue">水色</string>
+    <string name="img_bg_gray">ライトグレー</string>
+    <string name="img_bg_note">画像は最大2048pxに縮小されます。初回のみGoogleが認識モデルをダウンロードし、その後はオフラインで使えます。</string>
+    <string name="img_err_bg_unavailable">背景削除の準備ができませんでした。Google Playがモデルをダウンロードできるよう、一度インターネットに接続してからもう一度お試しください。</string>
+    <string name="img_err_bg_no_subject">この画像には、はっきりした人物や物が見つかりませんでした</string>
+</resources>

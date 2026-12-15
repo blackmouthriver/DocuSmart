@@ -762,6 +762,9 @@ dependencies {
 
     // ── ML Kit ────────────────────────────────────────────────────────────────
     implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0")
+    // Quitar fondo: segmentación de sujetos on-device. Variante de Google Play Services (el modelo no
+    // viaja en el APK: lo descarga Play Services, ~0 MB de peso) -- no hay variante "bundled".
+    implementation("com.google.android.gms:play-services-mlkit-subject-segmentation:16.0.0-beta1")
     // buildHealth (Dependency Analysis Gradle Plugin) sugería reclasificar
     // esto a runtimeOnly, pero es un FALSO POSITIVO real: QrScreen.kt importa
     // y usa com.google.mlkit.vision.barcode.BarcodeScanning.getClient()

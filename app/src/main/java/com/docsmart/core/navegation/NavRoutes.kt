@@ -96,6 +96,8 @@ sealed class NavRoutes(
 
     data object ImageAdjust : NavRoutes("img_adjust")
 
+    data object ImageRemoveBg : NavRoutes("img_remove_bg")
+
     data object ImageToText : NavRoutes("img_ocr")
 
     data object Summarize : NavRoutes("summarize")

@@ -12,6 +12,7 @@ import com.docsmart.features.imagetools.data.ImageOperation
 import com.docsmart.features.imagetools.data.ImageProcessor
 import com.docsmart.features.imagetools.data.ProcessResult
 import com.docsmart.features.imagetools.domain.AdjustOptions
+import com.docsmart.features.imagetools.domain.BackgroundFill
 import com.docsmart.features.imagetools.domain.ImageFormat
 import com.docsmart.features.imagetools.domain.ImageMath
 import com.docsmart.features.imagetools.domain.Orientation
@@ -28,8 +29,8 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-/** Las cuatro herramientas de imagen; cada una abre la misma pantalla con sus propias opciones. */
-enum class ImageTool { COMPRESS, RESIZE, ROTATE, ADJUST }
+/** Las herramientas de imagen; cada una abre la misma pantalla con sus propias opciones. */
+enum class ImageTool { COMPRESS, RESIZE, ROTATE, ADJUST, REMOVE_BG }
 
 /** Resultado de una imagen de la tanda: [errorRes] distinto de nulo = no se pudo. */
 data class ImageResultRow(
@@ -49,6 +50,7 @@ data class ImageToolUiState(
     val resize: ResizeOptions = ResizeOptions(),
     val orientation: Orientation = Orientation(),
     val adjust: AdjustOptions = AdjustOptions(),
+    val background: BackgroundFill = BackgroundFill.TRANSPARENT,
     val working: Boolean = false,
     val done: Int = 0,
     val results: List<ImageResultRow> = emptyList(),
@@ -94,6 +96,8 @@ class ImageToolViewModel
 
         fun setAdjust(options: AdjustOptions) = _state.update { it.copy(adjust = options) }
 
+        fun setBackground(fill: BackgroundFill) = _state.update { it.copy(background = fill) }
+
         fun turn(change: (Orientation) -> Orientation) = _state.update { it.copy(orientation = change(it.orientation)) }
 
         fun resetAdjust() = _state.update { it.copy(adjust = AdjustOptions()) }
@@ -135,6 +139,12 @@ class ImageToolViewModel
                 ImageTool.RESIZE -> ImageOperation.Resize(s.resize, s.format)
                 ImageTool.ROTATE -> ImageOperation.Rotate(s.orientation, s.format)
                 ImageTool.ADJUST -> ImageOperation.Adjust(s.adjust, s.format)
+                // Lo transparente solo se puede guardar en PNG; con un fondo de color vale cualquier formato.
+                ImageTool.REMOVE_BG ->
+                    ImageOperation.RemoveBackground(
+                        s.background,
+                        if (s.background.isTransparent) ImageFormat.PNG else s.format,
+                    )
             }
 
         private suspend fun processOne(

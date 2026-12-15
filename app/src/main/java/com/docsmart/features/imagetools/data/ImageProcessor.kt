@@ -15,6 +15,8 @@ import com.docsmart.R
 import com.docsmart.features.converter.domain.usecase.applyExifOrientation
 import com.docsmart.features.converter.domain.usecase.readExifOrientation
 import com.docsmart.features.imagetools.domain.AdjustOptions
+import com.docsmart.features.imagetools.domain.BackgroundFill
+import com.docsmart.features.imagetools.domain.BackgroundMath
 import com.docsmart.features.imagetools.domain.ImageFormat
 import com.docsmart.features.imagetools.domain.ImageMath
 import com.docsmart.features.imagetools.domain.Orientation
@@ -61,6 +63,13 @@ sealed interface ImageOperation {
     ) : ImageOperation {
         override val suffix get() = "adjusted"
     }
+
+    data class RemoveBackground(
+        val fill: BackgroundFill,
+        override val format: ImageFormat?,
+    ) : ImageOperation {
+        override val suffix get() = "nobg"
+    }
 }
 
 sealed interface ProcessResult {
@@ -83,6 +92,7 @@ class ImageProcessor
     @Inject
     constructor(
         @ApplicationContext private val context: Context,
+        private val foreground: ForegroundExtractor,
     ) {
         suspend fun process(
             uri: Uri,
@@ -98,8 +108,12 @@ class ImageProcessor
                     source = decode(uri, MAX_DECODE_SIDE) ?: return@withContext unreadable
                     val format = operation.format ?: ImageFormat.fromName(originalName, source.hasAlpha())
                     result =
-                        apply(source, operation, original)
-                            ?: return@withContext ProcessResult.Failure(R.string.img_err_too_big)
+                        if (operation is ImageOperation.RemoveBackground) {
+                            removeBackground(source, operation.fill)
+                        } else {
+                            apply(source, operation, original)
+                                ?: return@withContext ProcessResult.Failure(R.string.img_err_too_big)
+                        }
                     val name = ImageMath.outputName(originalName, operation.suffix, format)
                     val file = File(outputDir(), "${System.nanoTime()}.${format.extension}")
                     val quality = (operation as? ImageOperation.Compress)?.quality ?: OUTPUT_QUALITY
@@ -116,6 +130,10 @@ class ImageProcessor
                 } catch (e: SecurityException) {
                     Timber.w("ImageProcessor: ${e.javaClass.simpleName}")
                     ProcessResult.Failure(R.string.img_err_read)
+                } catch (e: BackgroundFailure) {
+                    // Solo los tipos: el mensaje de Google Play Services no aporta nada y va a Crashlytics.
+                    Timber.w("ImageProcessor: ${e.javaClass.simpleName} (${e.cause?.javaClass?.simpleName})")
+                    ProcessResult.Failure(e.reason)
                 } catch (e: OutOfMemoryError) {
                     Timber.w("ImageProcessor: ${e.javaClass.simpleName}")
                     ProcessResult.Failure(R.string.img_err_too_big)
@@ -204,7 +222,44 @@ class ImageProcessor
                 is ImageOperation.Resize -> resize(source, operation.options, original)
                 is ImageOperation.Rotate -> rotate(source, operation.orientation)
                 is ImageOperation.Adjust -> adjust(source, operation.options)
+                is ImageOperation.RemoveBackground -> source
             }
+
+        /** Recorta el sujeto (reduciendo antes a [BackgroundMath.MAX_SIDE]) y lo pone sobre [fill]. */
+        private suspend fun removeBackground(
+            source: Bitmap,
+            fill: BackgroundFill,
+        ): Bitmap {
+            val (w, h) = BackgroundMath.targetSize(source.width, source.height)
+            val unchanged = w == source.width && h == source.height
+            val input = if (unchanged) source else Bitmap.createScaledBitmap(source, w, h, true)
+            val cutout =
+                try {
+                    foreground.extract(input)
+                } finally {
+                    if (input !== source) input.recycle()
+                }
+            if (!hasSubject(cutout)) {
+                cutout.recycle()
+                throw NoSubjectException()
+            }
+            val color = fill.argb ?: return cutout
+            val out = Bitmap.createBitmap(cutout.width, cutout.height, Bitmap.Config.ARGB_8888)
+            Canvas(out).apply {
+                drawColor(color)
+                drawBitmap(cutout, 0f, 0f, null)
+            }
+            cutout.recycle()
+            return out
+        }
+
+        private fun hasSubject(cutout: Bitmap): Boolean {
+            val probe = Bitmap.createScaledBitmap(cutout, PROBE_SIDE, PROBE_SIDE, true)
+            val pixels = IntArray(PROBE_SIDE * PROBE_SIDE)
+            probe.getPixels(pixels, 0, PROBE_SIDE, 0, 0, PROBE_SIDE, PROBE_SIDE)
+            if (probe !== cutout) probe.recycle()
+            return BackgroundMath.hasSubject(IntArray(pixels.size) { pixels[it] ushr ALPHA_SHIFT })
+        }
 
         private fun resize(
             source: Bitmap,
@@ -287,6 +342,10 @@ class ImageProcessor
             /** Suficiente para leer texto pequeño sin gastar más de ~36 MB por imagen. */
             const val OCR_SIDE = 3072
             const val OUTPUT_QUALITY = 92
+
+            /** Lado de la miniatura con la que se comprueba si el recorte dejó algo. */
+            const val PROBE_SIDE = 32
+            const val ALPHA_SHIFT = 24
 
             // Orientaciones EXIF que giran 90 o 270 grados (ancho y alto se intercambian).
             val ROTATED_EXIF = setOf(5, 6, 7, 8)

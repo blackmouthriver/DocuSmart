@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_remove_bg">Rimuovi sfondo</string>
+    <string name="img_remove_bg_desc">Mantiene solo la persona o l\'oggetto e rimuove lo sfondo dalla foto</string>
+    <string name="img_bg_title">Nuovo sfondo</string>
+    <string name="img_bg_transparent">Trasparente</string>
+    <string name="img_bg_white">Bianco</string>
+    <string name="img_bg_blue">Azzurro</string>
+    <string name="img_bg_gray">Grigio chiaro</string>
+    <string name="img_bg_note">L\'immagine viene ridotta a 2048 px al massimo. La prima volta Google scarica il modello di riconoscimento; poi funziona offline.</string>
+    <string name="img_err_bg_unavailable">Impossibile preparare la rimozione dello sfondo. Connettiti a internet una volta perché Google Play scarichi il modello, poi riprova.</string>
+    <string name="img_err_bg_no_subject">Nessuna persona o oggetto chiaro trovato in questa immagine</string>
+</resources>

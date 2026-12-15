@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_remove_bg">Atzeko planoa kendu</string>
+    <string name="img_remove_bg_desc">Pertsona edo objektua bakarrik uzten du eta argazkiaren atzeko planoa kentzen du</string>
+    <string name="img_bg_title">Atzeko plano berria</string>
+    <string name="img_bg_transparent">Gardena</string>
+    <string name="img_bg_white">Zuria</string>
+    <string name="img_bg_blue">Urdin argia</string>
+    <string name="img_bg_gray">Gris argia</string>
+    <string name="img_bg_note">Irudia gehienez 2048 px-ra txikitzen da. Lehen aldian Google-k ezagutze-eredua deskargatzen du; gero konexiorik gabe dabil.</string>
+    <string name="img_err_bg_unavailable">Ezin izan da atzeko planoa kentzeko tresna prestatu. Konektatu internetera behin Google Play-k eredua deskarga dezan eta saiatu berriro.</string>
+    <string name="img_err_bg_no_subject">Ez da pertsona edo objektu garbirik aurkitu irudi honetan</string>
+</resources>

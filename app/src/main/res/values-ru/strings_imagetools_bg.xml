@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_remove_bg">Удалить фон</string>
+    <string name="img_remove_bg_desc">Оставляет только человека или предмет и убирает фон с фото</string>
+    <string name="img_bg_title">Новый фон</string>
+    <string name="img_bg_transparent">Прозрачный</string>
+    <string name="img_bg_white">Белый</string>
+    <string name="img_bg_blue">Голубой</string>
+    <string name="img_bg_gray">Светло-серый</string>
+    <string name="img_bg_note">Изображение уменьшается максимум до 2048 px. В первый раз Google скачивает модель распознавания, затем всё работает без интернета.</string>
+    <string name="img_err_bg_unavailable">Не удалось подготовить удаление фона. Подключитесь к интернету один раз, чтобы Google Play скачал модель, и повторите попытку.</string>
+    <string name="img_err_bg_no_subject">На этом изображении не найден чёткий человек или предмет</string>
+</resources>

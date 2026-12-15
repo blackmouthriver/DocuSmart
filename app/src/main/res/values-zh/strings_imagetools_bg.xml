@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_remove_bg">去除背景</string>
+    <string name="img_remove_bg_desc">只保留人物或物体，去掉照片的背景</string>
+    <string name="img_bg_title">新背景</string>
+    <string name="img_bg_transparent">透明</string>
+    <string name="img_bg_white">白色</string>
+    <string name="img_bg_blue">浅蓝色</string>
+    <string name="img_bg_gray">浅灰色</string>
+    <string name="img_bg_note">图片最大缩小到 2048 px。首次使用时 Google 会下载识别模型，之后无需联网即可使用。</string>
+    <string name="img_err_bg_unavailable">无法准备背景去除功能。请联网一次，让 Google Play 下载模型，然后重试。</string>
+    <string name="img_err_bg_no_subject">在这张图片中没有找到清晰的人物或物体</string>
+</resources>

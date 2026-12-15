@@ -28,6 +28,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.docsmart.R
 import com.docsmart.features.imagetools.domain.AdjustOptions
+import com.docsmart.features.imagetools.domain.BackgroundFill
 import com.docsmart.features.imagetools.domain.ImageFormat
 import com.docsmart.features.imagetools.domain.ImageMath
 import com.docsmart.features.imagetools.domain.Orientation
@@ -167,6 +168,42 @@ private fun NumberField(
         singleLine = true,
         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
     )
+}
+
+private val BACKGROUND_LABELS =
+    listOf(
+        BackgroundFill.TRANSPARENT to R.string.img_bg_transparent,
+        BackgroundFill.WHITE to R.string.img_bg_white,
+        BackgroundFill.LIGHT_BLUE to R.string.img_bg_blue,
+        BackgroundFill.LIGHT_GRAY to R.string.img_bg_gray,
+    )
+
+@Composable
+internal fun BackgroundOptions(
+    fill: BackgroundFill,
+    format: ImageFormat?,
+    onFill: (BackgroundFill) -> Unit,
+    onFormat: (ImageFormat?) -> Unit,
+) {
+    UtilityCard {
+        SectionTitle(R.string.img_bg_title)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            BACKGROUND_LABELS.forEach { (option, labelRes) ->
+                FilterChip(
+                    selected = fill == option,
+                    onClick = { onFill(option) },
+                    label = { Text(stringResource(labelRes)) },
+                )
+            }
+        }
+        // Transparente solo cabe en PNG: el formato se elige únicamente con un fondo de color.
+        if (!fill.isTransparent) FormatChips(format, onFormat)
+        Text(
+            text = stringResource(R.string.img_bg_note),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
 }
 
 @Composable

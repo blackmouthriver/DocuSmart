@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_remove_bg">Supprimer l\'arrière-plan</string>
+    <string name="img_remove_bg_desc">Ne garde que la personne ou l\'objet et supprime l\'arrière-plan de votre photo</string>
+    <string name="img_bg_title">Nouvel arrière-plan</string>
+    <string name="img_bg_transparent">Transparent</string>
+    <string name="img_bg_white">Blanc</string>
+    <string name="img_bg_blue">Bleu clair</string>
+    <string name="img_bg_gray">Gris clair</string>
+    <string name="img_bg_note">L\'image est réduite à 2048 px au maximum. La première fois, Google télécharge le modèle de reconnaissance ; ensuite, cela fonctionne hors connexion.</string>
+    <string name="img_err_bg_unavailable">Impossible de préparer la suppression d\'arrière-plan. Connectez-vous à internet une fois pour que Google Play télécharge le modèle, puis réessayez.</string>
+    <string name="img_err_bg_no_subject">Aucune personne ni aucun objet net n\'a été trouvé dans cette image</string>
+</resources>

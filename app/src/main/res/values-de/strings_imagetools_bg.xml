@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_remove_bg">Hintergrund entfernen</string>
+    <string name="img_remove_bg_desc">Behält nur die Person oder das Objekt und entfernt den Hintergrund deines Fotos</string>
+    <string name="img_bg_title">Neuer Hintergrund</string>
+    <string name="img_bg_transparent">Transparent</string>
+    <string name="img_bg_white">Weiß</string>
+    <string name="img_bg_blue">Hellblau</string>
+    <string name="img_bg_gray">Hellgrau</string>
+    <string name="img_bg_note">Das Bild wird auf höchstens 2048 px verkleinert. Beim ersten Mal lädt Google das Erkennungsmodell herunter; danach funktioniert es offline.</string>
+    <string name="img_err_bg_unavailable">Der Hintergrundentferner konnte nicht vorbereitet werden. Verbinde dich einmal mit dem Internet, damit Google Play das Modell lädt, und versuche es erneut.</string>
+    <string name="img_err_bg_no_subject">In diesem Bild wurde keine klare Person und kein klares Objekt gefunden</string>
+</resources>

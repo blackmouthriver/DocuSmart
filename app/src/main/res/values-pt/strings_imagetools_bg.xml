@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="img_remove_bg">Remover fundo</string>
+    <string name="img_remove_bg_desc">Deixa só a pessoa ou o objeto e remove o fundo da sua foto</string>
+    <string name="img_bg_title">Novo fundo</string>
+    <string name="img_bg_transparent">Transparente</string>
+    <string name="img_bg_white">Branco</string>
+    <string name="img_bg_blue">Azul claro</string>
+    <string name="img_bg_gray">Cinza claro</string>
+    <string name="img_bg_note">A imagem é reduzida a no máximo 2048 px. Na primeira vez, o Google baixa o modelo de reconhecimento; depois funciona sem internet.</string>
+    <string name="img_err_bg_unavailable">Não foi possível preparar o removedor de fundo. Conecte-se à internet uma vez para o Google Play baixar o modelo e tente de novo.</string>
+    <string name="img_err_bg_no_subject">Nenhuma pessoa ou objeto claro foi encontrado nesta imagem</string>
+</resources>

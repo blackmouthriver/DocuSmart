@@ -459,6 +459,7 @@ internal fun imageToolRoute(tool: ImageTool): NavRoutes =
         ImageTool.RESIZE -> NavRoutes.ImageResize
         ImageTool.ROTATE -> NavRoutes.ImageRotate
         ImageTool.ADJUST -> NavRoutes.ImageAdjust
+        ImageTool.REMOVE_BG -> NavRoutes.ImageRemoveBg
     }
 
 internal fun screenNameForRoute(route: String): String {
