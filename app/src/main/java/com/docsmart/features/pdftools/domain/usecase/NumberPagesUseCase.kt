@@ -2,9 +2,8 @@ package com.docsmart.features.pdftools.domain.usecase
 
 import android.content.Context
 import android.net.Uri
+import com.docsmart.core.pdf.PdfFontChain
 import com.docsmart.features.pdftools.domain.model.PdfToolResult
-import com.itextpdf.io.font.constants.StandardFonts
-import com.itextpdf.kernel.font.PdfFontFactory
 import com.itextpdf.kernel.pdf.PdfDocument
 import com.itextpdf.kernel.pdf.PdfReader
 import com.itextpdf.kernel.pdf.PdfWriter
@@ -75,7 +74,7 @@ class NumberPagesUseCase
                         ?: return@withContext PdfToolResult.Error(messages.readError)
 
                     outputFile = createOutputFile(outputFileName ?: "Numbered")
-                    val font = PdfFontFactory.createFont(StandardFonts.HELVETICA)
+                    val font = PdfFontChain.create(context)
 
                     // .use{} en vez de pdf.close() manual (mismo criterio ya
                     // documentado como bug real en SplitPdfUseCase/CompressPdfUseCase):
@@ -150,11 +149,11 @@ class NumberPagesUseCase
         private fun drawPageNumber(
             page: com.itextpdf.kernel.pdf.PdfPage,
             text: String,
-            font: com.itextpdf.kernel.font.PdfFont,
+            font: PdfFontChain,
         ) {
             val pageSize = page.pageSize
             val rotation = ((page.getRotation() % 360) + 360) % 360
-            val textWidth = font.getWidth(text, FONT_SIZE)
+            val textWidth = font.width(text, FONT_SIZE)
 
             // Revisión adversarial de correctitud (ronda 13): el signo de
             // angleRad estaba invertido (-rotation en vez de +rotation) y los
@@ -185,9 +184,8 @@ class NumberPagesUseCase
 
             val pdfCanvas = PdfCanvas(page)
             pdfCanvas.beginText()
-            pdfCanvas.setFontAndSize(font, FONT_SIZE)
             pdfCanvas.setTextMatrix(cosA, sinA, -sinA, cosA, startX, startY)
-            pdfCanvas.showText(text)
+            font.showText(pdfCanvas, text, FONT_SIZE)
             pdfCanvas.endText()
         }
 

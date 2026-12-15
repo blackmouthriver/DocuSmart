@@ -2,13 +2,13 @@ package com.docsmart.features.pdftools.domain.usecase
 
 import android.content.Context
 import android.net.Uri
+import com.docsmart.core.pdf.PdfFontChain
 import com.docsmart.features.pdftools.domain.model.PdfToolResult
 import com.itextpdf.kernel.pdf.PdfDocument
 import com.itextpdf.kernel.pdf.PdfReader
 import com.itextpdf.kernel.pdf.PdfWriter
 import com.itextpdf.kernel.pdf.canvas.parser.PdfTextExtractor
 import com.itextpdf.layout.Document
-import com.itextpdf.layout.element.Paragraph
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -226,21 +226,22 @@ class ComparePdfUseCase
             // PdfDocument/Document sin cerrar. .use{} garantiza el cierre pase
             // lo que pase, mismo patrón ya aplicado a los PdfDocument lectores
             // (pdfA/pdfB) de este mismo archivo.
+            val fonts = PdfFontChain.create(context)
             val pdfDoc = PdfDocument(PdfWriter(outputFile))
             Document(pdfDoc).use { document ->
-                document.add(Paragraph(messages.reportTitle).setBold().setFontSize(18f))
+                document.add(fonts.paragraph(messages.reportTitle).setBold().setFontSize(18f))
                 document.add(
-                    Paragraph(String.format(messages.differencesFound, differingPages, totalPages))
+                    fonts.paragraph(String.format(messages.differencesFound, differingPages, totalPages))
                         .setFontSize(12f),
                 )
-                document.add(Paragraph(" "))
+                document.add(fonts.paragraph(" "))
 
                 pageResults.filter { it.hasDifferences }.forEach { page ->
-                    writePageDiff(document, page, messages)
+                    writePageDiff(document, fonts, page, messages)
                 }
 
                 if (differingPages == 0) {
-                    document.add(Paragraph(messages.identical))
+                    document.add(fonts.paragraph(messages.identical))
                 }
             }
         }
@@ -250,26 +251,27 @@ class ComparePdfUseCase
         // página del reporte.
         private fun writePageDiff(
             document: Document,
+            fonts: PdfFontChain,
             page: PageDiffResult,
             messages: ComparePdfMessages,
         ) {
             document.add(
-                Paragraph(String.format(messages.reportPageHeader, page.pageNumber))
+                fonts.paragraph(String.format(messages.reportPageHeader, page.pageNumber))
                     .setBold().setFontSize(13f),
             )
             when {
-                page.pageExistsOnlyInA -> document.add(Paragraph(messages.reportPageOnlyInA).setFontSize(11f))
-                page.pageExistsOnlyInB -> document.add(Paragraph(messages.reportPageOnlyInB).setFontSize(11f))
+                page.pageExistsOnlyInA -> document.add(fonts.paragraph(messages.reportPageOnlyInA).setFontSize(11f))
+                page.pageExistsOnlyInB -> document.add(fonts.paragraph(messages.reportPageOnlyInB).setFontSize(11f))
                 else -> {
                     page.linesOnlyInA.forEach {
-                        document.add(Paragraph(String.format(messages.reportOnlyInALine, it)).setFontSize(10f))
+                        document.add(fonts.paragraph(String.format(messages.reportOnlyInALine, it)).setFontSize(10f))
                     }
                     page.linesOnlyInB.forEach {
-                        document.add(Paragraph(String.format(messages.reportOnlyInBLine, it)).setFontSize(10f))
+                        document.add(fonts.paragraph(String.format(messages.reportOnlyInBLine, it)).setFontSize(10f))
                     }
                 }
             }
-            document.add(Paragraph(" "))
+            document.add(fonts.paragraph(" "))
         }
 
         private fun copyUriToCache(

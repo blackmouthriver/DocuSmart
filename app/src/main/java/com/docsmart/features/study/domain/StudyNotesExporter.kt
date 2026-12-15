@@ -5,13 +5,14 @@ import android.graphics.BitmapFactory
 import com.docsmart.core.data.db.NoteEntity
 import com.docsmart.core.data.db.NoteImageEntity
 import com.docsmart.core.data.db.NoteWithImages
+import com.docsmart.core.pdf.PdfFontChain
 import com.itextpdf.io.image.ImageDataFactory
 import com.itextpdf.kernel.colors.ColorConstants
 import com.itextpdf.kernel.pdf.PdfDocument
 import com.itextpdf.kernel.pdf.PdfWriter
+import com.itextpdf.kernel.pdf.canvas.draw.SolidLine
 import com.itextpdf.layout.Document
-import com.itextpdf.layout.element.Paragraph
-import com.itextpdf.layout.properties.TextAlignment
+import com.itextpdf.layout.element.LineSeparator
 import org.apache.poi.util.Units
 import org.apache.poi.xwpf.usermodel.XWPFDocument
 import timber.log.Timber
@@ -74,26 +75,23 @@ object StudyNotesExporter {
         notes: List<NoteWithImages>,
     ): File {
         val file = createOutputFile(context, "pdf")
+        val fonts = PdfFontChain.create(context)
         val document = Document(PdfDocument(PdfWriter(file)))
         // try/finally: si agregar una nota lanza, el PdfWriter (descriptor de
         // archivo) quedaba abierto y el PDF a medio escribir sin cerrar.
         try {
             notes.forEach { noteWithImages ->
                 val note = noteWithImages.note
-                document.add(Paragraph(note.title).setBold().setFontSize(14f))
+                document.add(fonts.paragraph(note.title).setBold().setFontSize(14f))
                 document.add(
-                    Paragraph(displayDate(note.createdAt))
+                    fonts.paragraph(displayDate(note.createdAt))
                         .setFontSize(9f)
                         .setFontColor(ColorConstants.GRAY),
                 )
-                document.add(Paragraph(note.text).setFontSize(11f))
+                document.add(fonts.paragraph(note.text).setFontSize(11f))
                 addImagesToPdf(document, noteWithImages.images)
-                document.add(
-                    Paragraph(SEPARATOR)
-                        .setFontSize(9f)
-                        .setFontColor(ColorConstants.LIGHT_GRAY)
-                        .setTextAlignment(TextAlignment.CENTER),
-                )
+                // Línea dibujada: la raya de SEPARATOR (U+2500) no existe en las fuentes del PDF.
+                document.add(LineSeparator(SolidLine(0.5f).apply { color = ColorConstants.LIGHT_GRAY }))
             }
         } finally {
             document.close()

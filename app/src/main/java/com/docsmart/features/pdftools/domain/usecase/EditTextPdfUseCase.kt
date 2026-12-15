@@ -2,9 +2,8 @@ package com.docsmart.features.pdftools.domain.usecase
 
 import android.content.Context
 import android.net.Uri
+import com.docsmart.core.pdf.PdfFontChain
 import com.docsmart.features.pdftools.domain.model.PdfToolResult
-import com.itextpdf.kernel.font.PdfFont
-import com.itextpdf.kernel.font.PdfFontFactory
 import com.itextpdf.kernel.geom.Rectangle
 import com.itextpdf.kernel.pdf.PdfDocument
 import com.itextpdf.kernel.pdf.PdfReader
@@ -85,7 +84,7 @@ class EditTextPdfUseCase
                         ?: return@withContext PdfToolResult.Error(messages.readError)
 
                     outputFile = createOutputFile(outputFileName ?: "Editado")
-                    val font = PdfFontFactory.createFont()
+                    val font = PdfFontChain.create(context)
                     var matchCount = 0
 
                     PdfDocument(PdfReader(cacheFile), PdfWriter(outputFile)).use { pdf ->
@@ -153,7 +152,7 @@ class EditTextPdfUseCase
             pdf: PdfDocument,
             match: TextMatch,
             replaceText: String,
-            font: PdfFont,
+            font: PdfFontChain,
         ) {
             if (replaceText.isEmpty()) return
             val page = pdf.getPage(match.pageNumber)
@@ -164,20 +163,19 @@ class EditTextPdfUseCase
             // contenido *después* de un PdfCleaner.cleanUp() sobre la misma página.
             val canvas = PdfCanvas(page.newContentStreamAfter(), page.resources, pdf)
             canvas.beginText()
-                .setFontAndSize(font, fontSize)
                 .moveText(rect.x.toDouble(), rect.y.toDouble())
-                .showText(replaceText)
-                .endText()
+            font.showText(canvas, replaceText, fontSize)
+            canvas.endText()
         }
 
         private fun fontSizeToFit(
-            font: PdfFont,
+            font: PdfFontChain,
             text: String,
             targetWidth: Float,
             targetHeight: Float,
         ): Float {
             val baseSize = (targetHeight * FONT_SIZE_HEIGHT_FACTOR).coerceAtLeast(MIN_FONT_SIZE)
-            val widthAtBase = font.getWidth(text, baseSize)
+            val widthAtBase = font.width(text, baseSize)
             if (widthAtBase <= targetWidth || targetWidth <= 0f) return baseSize
             return (baseSize * (targetWidth / widthAtBase)).coerceAtLeast(MIN_FONT_SIZE)
         }
