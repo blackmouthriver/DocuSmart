@@ -14,4 +14,10 @@
     <string name="webtool_imagen_a_avif">图片转 AVIF</string>
     <string name="webtool_comprimir_archivos">压缩文件（ZIP 和 7Z）</string>
     <string name="webtool_descomprimir_archivos">解压 RAR、ZIP 和 7Z</string>
+    <string name="webtool_comprimir_video">压缩视频</string>
+    <string name="webtool_convertir_video">将视频转换为 MP4 或 WebM</string>
+    <string name="webtool_recortar_audio_video">剪切音频或视频</string>
+    <string name="webtool_unir_videos">合并视频</string>
+    <string name="webtool_video_a_gif">视频转 GIF</string>
+    <string name="webtool_video_a_mp3">视频转 MP3：提取音频</string>
 </resources>

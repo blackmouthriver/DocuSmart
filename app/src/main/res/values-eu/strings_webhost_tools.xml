@@ -14,4 +14,10 @@
     <string name="webtool_imagen_a_avif">Iruditik AVIFera</string>
     <string name="webtool_comprimir_archivos">Konprimitu fitxategiak (ZIP eta 7Z)</string>
     <string name="webtool_descomprimir_archivos">Deskonprimitu RAR, ZIP eta 7Z</string>
+    <string name="webtool_comprimir_video">Bideoa konprimitu</string>
+    <string name="webtool_convertir_video">Bihurtu bideoa MP4 edo WebM formatura</string>
+    <string name="webtool_recortar_audio_video">Audioa edo bideoa moztu</string>
+    <string name="webtool_unir_videos">Bideoak elkartu</string>
+    <string name="webtool_video_a_gif">Bideotik GIFera</string>
+    <string name="webtool_video_a_mp3">Bideoa MP3ra: atera audioa</string>
 </resources>

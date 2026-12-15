@@ -3,17 +3,23 @@ package com.docsmart.features.webhost.presentation
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Archive
+import androidx.compose.material.icons.rounded.Audiotrack
 import androidx.compose.material.icons.rounded.Badge
 import androidx.compose.material.icons.rounded.Brush
 import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.Compare
+import androidx.compose.material.icons.rounded.Compress
+import androidx.compose.material.icons.rounded.ContentCut
 import androidx.compose.material.icons.rounded.Crop
 import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.FolderZip
+import androidx.compose.material.icons.rounded.Gif
 import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.Receipt
 import androidx.compose.material.icons.rounded.Slideshow
 import androidx.compose.material.icons.rounded.Unarchive
+import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
@@ -76,6 +82,17 @@ object WebToolCatalog {
                 Icons.Rounded.Unarchive,
                 InfoCyan,
             ),
+            WebToolEntry("comprimir-video", R.string.webtool_comprimir_video, Icons.Rounded.Compress, ColorImage),
+            WebToolEntry("convertir-video", R.string.webtool_convertir_video, Icons.Rounded.Movie, ColorImage),
+            WebToolEntry(
+                "recortar-audio-video",
+                R.string.webtool_recortar_audio_video,
+                Icons.Rounded.ContentCut,
+                ColorImage,
+            ),
+            WebToolEntry("unir-videos", R.string.webtool_unir_videos, Icons.Rounded.VideoLibrary, ColorImage),
+            WebToolEntry("video-a-gif", R.string.webtool_video_a_gif, Icons.Rounded.Gif, ColorImage),
+            WebToolEntry("video-a-mp3", R.string.webtool_video_a_mp3, Icons.Rounded.Audiotrack, ColorImage),
         )
 
     @StringRes

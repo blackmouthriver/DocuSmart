@@ -14,4 +14,10 @@
     <string name="webtool_imagen_a_avif">이미지를 AVIF로</string>
     <string name="webtool_comprimir_archivos">파일 압축(ZIP 및 7Z)</string>
     <string name="webtool_descomprimir_archivos">RAR, ZIP, 7Z 압축 해제</string>
+    <string name="webtool_comprimir_video">동영상 압축</string>
+    <string name="webtool_convertir_video">동영상을 MP4 또는 WebM으로 변환</string>
+    <string name="webtool_recortar_audio_video">오디오·동영상 자르기</string>
+    <string name="webtool_unir_videos">동영상 합치기</string>
+    <string name="webtool_video_a_gif">동영상을 GIF로</string>
+    <string name="webtool_video_a_mp3">동영상을 MP3로: 오디오 추출</string>
 </resources>

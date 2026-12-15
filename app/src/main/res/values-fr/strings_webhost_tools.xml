@@ -14,4 +14,10 @@
     <string name="webtool_imagen_a_avif">Image en AVIF</string>
     <string name="webtool_comprimir_archivos">Compresser des fichiers (ZIP et 7Z)</string>
     <string name="webtool_descomprimir_archivos">Décompresser des RAR, ZIP et 7Z</string>
+    <string name="webtool_comprimir_video">Compresser une vidéo</string>
+    <string name="webtool_convertir_video">Convertir une vidéo en MP4 ou WebM</string>
+    <string name="webtool_recortar_audio_video">Couper un audio ou une vidéo</string>
+    <string name="webtool_unir_videos">Fusionner des vidéos</string>
+    <string name="webtool_video_a_gif">Vidéo en GIF</string>
+    <string name="webtool_video_a_mp3">Vidéo en MP3 : extraire l\'audio</string>
 </resources>

@@ -22,6 +22,7 @@ Que, cuando la página detecta el anfitrión nativo (`isNativePlatform()`), **la
 - Sin «Agregar una carpeta» (`input[webkitdirectory]`) en Comprimir archivos: el WebView de Android no tiene selector de carpetas y abre el de archivos. Hoy la app lo oculta con `button:has(+ input[webkitdirectory])`.
 - Ningún `fetch`, `<script>` ni imagen a otro origen: la app **bloquea** todo lo que no sea `appassets.androidplatform.net` y lo registra. Hoy, en las 4 herramientas, no hay ninguna petición externa.
 - Los textos «Descargar app», «Probar sin conexión» y similares no tienen sentido dentro de la app.
+- Las herramientas de audio y video dicen «Todo se hace en tu navegador»: dentro de la app debería decir «en tu dispositivo».
 
 ## Qué no cambia
 

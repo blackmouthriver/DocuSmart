@@ -86,6 +86,14 @@ class DownloadsSaverTest {
     }
 
     @Test
+    fun `mimeTypeForExtension reconoce audio y video de las herramientas multimedia`() {
+        assertEquals("video/mp4", DownloadsSaver.mimeTypeForExtension("mp4"))
+        assertEquals("video/webm", DownloadsSaver.mimeTypeForExtension("webm"))
+        assertEquals("audio/mpeg", DownloadsSaver.mimeTypeForExtension("mp3"))
+        assertEquals("image/gif", DownloadsSaver.mimeTypeForExtension("gif"))
+    }
+
+    @Test
     fun `mimeTypeForExtension cae a octet-stream para una extension desconocida`() {
         assertEquals("application/octet-stream", DownloadsSaver.mimeTypeForExtension("xyz"))
     }

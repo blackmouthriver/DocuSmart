@@ -14,4 +14,10 @@
     <string name="webtool_imagen_a_avif">Изображение в AVIF</string>
     <string name="webtool_comprimir_archivos">Сжать файлы (ZIP и 7Z)</string>
     <string name="webtool_descomprimir_archivos">Распаковать RAR, ZIP и 7Z</string>
+    <string name="webtool_comprimir_video">Сжать видео</string>
+    <string name="webtool_convertir_video">Конвертировать видео в MP4 или WebM</string>
+    <string name="webtool_recortar_audio_video">Обрезать аудио или видео</string>
+    <string name="webtool_unir_videos">Объединить видео</string>
+    <string name="webtool_video_a_gif">Видео в GIF</string>
+    <string name="webtool_video_a_mp3">Видео в MP3: извлечь звук</string>
 </resources>

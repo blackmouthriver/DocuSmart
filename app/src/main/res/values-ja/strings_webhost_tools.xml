@@ -14,4 +14,10 @@
     <string name="webtool_imagen_a_avif">画像をAVIFに</string>
     <string name="webtool_comprimir_archivos">ファイルを圧縮（ZIP・7Z）</string>
     <string name="webtool_descomprimir_archivos">RAR・ZIP・7Zを展開</string>
+    <string name="webtool_comprimir_video">動画を圧縮</string>
+    <string name="webtool_convertir_video">動画をMP4・WebMに変換</string>
+    <string name="webtool_recortar_audio_video">音声・動画をカット</string>
+    <string name="webtool_unir_videos">動画を結合</string>
+    <string name="webtool_video_a_gif">動画をGIFに</string>
+    <string name="webtool_video_a_mp3">動画をMP3に：音声を抽出</string>
 </resources>

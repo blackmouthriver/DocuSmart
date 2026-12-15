@@ -20,20 +20,32 @@ import java.io.FileInputStream
 // StudyScreen x2). Se unifica aquí para que cualquier corrección futura
 // (ej. un cambio de API) se haga en un solo lugar.
 object DownloadsSaver {
-    fun mimeTypeForExtension(extension: String): String =
-        when (extension.lowercase()) {
-            "pdf" -> "application/pdf"
-            "txt" -> "text/plain"
-            "csv" -> "text/csv"
-            "jpg", "jpeg" -> "image/jpeg"
-            "png" -> "image/png"
-            "docx" -> "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-            "xlsx" -> "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-            "pptx" -> "application/vnd.openxmlformats-officedocument.presentationml.presentation"
-            "zip" -> "application/zip"
-            "7z" -> "application/x-7z-compressed"
-            else -> "application/octet-stream"
-        }
+    private val MIME_BY_EXTENSION =
+        mapOf(
+            "pdf" to "application/pdf",
+            "txt" to "text/plain",
+            "csv" to "text/csv",
+            "jpg" to "image/jpeg",
+            "jpeg" to "image/jpeg",
+            "png" to "image/png",
+            "gif" to "image/gif",
+            "docx" to "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "xlsx" to "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "pptx" to "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+            "zip" to "application/zip",
+            "7z" to "application/x-7z-compressed",
+            "mp4" to "video/mp4",
+            "webm" to "video/webm",
+            "mov" to "video/quicktime",
+            "mp3" to "audio/mpeg",
+            "wav" to "audio/wav",
+            "ogg" to "audio/ogg",
+        )
+
+    fun mimeTypeForExtension(extension: String): String {
+        val known = MIME_BY_EXTENSION[extension.lowercase()]
+        return known ?: "application/octet-stream"
+    }
 
     @Suppress("TooGenericExceptionCaught")
     suspend fun saveFile(
