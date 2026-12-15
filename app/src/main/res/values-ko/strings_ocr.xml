@@ -7,6 +7,10 @@
     <string name="ocr_result">인식된 텍스트</string>
     <string name="ocr_none">이미지에서 텍스트를 찾지 못했습니다</string>
     <string name="ocr_failed">텍스트가 없거나 읽을 수 없는 이미지: %1$d</string>
-    <string name="ocr_latin_note">라틴 문자(영어, 스페인어, 프랑스어, 독일어, 이탈리아어, 포르투갈어 등)를 인식합니다. 중국어, 일본어, 한국어, 키릴 문자는 아직 지원하지 않습니다.</string>
     <string name="ocr_save_txt">.txt로 저장</string>
+    <string name="ocr_latin_note">이미지를 고르기 전이나 후에 텍스트 언어를 선택하세요. 중국어, 일본어, 한국어, 힌디어(데바나가리)는 처음 사용할 때 Google Play 서비스로 모델을 내려받습니다. 키릴 문자는 아직 지원하지 않습니다.</string>
+    <string name="ocr_script_title">텍스트 언어</string>
+    <string name="ocr_script_latin">라틴 문자</string>
+    <string name="ocr_model_unavailable">선택한 언어를 준비하지 못했습니다. 연결 상태를 확인하세요(처음에는 다운로드합니다). Google Play 서비스가 최신인지도 확인하세요.</string>
+    <string name="ocr_preparing_model">이 언어를 처음 사용할 때는 모델을 준비하느라 시간이 걸릴 수 있습니다.</string>
 </resources>

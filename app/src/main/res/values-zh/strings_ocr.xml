@@ -7,6 +7,10 @@
     <string name="ocr_result">识别出的文字</string>
     <string name="ocr_none">图片中未找到文字</string>
     <string name="ocr_failed">没有文字或无法读取的图片：%1$d</string>
-    <string name="ocr_latin_note">支持拉丁字母（英语、西班牙语、法语、德语、意大利语、葡萄牙语等）。暂不支持中文、日文、韩文和西里尔字母。</string>
     <string name="ocr_save_txt">另存为 .txt</string>
+    <string name="ocr_latin_note">可在选择图片之前或之后选择文字语言。中文、日语、韩语和印地语（天城文）首次使用时会通过 Google Play 服务下载模型。暂不支持西里尔字母。</string>
+    <string name="ocr_script_title">文字语言</string>
+    <string name="ocr_script_latin">拉丁字母</string>
+    <string name="ocr_model_unavailable">无法准备所选语言。请检查网络连接（首次需要下载）以及 Google Play 服务是否为最新版本。</string>
+    <string name="ocr_preparing_model">首次使用该语言时可能需要一些时间：正在准备模型。</string>
 </resources>

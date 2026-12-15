@@ -7,6 +7,10 @@
     <string name="ocr_result">Распознанный текст</string>
     <string name="ocr_none">На изображениях текст не найден</string>
     <string name="ocr_failed">Изображения без текста или не прочитанные: %1$d</string>
-    <string name="ocr_latin_note">Распознаёт латинский алфавит (английский, испанский, французский, немецкий, итальянский, португальский…). Китайский, японский, корейский и кириллица пока не поддерживаются.</string>
     <string name="ocr_save_txt">Сохранить как .txt</string>
+    <string name="ocr_latin_note">Выберите язык текста до или после выбора изображений. Китайский, японский, корейский и хинди (деванагари) загружают модель при первом использовании через Google Play Services. Кириллица пока не поддерживается.</string>
+    <string name="ocr_script_title">Язык текста</string>
+    <string name="ocr_script_latin">Латиница</string>
+    <string name="ocr_model_unavailable">Не удалось подготовить выбранный язык. Проверьте подключение (при первом использовании идёт загрузка) и обновление Google Play Services.</string>
+    <string name="ocr_preparing_model">В первый раз с этим языком может потребоваться время: модель готовится.</string>
 </resources>

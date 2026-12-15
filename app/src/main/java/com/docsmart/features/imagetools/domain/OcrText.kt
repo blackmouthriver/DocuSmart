@@ -11,6 +11,7 @@ object OcrText {
     fun paragraph(
         block: String,
         joinLines: Boolean,
+        spacedWords: Boolean = true,
     ): String {
         val lines = block.lines().map { it.trim() }.filter { it.isNotEmpty() }
         if (!joinLines) return lines.joinToString("\n")
@@ -22,7 +23,7 @@ object OcrText {
             }
             val hyphenated = out.endsWith('-') && out.length > 1 && out[out.length - 2].isLetter()
             when {
-                !hyphenated -> out.append(' ').append(line)
+                !hyphenated -> out.append(if (spacedWords) " " else "").append(line)
                 line.first().isLowerCase() -> {
                     out.setLength(out.length - 1)
                     out.append(line)
@@ -37,9 +38,10 @@ object OcrText {
     fun render(
         pages: List<List<String>>,
         joinLines: Boolean,
+        spacedWords: Boolean = true,
     ): String =
         pages
-            .map { blocks -> blocks.map { paragraph(it, joinLines) }.filter { it.isNotEmpty() } }
+            .map { blocks -> blocks.map { paragraph(it, joinLines, spacedWords) }.filter { it.isNotEmpty() } }
             .filter { it.isNotEmpty() }
             .joinToString(PARAGRAPH_GAP) { it.joinToString(PARAGRAPH_GAP) }
 }

@@ -7,6 +7,8 @@ import androidx.lifecycle.viewModelScope
 import com.docsmart.R
 import com.docsmart.core.util.DownloadsSaver
 import com.docsmart.features.imagetools.data.ImageTextRecognizer
+import com.docsmart.features.imagetools.data.OcrModelUnavailableException
+import com.docsmart.features.imagetools.domain.OcrScript
 import com.docsmart.features.imagetools.domain.OcrText
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -33,10 +35,13 @@ data class ImageToTextUiState(
     val pages: List<List<String>> = emptyList(),
     val unreadable: Int = 0,
     val joinLines: Boolean = true,
+    val script: OcrScript = OcrScript.LATIN,
+    /** El modelo del idioma elegido no se pudo instalar (sin Google Play Services o sin conexión la primera vez). */
+    val modelUnavailable: Boolean = false,
     /** Mensaje de una sola vez (guardado o error) para mostrar como aviso. */
     val messageRes: Int? = null,
 ) {
-    val text: String get() = OcrText.render(pages, joinLines)
+    val text: String get() = OcrText.render(pages, joinLines, script.spacedWords)
     val finishedWithoutText: Boolean get() = !working && total > 0 && text.isEmpty()
 }
 
@@ -50,20 +55,39 @@ class ImageToTextViewModel
         private val _state = MutableStateFlow(ImageToTextUiState())
         val state: StateFlow<ImageToTextUiState> = _state.asStateFlow()
         private var job: Job? = null
+        private var picked: List<Uri> = emptyList()
 
         /** Reconoce el texto en cuanto se eligen las imágenes. */
         fun onImagesPicked(uris: List<Uri>) {
             if (uris.isEmpty()) return
+            picked = uris.take(MAX_FILES)
+            recognize(truncated = uris.size > MAX_FILES)
+        }
+
+        /** Cambia el idioma del texto; si ya hay imágenes elegidas, las vuelve a leer con el nuevo idioma. */
+        fun setScript(script: OcrScript) {
+            if (script == _state.value.script) return
+            _state.update { it.copy(script = script, modelUnavailable = false) }
+            if (picked.isNotEmpty()) recognize(truncated = _state.value.truncated)
+        }
+
+        private fun recognize(truncated: Boolean) {
             job?.cancel()
-            val picked = uris.take(MAX_FILES)
-            val truncated = uris.size > MAX_FILES
+            val uris = picked
+            val script = _state.value.script
             _state.update {
-                ImageToTextUiState(total = picked.size, working = true, truncated = truncated, joinLines = it.joinLines)
+                ImageToTextUiState(
+                    total = uris.size,
+                    working = true,
+                    truncated = truncated,
+                    joinLines = it.joinLines,
+                    script = script,
+                )
             }
             job =
                 viewModelScope.launch {
                     try {
-                        recognizer.recognizeAll(picked) { _, blocks ->
+                        recognizer.recognizeAll(uris, script) { _, blocks ->
                             _state.update {
                                 it.copy(
                                     done = it.done + 1,
@@ -72,6 +96,9 @@ class ImageToTextViewModel
                                 )
                             }
                         }
+                    } catch (e: OcrModelUnavailableException) {
+                        Timber.w("ImageToTextViewModel: ${e.cause?.javaClass?.simpleName ?: "modelo no disponible"}")
+                        _state.update { it.copy(modelUnavailable = true) }
                     } finally {
                         _state.update { it.copy(working = false) }
                     }
@@ -88,7 +115,8 @@ class ImageToTextViewModel
 
         fun clear() {
             job?.cancel()
-            _state.update { ImageToTextUiState(joinLines = it.joinLines) }
+            picked = emptyList()
+            _state.update { ImageToTextUiState(joinLines = it.joinLines, script = it.script) }
         }
 
         /** Guarda el texto reconocido como `.txt` en Descargas. */

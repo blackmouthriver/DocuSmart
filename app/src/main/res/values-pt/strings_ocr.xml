@@ -7,6 +7,10 @@
     <string name="ocr_result">Texto reconhecido</string>
     <string name="ocr_none">Nenhum texto foi encontrado nas imagens</string>
     <string name="ocr_failed">Imagens sem texto ou que não puderam ser lidas: %1$d</string>
-    <string name="ocr_latin_note">Reconhece o alfabeto latino (português, espanhol, inglês, francês, alemão, italiano…). Chinês, japonês, coreano e cirílico ainda não.</string>
     <string name="ocr_save_txt">Salvar como .txt</string>
+    <string name="ocr_latin_note">Escolha o idioma do texto antes ou depois de escolher as imagens. Chinês, japonês, coreano e hindi (devanágari) baixam o modelo na primeira vez, pelo Google Play Services. O cirílico ainda não.</string>
+    <string name="ocr_script_title">Idioma do texto</string>
+    <string name="ocr_script_latin">Latino</string>
+    <string name="ocr_model_unavailable">Não foi possível preparar o idioma escolhido. Verifique sua conexão (baixa na primeira vez) e se o Google Play Services está atualizado.</string>
+    <string name="ocr_preparing_model">Na primeira vez com este idioma pode demorar um pouco: o modelo está sendo preparado.</string>
 </resources>

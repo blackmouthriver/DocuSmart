@@ -7,6 +7,10 @@
     <string name="ocr_result">Ezagututako testua</string>
     <string name="ocr_none">Ez da testurik aurkitu irudietan</string>
     <string name="ocr_failed">Testurik gabeko edo irakurri ezin izan diren irudiak: %1$d</string>
-    <string name="ocr_latin_note">Alfabeto latinoa ezagutzen du (euskara, gaztelania, ingelesa, frantsesa, alemana, italiera, portugesa…). Txinera, japoniera, koreera eta zirilikoa oraindik ez.</string>
     <string name="ocr_save_txt">Gorde .txt gisa</string>
+    <string name="ocr_latin_note">Aukeratu testuaren hizkuntza irudiak aukeratu aurretik edo ondoren. Txinera, japoniera, koreera eta hindia (devanagari) lehen aldian jaisten dute eredua, Google Play Services bidez. Zirilikoa oraindik ez.</string>
+    <string name="ocr_script_title">Testuaren hizkuntza</string>
+    <string name="ocr_script_latin">Latina</string>
+    <string name="ocr_model_unavailable">Ezin izan da aukeratutako hizkuntza prestatu. Egiaztatu konexioa (lehen aldian jaisten da) eta Google Play Services eguneratuta dagoela.</string>
+    <string name="ocr_preparing_model">Hizkuntza honekin lehen aldian pixka bat luza daiteke: eredua prestatzen ari da.</string>
 </resources>

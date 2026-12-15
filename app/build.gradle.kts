@@ -785,6 +785,12 @@ dependencies {
     implementation("com.google.android.gms:play-services-mlkit-barcode-scanning:18.3.1")
     implementation("com.google.android.gms:play-services-mlkit-text-recognition:19.0.1")
     implementation("com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0")
+    // Chino, japonés, coreano y devanagari: variantes de Play Services (el modelo se instala la primera vez desde
+    // Google Play Services y no va en el AAB), a diferencia del latino, que va incluido.
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-chinese:16.0.2")
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-japanese:16.0.2")
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-korean:16.0.2")
+    implementation("com.google.android.gms:play-services-mlkit-text-recognition-devanagari:16.0.2")
     implementation("com.google.mlkit:barcode-scanning-common:17.0.0")
     implementation("com.google.mlkit:vision-common:17.3.0")
     // Modelo bundled real de text-recognition (offline desde el primer uso) --

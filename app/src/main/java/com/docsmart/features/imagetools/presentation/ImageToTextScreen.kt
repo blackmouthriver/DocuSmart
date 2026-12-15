@@ -4,6 +4,8 @@ import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -17,6 +19,7 @@ import androidx.compose.material.icons.rounded.Save
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -34,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.docsmart.R
+import com.docsmart.features.imagetools.domain.OcrScript
 import com.docsmart.features.utilities.presentation.SectionTitle
 import com.docsmart.features.utilities.presentation.SwitchRow
 import com.docsmart.features.utilities.presentation.UtilityCard
@@ -66,6 +70,8 @@ fun ImageToTextScreen(
         onHome = onHome,
     ) {
         UtilityCard {
+            SectionTitle(R.string.ocr_script_title)
+            ScriptChips(state.script, viewModel::setScript)
             Button(onClick = { picker.launch(arrayOf("image/*")) }, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Rounded.FolderOpen, contentDescription = null, modifier = Modifier.size(20.dp))
                 Text(text = stringResource(R.string.img_pick), modifier = Modifier.padding(start = 8.dp))
@@ -84,9 +90,41 @@ fun ImageToTextScreen(
             }
         }
         if (state.working) ProgressCard(state, viewModel)
-        if (state.total > 0 && !state.working) ResultCard(state, viewModel)
+        if (state.modelUnavailable) {
+            UtilityCard {
+                Text(stringResource(R.string.ocr_model_unavailable), color = MaterialTheme.colorScheme.error)
+            }
+        } else if (state.total > 0 && !state.working) {
+            ResultCard(state, viewModel)
+        }
     }
 }
+
+@Composable
+@OptIn(ExperimentalLayoutApi::class)
+private fun ScriptChips(
+    selected: OcrScript,
+    onSelect: (OcrScript) -> Unit,
+) {
+    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OcrScript.entries.forEach { script ->
+            FilterChip(
+                selected = script == selected,
+                onClick = { onSelect(script) },
+                label = { Text(stringResource(scriptLabel(script))) },
+            )
+        }
+    }
+}
+
+private fun scriptLabel(script: OcrScript): Int =
+    when (script) {
+        OcrScript.LATIN -> R.string.ocr_script_latin
+        OcrScript.CHINESE -> R.string.ocr_script_chinese
+        OcrScript.JAPANESE -> R.string.ocr_script_japanese
+        OcrScript.KOREAN -> R.string.ocr_script_korean
+        OcrScript.DEVANAGARI -> R.string.ocr_script_devanagari
+    }
 
 @Composable
 private fun ProgressCard(
@@ -95,6 +133,13 @@ private fun ProgressCard(
 ) {
     UtilityCard {
         LinearProgressIndicator(progress = { state.done.toFloat() / state.total }, modifier = Modifier.fillMaxWidth())
+        if (state.script.needsModuleInstall && state.done == 0) {
+            Text(
+                text = stringResource(R.string.ocr_preparing_model),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
             Text(

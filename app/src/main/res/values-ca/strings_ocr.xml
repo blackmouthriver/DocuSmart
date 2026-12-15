@@ -7,6 +7,10 @@
     <string name="ocr_result">Text reconegut</string>
     <string name="ocr_none">No s’ha trobat text a les imatges</string>
     <string name="ocr_failed">Imatges sense text o que no s’han pogut llegir: %1$d</string>
-    <string name="ocr_latin_note">Reconeix l’alfabet llatí (català, castellà, anglès, francès, alemany, italià, portuguès…). El xinès, el japonès, el coreà i el ciríl·lic encara no.</string>
     <string name="ocr_save_txt">Desa com a .txt</string>
+    <string name="ocr_latin_note">Tria l’idioma del text abans o després de triar les imatges. El xinès, el japonès, el coreà i l’hindi (devanagari) baixen el model la primera vegada, mitjançant Google Play Services. El ciríl·lic encara no.</string>
+    <string name="ocr_script_title">Idioma del text</string>
+    <string name="ocr_script_latin">Llatí</string>
+    <string name="ocr_model_unavailable">No s’ha pogut preparar l’idioma triat. Comprova la connexió (es baixa la primera vegada) i que Google Play Services estigui al dia.</string>
+    <string name="ocr_preparing_model">La primera vegada amb aquest idioma pot trigar una mica: es prepara el model.</string>
 </resources>

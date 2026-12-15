@@ -7,6 +7,10 @@
     <string name="ocr_result">認識したテキスト</string>
     <string name="ocr_none">画像に文字が見つかりませんでした</string>
     <string name="ocr_failed">文字がない、または読み取れなかった画像: %1$d</string>
-    <string name="ocr_latin_note">ラテン文字（英語、スペイン語、フランス語、ドイツ語、イタリア語、ポルトガル語など）に対応しています。中国語、日本語、韓国語、キリル文字にはまだ対応していません。</string>
     <string name="ocr_save_txt">.txt で保存</string>
+    <string name="ocr_latin_note">画像を選ぶ前でも後でも、文字の言語を選べます。中国語・日本語・韓国語・ヒンディー語（デーヴァナーガリー）は、初回に Google Play 開発者サービス経由でモデルをダウンロードします。キリル文字はまだ対応していません。</string>
+    <string name="ocr_script_title">文字の言語</string>
+    <string name="ocr_script_latin">ラテン文字</string>
+    <string name="ocr_model_unavailable">選んだ言語を準備できませんでした。接続を確認してください（初回はダウンロードします）。Google Play 開発者サービスが最新かも確認してください。</string>
+    <string name="ocr_preparing_model">この言語を初めて使うときは、モデルの準備に少し時間がかかります。</string>
 </resources>
