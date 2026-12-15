@@ -52,6 +52,7 @@ object WebToolCatalog {
                 ColorPowerPoint,
             ),
             WebToolEntry("tiff-a-jpg", R.string.webtool_tiff_a_jpg, Icons.Rounded.Image, ColorImage),
+            WebToolEntry("imagen-a-avif", R.string.webtool_imagen_a_avif, Icons.Rounded.Image, ColorImage),
             WebToolEntry("svg-a-png", R.string.webtool_svg_a_png, Icons.Rounded.Brush, ColorImage),
             WebToolEntry("recortar-imagen", R.string.webtool_recortar_imagen, Icons.Rounded.Crop, ColorImage),
             WebToolEntry(

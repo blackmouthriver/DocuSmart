@@ -241,6 +241,9 @@ abstract class SyncWebAssetsTask : DefaultTask() {
         val dist = webDist.get().asFile
         val out = outputDir.get().asFile
         val tools = JsonSlurper().parse(toolsJson.get().asFile) as Map<*, *>
+        val engines = (tools["engines"] as Map<*, *>?).orEmpty().values.map { it as Map<*, *> }
+        val allowedAssets = engines.flatMap { (it["assets"] as List<*>?).orEmpty().map(Any?::toString) }
+        val forcedDirs = engines.flatMap { (it["dirs"] as List<*>?).orEmpty().map(Any?::toString) }
 
         @Suppress("UNCHECKED_CAST")
         val pages =
@@ -269,13 +272,14 @@ abstract class SyncWebAssetsTask : DefaultTask() {
         while (queue.isNotEmpty()) {
             val text = queue.removeFirst().readText()
             referenced.findAll(text).forEach { match ->
-                if (!unrelatedAssets.containsMatchIn(match.value)) assets[match.value]?.let(::add)
+                val unrelated = unrelatedAssets.containsMatchIn(match.value) && allowedAssets.none { it in match.value }
+                if (!unrelated) assets[match.value]?.let(::add)
             }
             dist.listFiles().orEmpty().filter { it.isDirectory && it.name !in excluded }.forEach { dir ->
                 if (text.contains("/${dir.name}/")) seenDirs.add(dir.name)
             }
         }
-        seenDirs.forEach { name -> File(dist, name).walkTopDown().filter { it.isFile }.forEach(copy::add) }
+        (seenDirs + forcedDirs).forEach { name -> File(dist, name).walkTopDown().filter { it.isFile }.forEach(copy::add) }
 
         var bytes = 0L
         copy.forEach { file ->
@@ -288,7 +292,7 @@ abstract class SyncWebAssetsTask : DefaultTask() {
         }
         stampFile.writeText(stamp)
         logger.lifecycle(
-            "web-assets: ${copy.size} archivos, ${bytes / 1024 / 1024} MB (carpetas: ${seenDirs.joinToString()})",
+            "web-assets: ${copy.size} archivos, ${bytes / 1024 / 1024} MB (carpetas: ${(seenDirs + forcedDirs).joinToString()})",
         )
     }
 

@@ -11,4 +11,5 @@
     <string name="webtool_recortar_imagen">Crop image</string>
     <string name="webtool_marca_de_agua_imagen">Watermark images</string>
     <string name="webtool_comparar_textos">Compare texts</string>
+    <string name="webtool_imagen_a_avif">Image to AVIF</string>
 </resources>

@@ -11,4 +11,5 @@
     <string name="webtool_recortar_imagen">画像をトリミング</string>
     <string name="webtool_marca_de_agua_imagen">画像に透かしを入れる</string>
     <string name="webtool_comparar_textos">テキスト比較</string>
+    <string name="webtool_imagen_a_avif">画像をAVIFに</string>
 </resources>

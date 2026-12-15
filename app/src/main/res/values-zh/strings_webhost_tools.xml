@@ -11,4 +11,5 @@
     <string name="webtool_recortar_imagen">裁剪图片</string>
     <string name="webtool_marca_de_agua_imagen">给图片加水印</string>
     <string name="webtool_comparar_textos">文本对比</string>
+    <string name="webtool_imagen_a_avif">图片转 AVIF</string>
 </resources>

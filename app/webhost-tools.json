@@ -1,5 +1,16 @@
 {
   "_nota": "Herramientas web que corren embebidas (features/webhost). Fuente de la tarea syncWebAssets y de WebToolRoutes (WebToolRoutesTest las compara).",
+  "_motores": "Motores pesados que una herramienta necesita y que la tarea syncWebAssets deja fuera por defecto: 'assets' son fragmentos del dist que se permiten aunque coincidan con la lista de motores ajenos y 'dirs' son carpetas del dist que se copian enteras.",
+  "engines": {
+    "imagen-a-avif": {
+      "assets": [
+        "avif_enc"
+      ],
+      "dirs": [
+        "avif"
+      ]
+    }
+  },
   "tools": {
     "word-a-pdf": {
       "es": "word-a-pdf",
@@ -210,6 +221,20 @@
       "ja": "compare-text",
       "ko": "compare-text",
       "zh": "compare-text"
+    },
+    "imagen-a-avif": {
+      "es": "imagen-a-avif",
+      "en": "image-to-avif",
+      "pt": "imagem-para-avif",
+      "fr": "image-en-avif",
+      "it": "immagine-in-avif",
+      "de": "bild-in-avif",
+      "ca": "imatge-a-avif",
+      "eu": "iruditik-avifera",
+      "ru": "image-to-avif",
+      "ja": "image-to-avif",
+      "ko": "image-to-avif",
+      "zh": "image-to-avif"
     }
   }
 }

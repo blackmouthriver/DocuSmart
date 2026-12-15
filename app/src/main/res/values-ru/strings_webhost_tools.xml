@@ -11,4 +11,5 @@
     <string name="webtool_recortar_imagen">Обрезать изображение</string>
     <string name="webtool_marca_de_agua_imagen">Водяной знак на изображениях</string>
     <string name="webtool_comparar_textos">Сравнение текстов</string>
+    <string name="webtool_imagen_a_avif">Изображение в AVIF</string>
 </resources>

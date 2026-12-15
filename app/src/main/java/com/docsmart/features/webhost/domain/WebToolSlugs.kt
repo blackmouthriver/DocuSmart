@@ -213,4 +213,18 @@ internal val WEB_TOOL_SLUGS: Map<String, Map<String, String>> =
                 "ko" to "compare-text",
                 "zh" to "compare-text",
             ),
+        "imagen-a-avif" to
+            mapOf(
+                "en" to "image-to-avif",
+                "pt" to "imagem-para-avif",
+                "fr" to "image-en-avif",
+                "it" to "immagine-in-avif",
+                "de" to "bild-in-avif",
+                "ca" to "imatge-a-avif",
+                "eu" to "iruditik-avifera",
+                "ru" to "image-to-avif",
+                "ja" to "image-to-avif",
+                "ko" to "image-to-avif",
+                "zh" to "image-to-avif",
+            ),
     )

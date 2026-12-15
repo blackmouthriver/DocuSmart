@@ -52,6 +52,7 @@ import com.docsmart.features.webhost.data.WebHostChromeClient
 import com.docsmart.features.webhost.data.WebHostScripts
 import com.docsmart.features.webhost.data.WebHostViewClient
 import com.docsmart.features.webhost.data.WebShareRequest
+import com.docsmart.features.webhost.domain.WebFileChooser
 import com.docsmart.features.webhost.domain.WebToolRoutes
 import kotlinx.coroutines.launch
 import java.io.File
@@ -143,7 +144,7 @@ private fun WebToolContent(
                     onFileChooser = { callback, params ->
                         pendingChooser?.onReceiveValue(null)
                         pendingChooser = callback
-                        chooserLauncher.launch(params.createIntent())
+                        chooserLauncher.launch(chooserIntent(params))
                         true
                     },
                     onRenderGone = { crashed = true },
@@ -156,6 +157,18 @@ private fun WebToolContent(
     }
     shareRequest?.let { request ->
         ShareChoiceDialog(request = request, onFinished = { shareRequest = null })
+    }
+}
+
+/** Selector de fotos para fotos comunes; selector de documentos si la página acepta SVG, TIFF, PDF, etc. */
+private fun chooserIntent(params: WebChromeClient.FileChooserParams): Intent {
+    val plan = WebFileChooser.plan(params.acceptTypes.toList())
+    if (!plan.useDocumentPicker) return params.createIntent()
+    return Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+        addCategory(Intent.CATEGORY_OPENABLE)
+        type = "*/*"
+        if (plan.mimeTypes.isNotEmpty()) putExtra(Intent.EXTRA_MIME_TYPES, plan.mimeTypes.toTypedArray())
+        putExtra(Intent.EXTRA_ALLOW_MULTIPLE, params.mode == WebChromeClient.FileChooserParams.MODE_OPEN_MULTIPLE)
     }
 }
 

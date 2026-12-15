@@ -11,4 +11,5 @@
     <string name="webtool_recortar_imagen">Ritagliare immagine</string>
     <string name="webtool_marca_de_agua_imagen">Filigrana sulle immagini</string>
     <string name="webtool_comparar_textos">Confronta testi</string>
+    <string name="webtool_imagen_a_avif">Immagine in AVIF</string>
 </resources>

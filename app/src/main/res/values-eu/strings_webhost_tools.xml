@@ -11,4 +11,5 @@
     <string name="webtool_recortar_imagen">Moztu irudia</string>
     <string name="webtool_marca_de_agua_imagen">Ur-marka irudietan</string>
     <string name="webtool_comparar_textos">Testuak alderatu</string>
+    <string name="webtool_imagen_a_avif">Iruditik AVIFera</string>
 </resources>

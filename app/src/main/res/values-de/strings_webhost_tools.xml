@@ -11,4 +11,5 @@
     <string name="webtool_recortar_imagen">Bild zuschneiden</string>
     <string name="webtool_marca_de_agua_imagen">Wasserzeichen auf Bildern</string>
     <string name="webtool_comparar_textos">Texte vergleichen</string>
+    <string name="webtool_imagen_a_avif">Bild in AVIF</string>
 </resources>

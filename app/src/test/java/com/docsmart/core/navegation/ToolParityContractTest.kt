@@ -50,6 +50,7 @@ class ToolParityContractTest {
                 "recortar-imagen",
                 "marca-de-agua-imagen",
                 "comparar-textos",
+                "imagen-a-avif",
             )
     }
 

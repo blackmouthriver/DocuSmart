@@ -11,4 +11,5 @@
     <string name="webtool_recortar_imagen">이미지 자르기</string>
     <string name="webtool_marca_de_agua_imagen">이미지에 워터마크 넣기</string>
     <string name="webtool_comparar_textos">텍스트 비교</string>
+    <string name="webtool_imagen_a_avif">이미지를 AVIF로</string>
 </resources>
