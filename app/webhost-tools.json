@@ -25,6 +25,14 @@
       "dirs": [
         "7z"
       ]
+    },
+    "audio-a-texto": {
+      "assets": [
+        "whisper"
+      ],
+      "dirs": [
+        "ort"
+      ]
     }
   },
   "tools": {
@@ -363,6 +371,20 @@
       "ja": "video-to-mp3",
       "ko": "video-to-mp3",
       "zh": "video-to-mp3"
+    },
+    "audio-a-texto": {
+      "es": "audio-a-texto",
+      "en": "audio-to-text",
+      "pt": "audio-para-texto",
+      "fr": "audio-en-texte",
+      "it": "audio-in-testo",
+      "de": "audio-zu-text",
+      "ca": "audio-a-text",
+      "eu": "audioa-testura",
+      "ru": "audio-to-text",
+      "ja": "audio-to-text",
+      "ko": "audio-to-text",
+      "zh": "audio-to-text"
     }
   }
 }

@@ -20,4 +20,5 @@
     <string name="webtool_unir_videos">Объединить видео</string>
     <string name="webtool_video_a_gif">Видео в GIF</string>
     <string name="webtool_video_a_mp3">Видео в MP3: извлечь звук</string>
+    <string name="webtool_audio_a_texto">Аудио в текст (расшифровка)</string>
 </resources>

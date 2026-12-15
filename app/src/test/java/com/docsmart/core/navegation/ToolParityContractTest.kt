@@ -46,6 +46,7 @@ class ToolParityContractTest {
                 "unir-videos",
                 "video-a-gif",
                 "video-a-mp3",
+                "audio-a-texto",
                 "imagen-a-texto",
                 "resumir-pdf",
                 "girar-video",

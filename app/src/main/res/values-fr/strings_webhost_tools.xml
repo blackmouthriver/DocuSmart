@@ -20,4 +20,5 @@
     <string name="webtool_unir_videos">Fusionner des vidéos</string>
     <string name="webtool_video_a_gif">Vidéo en GIF</string>
     <string name="webtool_video_a_mp3">Vidéo en MP3 : extraire l\'audio</string>
+    <string name="webtool_audio_a_texto">Audio en texte (transcription)</string>
 </resources>

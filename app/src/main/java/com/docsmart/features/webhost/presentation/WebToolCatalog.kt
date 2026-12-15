@@ -15,6 +15,7 @@ import androidx.compose.material.icons.rounded.DeleteSweep
 import androidx.compose.material.icons.rounded.FolderZip
 import androidx.compose.material.icons.rounded.Gif
 import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.Mic
 import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.Receipt
 import androidx.compose.material.icons.rounded.Slideshow
@@ -93,6 +94,7 @@ object WebToolCatalog {
             WebToolEntry("unir-videos", R.string.webtool_unir_videos, Icons.Rounded.VideoLibrary, ColorImage),
             WebToolEntry("video-a-gif", R.string.webtool_video_a_gif, Icons.Rounded.Gif, ColorImage),
             WebToolEntry("video-a-mp3", R.string.webtool_video_a_mp3, Icons.Rounded.Audiotrack, ColorImage),
+            WebToolEntry("audio-a-texto", R.string.webtool_audio_a_texto, Icons.Rounded.Mic, InfoCyan),
         )
 
     @StringRes

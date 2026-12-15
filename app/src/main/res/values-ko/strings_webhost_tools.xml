@@ -20,4 +20,5 @@
     <string name="webtool_unir_videos">동영상 합치기</string>
     <string name="webtool_video_a_gif">동영상을 GIF로</string>
     <string name="webtool_video_a_mp3">동영상을 MP3로: 오디오 추출</string>
+    <string name="webtool_audio_a_texto">오디오를 텍스트로 (받아쓰기)</string>
 </resources>

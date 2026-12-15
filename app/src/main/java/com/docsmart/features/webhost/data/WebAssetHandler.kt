@@ -22,7 +22,9 @@ class WebAssetHandler(
         return if (resolved != null && stream != null) {
             WebResourceResponse(resolved.mimeType, resolved.charset, 200, "OK", HEADERS, stream)
         } else {
-            WebResourceResponse("text/plain", "utf-8", 404, "Not Found", emptyMap(), null)
+            // Los modelos de IA no se empaquetan: se traen del servidor de modelos (ver WebModelRemote).
+            WebModelRemote.open(path)
+                ?: WebResourceResponse("text/plain", "utf-8", 404, "Not Found", emptyMap(), null)
         }
     }
 

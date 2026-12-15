@@ -20,4 +20,5 @@
     <string name="webtool_unir_videos">Merge videos</string>
     <string name="webtool_video_a_gif">Video to GIF</string>
     <string name="webtool_video_a_mp3">Video to MP3: extract the audio</string>
+    <string name="webtool_audio_a_texto">Audio to text (transcription)</string>
 </resources>

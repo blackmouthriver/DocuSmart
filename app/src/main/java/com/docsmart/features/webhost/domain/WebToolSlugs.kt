@@ -339,4 +339,18 @@ internal val WEB_TOOL_SLUGS: Map<String, Map<String, String>> =
                 "ko" to "video-to-mp3",
                 "zh" to "video-to-mp3",
             ),
+        "audio-a-texto" to
+            mapOf(
+                "en" to "audio-to-text",
+                "pt" to "audio-para-texto",
+                "fr" to "audio-en-texte",
+                "it" to "audio-in-testo",
+                "de" to "audio-zu-text",
+                "ca" to "audio-a-text",
+                "eu" to "audioa-testura",
+                "ru" to "audio-to-text",
+                "ja" to "audio-to-text",
+                "ko" to "audio-to-text",
+                "zh" to "audio-to-text",
+            ),
     )
