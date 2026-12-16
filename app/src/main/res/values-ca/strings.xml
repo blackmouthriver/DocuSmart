@@ -1230,4 +1230,5 @@
     <string name="agenda_reminder_notification_channel">Recordatoris de l\'Agenda</string>
     <string name="agenda_reminder_notification_fallback_title">Recordatori</string>
     <string name="agenda_reminder_notification_text">Tens un esdeveniment programat</string>
+    <string name="smarthy_open">Obre Smarthy, l\'assistent</string>
 </resources>

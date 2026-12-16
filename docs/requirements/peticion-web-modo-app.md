@@ -32,3 +32,7 @@ Que, cuando la página detecta el anfitrión nativo (`isNativePlatform()`), **la
 ## Cómo lo probamos
 
 Compilamos la app con tu `dist` ya construido (`../docusmart-web/dist`, sin tocar el repo de la web) y repetimos las 4 conversiones en el teléfono. Cuando exista el modo app, la app quita el CSS provisional (`WebHostScripts.HIDE_PAGE_CHROME`).
+
+## Actualización 2026-12-16: Smarthy dentro de la app
+
+La app ya trae a Smarthy en toda la app (botón flotante propio). Detalle y pedidos nuevos para la web en `smarthy-en-la-app.md` (contexto por `?contexto=<slug>`, API estable para abrir el panel, textos «en tu dispositivo»). Lo de arriba sigue igual: dentro de cada herramienta embebida la página no debe mostrar su propio asistente flotante.

@@ -220,7 +220,7 @@ internal interface WebAppearanceEntryPoint {
 
 /** Script que deja la apariencia de la app (tema, acento, letra y fondo animado) lista para la web. */
 @Composable
-private fun rememberAppearanceScript(): String {
+internal fun rememberAppearanceScript(): String {
     val context = LocalContext.current
     val themeManager =
         remember {

@@ -1218,4 +1218,5 @@
     <string name="agenda_reminder_notification_channel">Agendako oroigarriak</string>
     <string name="agenda_reminder_notification_fallback_title">Oroigarria</string>
     <string name="agenda_reminder_notification_text">Programatutako gertaera bat duzu</string>
+    <string name="smarthy_open">Ireki Smarthy, laguntzailea</string>
 </resources>

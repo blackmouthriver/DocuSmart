@@ -1208,4 +1208,5 @@
     <string name="agenda_reminder_notification_channel">Rappels d\'agenda</string>
     <string name="agenda_reminder_notification_fallback_title">Rappel</string>
     <string name="agenda_reminder_notification_text">Tu as un événement programmé</string>
+    <string name="smarthy_open">Ouvrir Smarthy, l\'assistant</string>
 </resources>

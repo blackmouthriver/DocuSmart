@@ -1192,4 +1192,5 @@
     <string name="agenda_reminder_notification_channel">日程提醒</string>
     <string name="agenda_reminder_notification_fallback_title">提醒</string>
     <string name="agenda_reminder_notification_text">你有一个已安排的事件</string>
+    <string name="smarthy_open">打开助手 Smarthy</string>
 </resources>

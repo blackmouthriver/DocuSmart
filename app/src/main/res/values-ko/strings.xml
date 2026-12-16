@@ -1192,4 +1192,5 @@
     <string name="agenda_reminder_notification_channel">일정 알림</string>
     <string name="agenda_reminder_notification_fallback_title">알림</string>
     <string name="agenda_reminder_notification_text">예정된 일정이 있습니다</string>
+    <string name="smarthy_open">도우미 Smarthy 열기</string>
 </resources>

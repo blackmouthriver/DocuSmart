@@ -51,6 +51,35 @@ object WebToolRoutes {
         }
     }
 
+    /**
+     * Página "Todas las herramientas" de cada idioma (nombre sin prefijo de idioma). Aloja el panel de Smarthy
+     * cuando la persona lo abre fuera de una herramienta de la web. Mismo origen que la tabla de `webhost-tools.json`.
+     */
+    internal val HUB_SLUGS: Map<String, String> =
+        mapOf(
+            "es" to "herramientas",
+            "en" to "tools",
+            "pt" to "ferramentas",
+            "fr" to "outils",
+            "it" to "strumenti",
+            "de" to "werkzeuge",
+            "ca" to "eines",
+            "eu" to "tresnak",
+            "ru" to "instrumenty",
+            "ja" to "tools",
+            "ko" to "tools",
+            "zh" to "tools",
+        )
+
+    /** Ruta de la página "Todas las herramientas" para un idioma; un idioma que la web no tiene cae al inglés. */
+    fun hubPath(language: String): String =
+        if (language == SPANISH) {
+            "/${HUB_SLUGS.getValue(SPANISH)}"
+        } else {
+            val lang = if (language in HUB_SLUGS) language else FALLBACK_LANGUAGE
+            "/$lang/${HUB_SLUGS.getValue(lang)}"
+        }
+
     /** Solo se carga el origen propio: cualquier otro host (anuncios, analítica, CDN) se bloquea. */
     fun isOwnHost(host: String?): Boolean = host == HOST
 }

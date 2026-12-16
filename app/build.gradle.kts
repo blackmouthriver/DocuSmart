@@ -246,10 +246,18 @@ abstract class SyncWebAssetsTask : DefaultTask() {
         val forcedDirs = engines.flatMap { (it["dirs"] as List<*>?).orEmpty().map(Any?::toString) }
 
         @Suppress("UNCHECKED_CAST")
-        val pages =
+        val toolPages =
             (tools["tools"] as Map<String, Map<String, String>>).values.flatMap { slugs ->
                 slugs.map { (lang, slug) -> if (lang == "es") "$slug.html" else "$lang/$slug.html" }
             }
+
+        // Página "Todas las herramientas" de cada idioma: aloja el panel de Smarthy (sin contexto de herramienta).
+        @Suppress("UNCHECKED_CAST")
+        val hubPages =
+            (tools["hubs"] as Map<String, String>?).orEmpty().map { (lang, slug) ->
+                if (lang == "es") "$slug.html" else "$lang/$slug.html"
+            }
+        val pages = toolPages + hubPages
         val stamp = stampOf(dist, pages)
         val stampFile = File(out, ".stamp")
         if (stampFile.exists() && stampFile.readText() == stamp) return

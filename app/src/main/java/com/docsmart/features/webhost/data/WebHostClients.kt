@@ -16,12 +16,14 @@ import timber.log.Timber
 
 /**
  * Cliente del WebView del anfitrión: solo sirve el origen propio (archivos empaquetados). Todo lo demás
- * (anuncios, analítica, CDN, enlaces externos) se bloquea y queda en el registro.
+ * (anuncios, analítica, CDN, enlaces externos) se bloquea y queda en el registro. Con `onLeave`, cualquier enlace
+ * que la página intente abrir se entrega a la app en vez de cargarse.
  */
 class WebHostViewClient(
     private val assetLoader: WebViewAssetLoader,
     private val injectOnPageStart: List<String>,
     private val onRenderProcessGone: () -> Unit,
+    private val onLeave: ((Uri) -> Unit)? = null,
 ) : WebViewClient() {
     override fun shouldInterceptRequest(
         view: WebView,
@@ -36,6 +38,11 @@ class WebHostViewClient(
         view: WebView,
         request: WebResourceRequest,
     ): Boolean {
+        // Con `onLeave` (panel de Smarthy) toda navegación sale de la página: la app decide a dónde lleva.
+        onLeave?.let {
+            it(request.url)
+            return true
+        }
         val own = WebToolRoutes.isOwnHost(request.url.host)
         if (!own) Timber.w("$TAG: navegación bloqueada: ${request.url.host}")
         return !own

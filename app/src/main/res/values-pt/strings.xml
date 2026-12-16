@@ -1196,4 +1196,5 @@
     <string name="agenda_reminder_notification_channel">Lembretes da Agenda</string>
     <string name="agenda_reminder_notification_fallback_title">Lembrete</string>
     <string name="agenda_reminder_notification_text">Você tem um evento agendado</string>
+    <string name="smarthy_open">Abrir o Smarthy, o assistente</string>
 </resources>

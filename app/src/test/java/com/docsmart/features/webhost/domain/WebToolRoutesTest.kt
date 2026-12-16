@@ -24,6 +24,24 @@ class WebToolRoutesTest {
     }
 
     @Test
+    fun `la pagina de todas las herramientas sigue la misma regla de idioma`() {
+        assertEquals("/herramientas", WebToolRoutes.hubPath("es"))
+        assertEquals("/en/tools", WebToolRoutes.hubPath("en"))
+        assertEquals("/eu/tresnak", WebToolRoutes.hubPath("eu"))
+        assertEquals("/en/tools", WebToolRoutes.hubPath("xx"))
+    }
+
+    @Test
+    fun `webhost-tools json lista las mismas paginas de herramientas que el codigo`() {
+        val hubs = File("webhost-tools.json").readText().substringAfter("\"hubs\"").substringBefore("\"tools\": {")
+        val fromJson =
+            Regex(""""([a-z]{2})"\s*:\s*"([a-z0-9-]+)"""")
+                .findAll(hubs)
+                .associate { it.groupValues[1] to it.groupValues[2] }
+        assertEquals(WebToolRoutes.HUB_SLUGS, fromJson)
+    }
+
+    @Test
     fun `las cuatro conversiones ocultas que la web hace bien tienen herramienta`() {
         assertEquals(
             setOf(
@@ -56,7 +74,7 @@ class WebToolRoutesTest {
     @Test
     fun `webhost-tools json coincide con las rutas del codigo`() {
         val text = File("webhost-tools.json").readText()
-        val tools = text.substringAfter("\"tools\"")
+        val tools = text.substringAfter("\"tools\": {")
         val fromJson =
             Regex(""""([a-z0-9-]+)"\s*:\s*\{([^}]*)\}""")
                 .findAll(tools)

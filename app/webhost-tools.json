@@ -2,6 +2,13 @@
   "_nota": "Herramientas web que corren embebidas (features/webhost). Fuente de la tarea syncWebAssets y de WebToolRoutes (WebToolRoutesTest las compara).",
   "_motores": "Motores pesados que una herramienta necesita y que la tarea syncWebAssets deja fuera por defecto: 'assets' son fragmentos del dist que se permiten aunque coincidan con la lista de motores ajenos y 'dirs' son carpetas del dist que se copian enteras.",
   "engines": {
+    "asistente-smarthy": {
+      "assets": [],
+      "dirs": [
+        "assistant",
+        "smarthy"
+      ]
+    },
     "imagen-a-avif": {
       "assets": [
         "avif_enc"
@@ -64,6 +71,20 @@
       "ko": "PDF 비주얼 편집기",
       "zh": "PDF 可视化编辑器"
     }
+  },
+  "hubs": {
+    "es": "herramientas",
+    "en": "tools",
+    "pt": "ferramentas",
+    "fr": "outils",
+    "it": "strumenti",
+    "de": "werkzeuge",
+    "ca": "eines",
+    "eu": "tresnak",
+    "ru": "instrumenty",
+    "ja": "tools",
+    "ko": "tools",
+    "zh": "tools"
   },
   "tools": {
     "word-a-pdf": {

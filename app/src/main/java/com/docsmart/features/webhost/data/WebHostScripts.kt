@@ -12,6 +12,9 @@ object WebHostScripts {
     /** Nombre con el que el puente nativo queda expuesto a la página. */
     const val BRIDGE_NAME = "DocuSmartHost"
 
+    private const val SMARTHY_TICK_MS = 150
+    private const val SMARTHY_MAX_TICKS = 200
+
     /** Función global con la que la app avisa del resultado de `Share.share` (ver WebHostBridge). */
     const val DONE_CALLBACK = "__dsHostDone"
 
@@ -103,6 +106,40 @@ object WebHostScripts {
           var style = document.createElement('style');
           style.textContent = css;
           (document.head || document.documentElement).appendChild(style);
+        })();
+        """.trimIndent()
+
+    /** Nombre con el que el puente de Smarthy (cerrar y avisar que el panel está listo) queda expuesto a la página. */
+    const val SMARTHY_BRIDGE_NAME = "DocuSmartSmarthy"
+
+    /**
+     * Deja visible solo el panel de Smarthy de la página de herramientas que lo aloja: oculta el resto, abre el
+     * panel (pulsando el botón de la propia página), avisa a la app cuando ya se ve y cuando la persona lo cierra.
+     */
+    val SMARTHY_HOST =
+        """
+        (function () {
+          var css = 'html, body { background: transparent !important; }' +
+            ' body > *:not(.assistant-root):not(script):not(style) { display: none !important; }' +
+            ' .assistant-fab, .assistant-teaser, .ds-consent { display: none !important; }' +
+            ' body:has(.ds-consent) .assistant-root { display: block !important; }';
+          var style = document.createElement('style');
+          style.textContent = css;
+          (document.head || document.documentElement).appendChild(style);
+          var bridge = window.$SMARTHY_BRIDGE_NAME;
+          var clicked = false, seen = false, finished = false, ticks = 0;
+          var timer = setInterval(function () {
+            if (finished || !bridge) { clearInterval(timer); return; }
+            var panel = document.querySelector('.assistant-panel');
+            if (panel) {
+              if (!seen) { seen = true; bridge.ready(); }
+              return;
+            }
+            if (seen) { finished = true; clearInterval(timer); bridge.close(); return; }
+            var fab = document.querySelector('.assistant-fab');
+            if (fab && !clicked) { clicked = true; fab.click(); }
+            if (++ticks > $SMARTHY_MAX_TICKS) { finished = true; clearInterval(timer); bridge.close(); }
+          }, $SMARTHY_TICK_MS);
         })();
         """.trimIndent()
 }

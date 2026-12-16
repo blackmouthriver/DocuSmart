@@ -1192,4 +1192,5 @@
     <string name="agenda_reminder_notification_channel">予定表のリマインダー</string>
     <string name="agenda_reminder_notification_fallback_title">リマインダー</string>
     <string name="agenda_reminder_notification_text">スケジュールされた予定があります</string>
+    <string name="smarthy_open">アシスタントのSmarthyを開く</string>
 </resources>

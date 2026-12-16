@@ -36,6 +36,7 @@ import com.docsmart.core.ui.theme.AppTheme
 import com.docsmart.core.ui.theme.DocuSmartTheme
 import com.docsmart.core.ui.theme.ThemeManager
 import com.docsmart.core.ui.util.isRunningUnderInstrumentation
+import com.docsmart.features.webhost.presentation.SmarthyAssistantLayer
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.RequestConfiguration
 import com.google.android.ump.ConsentDebugSettings
@@ -301,6 +302,18 @@ class MainActivity : AppCompatActivity() {
                             navController = navController,
                             themeManager = themeManager,
                             languageManager = languageManager,
+                        )
+                        // Smarthy, el asistente: botón flotante en toda la app (ver SmarthyAssistantLayer).
+                        SmarthyAssistantLayer(
+                            currentRoute = currentRoute,
+                            webTool =
+                                currentBackStack
+                                    ?.arguments
+                                    ?.getString("tool")
+                                    .takeIf { currentRoute == NavRoutes.WebTool.route },
+                            onOpenRoute = { route -> navController.navigate(route) { launchSingleTop = true } },
+                            // El teclado se descuenta del espacio que el Scaffold ya reservó (barra inferior).
+                            modifier = Modifier.consumeWindowInsets(innerPadding),
                         )
                     }
                 }

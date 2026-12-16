@@ -1203,4 +1203,5 @@
     <string name="agenda_reminder_notification_channel">Promemoria Agenda</string>
     <string name="agenda_reminder_notification_fallback_title">Promemoria</string>
     <string name="agenda_reminder_notification_text">Hai un evento programmato</string>
+    <string name="smarthy_open">Apri Smarthy, l\'assistente</string>
 </resources>

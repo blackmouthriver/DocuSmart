@@ -1205,4 +1205,5 @@
     <string name="agenda_reminder_notification_channel">Agenda reminders</string>
     <string name="agenda_reminder_notification_fallback_title">Reminder</string>
     <string name="agenda_reminder_notification_text">You have a scheduled event</string>
+    <string name="smarthy_open">Open Smarthy, the assistant</string>
 </resources>

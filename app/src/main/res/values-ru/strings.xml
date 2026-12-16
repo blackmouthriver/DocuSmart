@@ -1212,4 +1212,5 @@
     <string name="agenda_reminder_notification_channel">Напоминания календаря</string>
     <string name="agenda_reminder_notification_fallback_title">Напоминание</string>
     <string name="agenda_reminder_notification_text">У Вас запланировано событие</string>
+    <string name="smarthy_open">Открыть Smarthy, помощника</string>
 </resources>
