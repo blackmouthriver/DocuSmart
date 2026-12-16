@@ -250,7 +250,7 @@ private fun ResultsList(state: ImageToolUiState) {
     }
     val items =
         state.results.mapNotNull { row ->
-            row.file?.takeIf { it.exists() }?.let { ResultItem.fromFile(context, it, row.name) }
+            row.file?.takeIf { it.exists() }?.let { ResultItem.fromFileOrNull(context, it, row.name) }
         }
     ResultShareSaveButtons(items = items)
 }

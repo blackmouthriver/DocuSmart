@@ -17,13 +17,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.hilt.navigation.compose.hiltViewModel
 import com.docsmart.R
-import com.docsmart.core.rating.presentation.RatingPromptViewModel
+import dagger.hilt.EntryPoint
+import dagger.hilt.InstallIn
+import dagger.hilt.android.EntryPointAccessors
+import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.delay
 import timber.log.Timber
 
 private const val SHOW_DELAY_MS = 1200L
+
+/** Punto de entrada de Hilt: da el gestor desde la aplicación, sin exigir un ViewModel ni una actividad de Hilt. */
+@EntryPoint
+@InstallIn(SingletonComponent::class)
+interface RatingPromptEntryPoint {
+    fun ratingPromptManager(): RatingPromptManager
+}
 
 /**
  * Se compone cuando una herramienta acaba de terminar bien. Cuenta ese uso y, si toca, pide con un aviso que
@@ -31,14 +40,16 @@ private const val SHOW_DELAY_MS = 1200L
  * ni se premia la calificación.
  */
 @Composable
-fun ToolSuccessRatingPrompt(
-    key: Any? = Unit,
-    viewModel: RatingPromptViewModel = hiltViewModel(),
-) {
+fun ToolSuccessRatingPrompt(key: Any? = Unit) {
     val context = LocalContext.current
+    val manager =
+        remember(context) {
+            EntryPointAccessors.fromApplication(context.applicationContext, RatingPromptEntryPoint::class.java)
+                .ratingPromptManager()
+        }
     var visible by remember(key) { mutableStateOf(false) }
     LaunchedEffect(key) {
-        if (viewModel.manager.onToolSuccess()) {
+        if (manager.onToolSuccess()) {
             delay(SHOW_DELAY_MS)
             visible = true
         }
@@ -52,7 +63,7 @@ fun ToolSuccessRatingPrompt(
                 Text(stringResource(R.string.rating_prompt_message))
                 TextButton(
                     onClick = {
-                        viewModel.manager.markRated()
+                        manager.markRated()
                         visible = false
                     },
                 ) { Text(stringResource(R.string.rating_prompt_done)) }
@@ -61,7 +72,7 @@ fun ToolSuccessRatingPrompt(
         confirmButton = {
             TextButton(
                 onClick = {
-                    viewModel.manager.markRated()
+                    manager.markRated()
                     visible = false
                     openPlayStoreListing(context)
                 },

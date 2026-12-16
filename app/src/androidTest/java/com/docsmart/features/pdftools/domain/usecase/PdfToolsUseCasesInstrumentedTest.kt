@@ -127,18 +127,21 @@ class PdfToolsUseCasesInstrumentedTest {
     }
 
     @Test
-    fun marcaDeAguaConservaLasPaginasYRechazaTextoVacioOFueraDeLatin1() {
+    fun marcaDeAguaConservaLasPaginasYRechazaTextoVacioOSinGlifos() {
         val pdf = writeAndroidPdf(ctx.inputFile("a.pdf"), pages = 2)
         val messages = WatermarkMessages("vacio", "r", "np", "g", "marca %1\$d", "e %1\$s")
         val useCase = WatermarkPdfUseCase(ctx)
 
         val result = success(runBlocking { useCase(uriOf(pdf), "CONFIDENCIAL", "marca", messages) })
         val blank = runBlocking { useCase(uriOf(pdf), "   ", "x", messages) }
-        val cyrillic = runBlocking { useCase(uriOf(pdf), "СЕКРЕТ", "x", messages) }
+        // El cirílico ya se escribe (cadena de fuentes Unicode); lo que sigue rechazándose es lo que ninguna fuente tiene.
+        val cyrillic = success(runBlocking { useCase(uriOf(pdf), "СЕКРЕТ", "x", messages) })
+        val emoji = runBlocking { useCase(uriOf(pdf), "\uD83D\uDE00", "x", messages) }
 
         assertEquals(2, pageCountOf(result.outputFile))
         assertEquals(PdfToolResult.Error("vacio"), blank)
-        assertTrue(cyrillic is PdfToolResult.Error)
+        assertEquals(2, pageCountOf(cyrillic.outputFile))
+        assertTrue(emoji is PdfToolResult.Error)
     }
 
     @Test

@@ -151,7 +151,7 @@ private fun CompressCards(
             }
         }
         state.shareFile?.takeIf { it.exists() }?.let { file ->
-            ResultShareSaveButtons(items = listOf(ResultItem.fromFile(LocalContext.current, file)))
+            ResultShareSaveButtons(items = listOfNotNull(ResultItem.fromFileOrNull(LocalContext.current, file)))
         }
         TextButton(onClick = viewModel::clear) { Text(stringResource(R.string.util_clear)) }
     }

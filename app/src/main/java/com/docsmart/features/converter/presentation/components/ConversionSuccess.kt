@@ -317,7 +317,7 @@ private fun ConversionSuccessButtons(
         }
 
         ResultShareSaveButtons(
-            items = filesToShare(result).filter { it.exists() }.map { ResultItem.fromFile(context, it) },
+            items = filesToShare(result).filter { it.exists() }.mapNotNull { ResultItem.fromFileOrNull(context, it) },
             showShare = false,
         )
 

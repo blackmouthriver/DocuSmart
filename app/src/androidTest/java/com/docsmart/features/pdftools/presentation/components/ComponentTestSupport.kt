@@ -3,6 +3,7 @@ package com.docsmart.features.pdftools.presentation.components
 import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
+import androidx.activity.compose.LocalActivityResultRegistryOwner
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -10,6 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.ProvidedValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -60,7 +62,16 @@ internal fun ComposeContentTestRule.setEsContent(
     setContent {
         val base = LocalContext.current
         val localized = remember(base) { overrideContext ?: forceLocale(base, "es-ES") }
-        CompositionLocalProvider(LocalContext provides localized, LocalResources provides localized.resources) {
+        // El contexto sustituto no es una actividad: se conserva el propietario de resultados de la actividad real
+        // para que los composables con rememberLauncherForActivityResult funcionen igual que en la app.
+        val resultOwner = LocalActivityResultRegistryOwner.current
+        val provided =
+            listOfNotNull<ProvidedValue<*>>(
+                LocalContext provides localized,
+                LocalResources provides localized.resources,
+                resultOwner?.let { LocalActivityResultRegistryOwner provides it },
+            )
+        CompositionLocalProvider(*provided.toTypedArray()) {
             Column(
                 modifier =
                     Modifier

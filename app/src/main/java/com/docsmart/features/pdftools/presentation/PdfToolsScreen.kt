@@ -1145,7 +1145,7 @@ private fun ToolSuccessCardShell(
 
                 val context = LocalContext.current
                 ResultShareSaveButtons(
-                    items = outputFiles.filter { it.exists() }.map { ResultItem.fromFile(context, it) },
+                    items = outputFiles.filter { it.exists() }.mapNotNull { ResultItem.fromFileOrNull(context, it) },
                     showShare = false,
                 )
 

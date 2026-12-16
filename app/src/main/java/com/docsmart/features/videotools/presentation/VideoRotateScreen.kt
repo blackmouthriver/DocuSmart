@@ -116,7 +116,7 @@ fun VideoRotateScreen(
                     Text(text = stringResource(R.string.vid_apply), modifier = Modifier.padding(start = 8.dp))
                 }
                 state.shareFile?.takeIf { it.exists() }?.let { file ->
-                    ResultShareSaveButtons(items = listOf(ResultItem.fromFile(LocalContext.current, file)))
+                    ResultShareSaveButtons(items = listOfNotNull(ResultItem.fromFileOrNull(LocalContext.current, file)))
                 }
                 TextButton(onClick = viewModel::clear) { Text(stringResource(R.string.util_clear)) }
             }

@@ -57,6 +57,19 @@ data class ResultItem(
                 name = name,
                 mime = DownloadsSaver.mimeTypeForExtension(file.extension),
             )
+
+        /** Como [fromFile], pero devuelve null (sin romper la pantalla) si el archivo no es compartible. */
+        fun fromFileOrNull(
+            context: Context,
+            file: File,
+            name: String = file.name,
+        ): ResultItem? =
+            try {
+                fromFile(context, file, name)
+            } catch (e: IllegalArgumentException) {
+                Timber.w("ResultItem: archivo fuera de las rutas del FileProvider (${e.javaClass.simpleName})")
+                null
+            }
     }
 }
 
