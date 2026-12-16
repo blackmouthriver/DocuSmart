@@ -4,4 +4,5 @@
     <string name="webhost_save_title">要如何处理该文件？</string>
     <string name="webhost_crashed">工具因内存不足而关闭。请尝试较小的文件。</string>
     <string name="webtool_desc">在应用内打开，文件不会离开手机</string>
+    <string name="webhost_subtitle">在您的设备上处理</string>
 </resources>

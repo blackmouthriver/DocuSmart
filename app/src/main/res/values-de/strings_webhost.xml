@@ -4,4 +4,5 @@
     <string name="webhost_save_title">Was möchtest du mit der Datei tun?</string>
     <string name="webhost_crashed">Das Werkzeug wurde wegen Speichermangels beendet. Versuche es mit einer kleineren Datei.</string>
     <string name="webtool_desc">Öffnet sich in der App; deine Dateien verlassen das Handy nicht</string>
+    <string name="webhost_subtitle">Wird auf deinem Gerät verarbeitet</string>
 </resources>

@@ -4,4 +4,5 @@
     <string name="webhost_save_title">What do you want to do with the file?</string>
     <string name="webhost_crashed">The tool closed because it ran out of memory. Try a smaller file.</string>
     <string name="webtool_desc">Opens inside the app; your files never leave your phone</string>
+    <string name="webhost_subtitle">Processed on your device</string>
 </resources>

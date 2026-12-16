@@ -4,4 +4,5 @@
     <string name="webhost_save_title">ファイルをどうしますか？</string>
     <string name="webhost_crashed">メモリ不足のためツールが終了しました。もっと小さいファイルで試してください。</string>
     <string name="webtool_desc">アプリ内で開きます。ファイルは端末の外に出ません</string>
+    <string name="webhost_subtitle">お使いの端末内で処理されます</string>
 </resources>

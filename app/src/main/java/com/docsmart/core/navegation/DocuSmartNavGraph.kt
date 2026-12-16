@@ -169,6 +169,7 @@ fun DocuSmartNavGraph(
                     tool = tool,
                     title = webToolTitle(tool),
                     onBack = { navController.popBackStack() },
+                    onHome = { navController.goHome() },
                 )
             }
 

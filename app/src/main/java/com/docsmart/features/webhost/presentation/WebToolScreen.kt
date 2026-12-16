@@ -12,18 +12,11 @@ import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -34,7 +27,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -49,6 +41,7 @@ import com.docsmart.R
 import com.docsmart.core.ads.AdConstants
 import com.docsmart.core.ads.ScreenAdBanner
 import com.docsmart.core.rating.ToolSuccessRatingPrompt
+import com.docsmart.core.ui.components.DocuSmartTopBanner
 import com.docsmart.core.util.DownloadsSaver
 import com.docsmart.core.util.ResultItem
 import com.docsmart.core.util.copyResultTo
@@ -74,23 +67,22 @@ fun WebToolScreen(
     tool: String,
     title: String,
     onBack: () -> Unit,
+    onHome: (() -> Unit)? = null,
 ) {
     val path = remember(tool) { WebToolRoutes.pathFor(tool, Locale.getDefault().language) }
     Column(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
+        // Igual que el resto de herramientas: anuncio arriba (oculto para Premium) y el banner azul con «Volver».
         ScreenAdBanner(
             adUnitId = AdConstants.BANNER_TOOLS_ID,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+            modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp),
         )
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            IconButton(onClick = onBack) {
-                Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = stringResource(R.string.general_back))
-            }
-            Text(text = title, style = MaterialTheme.typography.titleMedium)
-        }
+        DocuSmartTopBanner(
+            screenTitle = title,
+            screenSubtitle = stringResource(R.string.webhost_subtitle),
+            onBack = onBack,
+            onHome = onHome,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+        )
         if (path == null || !BuildConfig.WEB_HOST_BUNDLED) {
             Text(
                 text = stringResource(R.string.webhost_unavailable),
@@ -117,7 +109,7 @@ private fun WebToolContent(
 
     val chooserLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-            val uris = WebChromeClient.FileChooserParams.parseResult(result.resultCode, result.data)
+            val uris = pickedUris(result.resultCode, result.data)
             pendingChooser?.onReceiveValue(uris)
             pendingChooser = null
         }
@@ -177,6 +169,21 @@ private fun WebToolContent(
             },
         )
     }
+}
+
+/**
+ * Archivos que devolvió el selector. `FileChooserParams.parseResult` devolvía null con el selector de fotos de
+ * Android 14 aunque el resultado traía la imagen en `clipData`, así que la herramienta no recibía el archivo.
+ */
+internal fun pickedUris(
+    resultCode: Int,
+    data: Intent?,
+): Array<Uri>? {
+    if (resultCode != android.app.Activity.RESULT_OK || data == null) return null
+    val clip = data.clipData
+    val fromClip = if (clip == null) emptyList() else (0 until clip.itemCount).mapNotNull { clip.getItemAt(it).uri }
+    val all = fromClip.ifEmpty { listOfNotNull(data.data) }
+    return all.takeIf { it.isNotEmpty() }?.toTypedArray()
 }
 
 /** Selector de fotos para fotos comunes; selector de documentos si la página acepta SVG, TIFF, PDF, etc. */

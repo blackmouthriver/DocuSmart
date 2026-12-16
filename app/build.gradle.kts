@@ -79,8 +79,8 @@ android {
         applicationId = "com.docsmart"
         minSdk = 26
         targetSdk = 36
-        versionCode = 12
-        versionName = "1.1.6"
+        versionCode = 13
+        versionName = "1.2.0"
         // true si el dist de la web estaba disponible al compilar (tarea syncWebAssets, más abajo).
         buildConfigField("boolean", "WEB_HOST_BUNDLED", webHostBundled.toString())
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

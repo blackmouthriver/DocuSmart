@@ -4,4 +4,5 @@
     <string name="webhost_save_title">Que veux-tu faire du fichier ?</string>
     <string name="webhost_crashed">L’outil s’est fermé faute de mémoire. Essaie avec un fichier plus petit.</string>
     <string name="webtool_desc">S\'ouvre dans l\'appli ; vos fichiers ne quittent pas le téléphone</string>
+    <string name="webhost_subtitle">Traité sur ton appareil</string>
 </resources>

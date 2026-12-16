@@ -4,4 +4,5 @@
     <string name="webhost_save_title">파일을 어떻게 할까요?</string>
     <string name="webhost_crashed">메모리가 부족해 도구가 종료되었습니다. 더 작은 파일로 다시 시도하세요.</string>
     <string name="webtool_desc">앱 안에서 열리며 파일이 휴대폰 밖으로 나가지 않습니다</string>
+    <string name="webhost_subtitle">기기 안에서 처리됩니다</string>
 </resources>

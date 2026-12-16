@@ -4,4 +4,5 @@
     <string name="webhost_save_title">Что сделать с файлом?</string>
     <string name="webhost_crashed">Инструмент закрылся из-за нехватки памяти. Попробуйте файл поменьше.</string>
     <string name="webtool_desc">Открывается в приложении; ваши файлы не покидают телефон</string>
+    <string name="webhost_subtitle">Обработка на вашем устройстве</string>
 </resources>
