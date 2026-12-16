@@ -61,6 +61,26 @@ object WebHostScripts {
         """.trimIndent()
 
     /**
+     * Apariencia de la app para la web: tema, color de acento, tamaño de letra y fondo animado. La web los lee de
+     * `localStorage["ds-appearance"]` (src/app/appearance.ts), así que la herramienta se ve igual que la app y no
+     * como el teléfono (con la app en claro y el teléfono en oscuro, la web salía oscura dentro de una app clara).
+     */
+    fun appearance(
+        dark: Boolean,
+        accent: String,
+        font: String,
+        animatedBackground: Boolean,
+    ): String {
+        val theme = if (dark) "dark" else "light"
+        val json =
+            """{"theme":"$theme","accent":"${accent.lowercase()}","font":"$font",""" +
+                """"animatedBg":$animatedBackground,"sidebar":"dark"}"""
+        return "try { localStorage.setItem('$APPEARANCE_KEY', '$json'); } catch (e) {}"
+    }
+
+    const val APPEARANCE_KEY = "ds-appearance"
+
+    /**
      * PROVISIONAL hasta que la web tenga un «modo app»: las páginas de herramienta traen cabecera con
      * «Descargar app», portada, textos de SEO, pie, banner de consentimiento y el chat de ayuda flotante,
      * que no hacen falta dentro de la app y tapan botones. Se oculta todo menos la herramienta (`.tp-tool`),
@@ -70,6 +90,7 @@ object WebHostScripts {
      * (el WebView no tiene selector de carpetas: abriría el de archivos).
      * Depende de los nombres de clase de la web: si cambian, solo se vería más de la cuenta.
      */
+
     val HIDE_PAGE_CHROME =
         """
         (function () {

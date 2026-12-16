@@ -41,4 +41,18 @@ class WebHostScriptsTest {
             )
         inner.forEach { assertTrue(css.contains(it), it) }
     }
+
+    @Test
+    fun `la apariencia de la app se guarda donde la web la lee`() {
+        val js = WebHostScripts.appearance(dark = true, accent = "TEAL", font = "large", animatedBackground = false)
+
+        assertTrue(js.contains("localStorage.setItem('ds-appearance'"))
+        listOf(""""theme":"dark"""", """"accent":"teal"""", """"font":"large"""", """"animatedBg":false""")
+            .forEach { assertTrue(js.contains(it), it) }
+    }
+
+    @Test
+    fun `el tema claro de la app es claro aunque el telefono este en oscuro`() {
+        assertTrue(WebHostScripts.appearance(false, "BLUE", "normal", true).contains(""""theme":"light""""))
+    }
 }

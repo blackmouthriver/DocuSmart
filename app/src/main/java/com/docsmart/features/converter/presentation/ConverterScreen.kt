@@ -21,6 +21,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -622,7 +623,7 @@ private fun ConversionDetailCard(
                 Text(
                     text =
                         if (selectedFiles.isEmpty()) {
-                            stringResource(R.string.converter_select_files, type.localizedFromFormat())
+                            stringResource(R.string.converter_select_files, type.selectPromptFormat())
                         } else {
                             stringResource(R.string.converter_files_selected, selectedFiles.size)
                         },
@@ -845,6 +846,18 @@ private fun getFormatStyle(format: String): Pair<Color, ImageVector> =
 // que no necesitan traducción. La única palabra real es "Imagen".
 @Composable
 private fun localizedFormatName(format: String): String = if (format == "Imagen") stringResource(R.string.format_name_image) else format
+
+/**
+ * Nombre del formato dentro de la frase «Toca para seleccionar …»: «imagen» va en minúscula a mitad de frase
+ * (en alemán los sustantivos llevan mayúscula); PDF, Excel, Word y similares se escriben tal cual.
+ */
+@Composable
+private fun ConversionType.selectPromptFormat(): String {
+    val label = localizedFromFormat()
+    val locale = LocalConfiguration.current.locales[0]
+    val isGenericImage = name.startsWith("IMAGE_")
+    return if (isGenericImage && locale.language != "de") label.lowercase(locale) else label
+}
 
 @Composable
 private fun ConversionType.localizedFromFormat(): String = localizedFormatName(fromFormat)

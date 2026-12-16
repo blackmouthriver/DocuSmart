@@ -15,19 +15,20 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -42,6 +43,8 @@ import com.docsmart.core.ads.AdConstants
 import com.docsmart.core.ads.ScreenAdBanner
 import com.docsmart.core.rating.ToolSuccessRatingPrompt
 import com.docsmart.core.ui.components.DocuSmartTopBanner
+import com.docsmart.core.ui.theme.FontScale
+import com.docsmart.core.ui.theme.ThemeManager
 import com.docsmart.core.util.DownloadsSaver
 import com.docsmart.core.util.ResultItem
 import com.docsmart.core.util.copyResultTo
@@ -53,6 +56,10 @@ import com.docsmart.features.webhost.data.WebHostViewClient
 import com.docsmart.features.webhost.data.WebShareRequest
 import com.docsmart.features.webhost.domain.WebFileChooser
 import com.docsmart.features.webhost.domain.WebToolRoutes
+import dagger.hilt.EntryPoint
+import dagger.hilt.InstallIn
+import dagger.hilt.android.EntryPointAccessors
+import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.launch
 import java.io.File
 import java.util.Locale
@@ -70,8 +77,9 @@ fun WebToolScreen(
     onHome: (() -> Unit)? = null,
 ) {
     val path = remember(tool) { WebToolRoutes.pathFor(tool, Locale.getDefault().language) }
-    Column(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
-        // Igual que el resto de herramientas: anuncio arriba (oculto para Premium) y el banner azul con «Volver».
+    // MainActivity ya reserva el espacio de la barra de estado (sin `statusBarsPadding()` aquí, la separación
+    // de arriba salía doble). Mismo orden y márgenes que `UtilityScaffold`: anuncio (oculto para Premium) y banner.
+    Column(modifier = Modifier.fillMaxSize()) {
         ScreenAdBanner(
             adUnitId = AdConstants.BANNER_TOOLS_ID,
             modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp),
@@ -81,7 +89,7 @@ fun WebToolScreen(
             screenSubtitle = stringResource(R.string.webhost_subtitle),
             onBack = onBack,
             onHome = onHome,
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+            modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 8.dp),
         )
         if (path == null || !BuildConfig.WEB_HOST_BUNDLED) {
             Text(
@@ -107,6 +115,8 @@ private fun WebToolContent(
     var webView by remember { mutableStateOf<WebView?>(null) }
     var pendingChooser by remember { mutableStateOf<ValueCallback<Array<Uri>>?>(null) }
 
+    // La web usa el tema, el acento y la letra de la app, no los del teléfono.
+    val appearance = rememberAppearanceScript()
     val chooserLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
             val uris = pickedUris(result.resultCode, result.data)
@@ -144,6 +154,7 @@ private fun WebToolContent(
                 createWebView(
                     context = ctx,
                     bridge = bridge,
+                    appearanceScript = appearance,
                     onFileChooser = { callback, params ->
                         pendingChooser?.onReceiveValue(null)
                         pendingChooser = callback
@@ -198,10 +209,46 @@ private fun chooserIntent(params: WebChromeClient.FileChooserParams): Intent {
     }
 }
 
+private const val DARK_LUMINANCE = 0.5f
+
+@EntryPoint
+@InstallIn(SingletonComponent::class)
+internal interface WebAppearanceEntryPoint {
+    fun themeManager(): ThemeManager
+}
+
+/** Script que deja la apariencia de la app (tema, acento, letra y fondo animado) lista para la web. */
+@Composable
+private fun rememberAppearanceScript(): String {
+    val context = LocalContext.current
+    val themeManager =
+        remember {
+            EntryPointAccessors
+                .fromApplication(context.applicationContext, WebAppearanceEntryPoint::class.java)
+                .themeManager()
+        }
+    val accent by themeManager.accentColor.collectAsState()
+    val font by themeManager.fontScale.collectAsState()
+    val animated by themeManager.animatedBackgroundEnabled.collectAsState()
+    val dark = MaterialTheme.colorScheme.background.luminance() < DARK_LUMINANCE
+    val fontId = WEB_FONT_IDS[font] ?: "normal"
+    return remember(dark, accent, fontId, animated) {
+        WebHostScripts.appearance(dark = dark, accent = accent.name, font = fontId, animatedBackground = animated)
+    }
+}
+
+private val WEB_FONT_IDS =
+    mapOf(
+        FontScale.NORMAL to "normal",
+        FontScale.LARGE to "large",
+        FontScale.EXTRA_LARGE to "xlarge",
+    )
+
 @SuppressLint("SetJavaScriptEnabled", "AddJavascriptInterface")
 private fun createWebView(
     context: android.content.Context,
     bridge: WebHostBridge,
+    appearanceScript: String,
     onFileChooser: (ValueCallback<Array<Uri>>, WebChromeClient.FileChooserParams) -> Boolean,
     onRenderGone: () -> Unit,
 ): WebView {
@@ -213,7 +260,7 @@ private fun createWebView(
             .setHttpAllowed(false)
             .addPathHandler("/", WebAssetHandler(context.assets))
             .build()
-    val scripts = listOf(WebHostScripts.CAPACITOR_SHIM, WebHostScripts.HIDE_PAGE_CHROME)
+    val scripts = listOf(appearanceScript, WebHostScripts.CAPACITOR_SHIM, WebHostScripts.HIDE_PAGE_CHROME)
     return WebView(context).apply {
         // Sin esto el WebView se mide como "wrap_content" dentro de AndroidView y las unidades vh/dvh valen 0:
         // el editor de PDF (max-height: 68vh) dibujaba la página con tamaño cero.
