@@ -339,7 +339,6 @@
     <string name="converter_error_unknown">不明なエラー</string>
 
     <!-- ── PDFツール: メイン画面と結果カード ── -->
-    <string name="pdf_tools_back_to_tools">ツール一覧に戻る</string>
     <string name="pdf_tools_usage_today">本日の利用回数: %1$d / %2$d</string>
     <string name="pdf_tools_save_to_downloads">ダウンロードに保存</string>
     <string name="pdf_tools_share">PDFを共有</string>

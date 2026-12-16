@@ -2,8 +2,6 @@ package com.docsmart.features.pdftools.presentation.components
 
 import android.net.Uri
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
@@ -16,6 +14,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.docsmart.R
+import com.docsmart.core.ui.components.FilePickButton
 import com.docsmart.core.ui.theme.accentBorder
 import com.docsmart.core.ui.theme.accentShadow
 
@@ -100,43 +99,11 @@ private fun MergePdfSelectZone(
     isEmpty: Boolean,
     onSelectPdfs: () -> Unit,
 ) {
-    Box(
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .height(if (isEmpty) 120.dp else 56.dp)
-                .clip(MaterialTheme.shapes.large)
-                .border(
-                    width = 1.5.dp,
-                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.4f),
-                    shape = MaterialTheme.shapes.large,
-                )
-                .background(
-                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f),
-                )
-                .clickable { onSelectPdfs() },
-        contentAlignment = Alignment.Center,
-    ) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.Add,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(24.dp),
-            )
-            Text(
-                text =
-                    stringResource(
-                        if (isEmpty) R.string.pdf_merge_select_prompt else R.string.pdf_merge_add_more,
-                    ),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary,
-            )
-        }
-    }
+    FilePickButton(
+        label = stringResource(if (isEmpty) R.string.pdf_merge_select_prompt else R.string.pdf_merge_add_more),
+        onClick = onSelectPdfs,
+        icon = if (isEmpty) Icons.Rounded.FolderOpen else Icons.Rounded.Add,
+    )
 }
 
 @Composable

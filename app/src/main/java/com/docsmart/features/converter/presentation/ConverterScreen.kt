@@ -42,8 +42,8 @@ import com.docsmart.core.ads.AdConstants
 import com.docsmart.core.ui.components.DailyLimitDialog
 import com.docsmart.core.ui.components.DocuSmartScreenHeader
 import com.docsmart.core.ui.components.DocuSmartTopBanner
+import com.docsmart.core.ui.components.FilePickButton
 import com.docsmart.core.ui.components.PrivacySeal
-import com.docsmart.core.ui.components.TooltipIconButton
 import com.docsmart.core.ui.theme.*
 import com.docsmart.features.converter.domain.model.ConversionResult
 import com.docsmart.features.converter.domain.model.ConversionType
@@ -82,6 +82,8 @@ fun ConverterScreen(
     onOpenDocument: (String) -> Unit = {},
     // Conversiones que hace la web embebida (Word a PDF...): abre su herramienta en vez del flujo nativo.
     onOpenWebTool: (String) -> Unit = {},
+    // «Inicio» junto a «Volver» cuando hay una conversión abierta (mismo encabezado que el resto de herramientas).
+    onHome: (() -> Unit)? = null,
     viewModel: ConverterViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -175,6 +177,10 @@ fun ConverterScreen(
                     DocuSmartTopBanner(
                         screenTitle = stringResource(R.string.converter_title),
                         screenSubtitle = stringResource(R.string.converter_subtitle),
+                        // Con una conversión abierta: encabezado de herramienta (compacto, con Volver e Inicio).
+                        compact = uiState.selectedType != null,
+                        onBack = if (uiState.selectedType != null) ({ viewModel.clearAll() }) else null,
+                        onHome = if (uiState.selectedType != null) onHome else null,
                     )
                 }
             }
@@ -258,8 +264,7 @@ fun ConverterScreen(
                             },
                         onRemoveFile = { viewModel.removeImage(it) },
                         onConvert = { viewModel.convert(context) },
-                        onBack = { viewModel.clearAll() },
-                        modifier = Modifier.padding(horizontal = 20.dp),
+                        modifier = Modifier.padding(start = 20.dp, top = 12.dp, end = 20.dp),
                     )
                 }
                 return@LazyColumn
@@ -576,7 +581,6 @@ private fun ConversionDetailCard(
     onCaptureWithCamera: (() -> Unit)? = null,
     onRemoveFile: (Uri) -> Unit,
     onConvert: () -> Unit,
-    onBack: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -584,12 +588,6 @@ private fun ConversionDetailCard(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
-            TooltipIconButton(
-                onClick = onBack,
-                tooltipText = stringResource(R.string.general_back_action),
-                icon = Icons.Rounded.ArrowBackIosNew,
-                tint = MaterialTheme.colorScheme.primary,
-            )
             Text(
                 text = type.localizedLabel(),
                 style = MaterialTheme.typography.titleLarge,
@@ -598,53 +596,66 @@ private fun ConversionDetailCard(
             )
         }
 
-        Card(
-            // H9 (auditoría de accesibilidad TalkBack 2026-09-18): sin
-            // role, TalkBack no anunciaba esta tarjeta como accionable.
-            modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onSelectFiles),
-            shape = MaterialTheme.shapes.large,
-            colors =
-                CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f),
-                ),
-            elevation = CardDefaults.cardElevation(0.dp),
-        ) {
-            Column(
-                modifier = Modifier.fillMaxWidth().padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+        if (selectedFiles.isEmpty()) {
+            // El mismo botón de elegir archivo que el resto de herramientas, con los formatos debajo.
+            FilePickButton(
+                label = stringResource(R.string.converter_select_files, type.selectPromptFormat()),
+                onClick = onSelectFiles,
+            )
+            Text(
+                text = stringResource(R.string.converter_formats, type.fromExtensions.joinToString(", ").uppercase()),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        } else {
+            Card(
+                // H9 (auditoría de accesibilidad TalkBack 2026-09-18): sin
+                // role, TalkBack no anunciaba esta tarjeta como accionable.
+                modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onSelectFiles),
+                shape = MaterialTheme.shapes.large,
+                colors =
+                    CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f),
+                    ),
+                elevation = CardDefaults.cardElevation(0.dp),
             ) {
-                Icon(
-                    Icons.Rounded.FolderOpen,
-                    null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(40.dp),
-                )
-                Text(
-                    text =
-                        if (selectedFiles.isEmpty()) {
-                            stringResource(R.string.converter_select_files, type.selectPromptFormat())
-                        } else {
-                            stringResource(R.string.converter_files_selected, selectedFiles.size)
-                        },
-                    style = MaterialTheme.typography.bodyMedium,
-                    color =
-                        if (selectedFiles.isEmpty()) {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        } else {
-                            MaterialTheme.colorScheme.primary
-                        },
-                    textAlign = TextAlign.Center,
-                )
-                Text(
-                    text =
-                        stringResource(
-                            R.string.converter_formats,
-                            type.fromExtensions.joinToString(", ").uppercase(),
-                        ),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Icon(
+                        Icons.Rounded.FolderOpen,
+                        null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(40.dp),
+                    )
+                    Text(
+                        text =
+                            if (selectedFiles.isEmpty()) {
+                                stringResource(R.string.converter_select_files, type.selectPromptFormat())
+                            } else {
+                                stringResource(R.string.converter_files_selected, selectedFiles.size)
+                            },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color =
+                            if (selectedFiles.isEmpty()) {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            } else {
+                                MaterialTheme.colorScheme.primary
+                            },
+                        textAlign = TextAlign.Center,
+                    )
+                    Text(
+                        text =
+                            stringResource(
+                                R.string.converter_formats,
+                                type.fromExtensions.joinToString(", ").uppercase(),
+                            ),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
 

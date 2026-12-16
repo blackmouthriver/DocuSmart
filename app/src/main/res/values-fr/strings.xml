@@ -348,7 +348,6 @@
     <string name="converter_error_unknown">Erreur inconnue</string>
 
     <!-- ── Outils PDF : écran principal et carte de résultat ── -->
-    <string name="pdf_tools_back_to_tools">Retour aux outils</string>
     <string name="pdf_tools_usage_today">Utilisations aujourd\'hui : %1$d / %2$d</string>
     <string name="pdf_tools_save_to_downloads">Enregistrer dans Téléchargements</string>
     <string name="pdf_tools_share">Partager le PDF</string>

@@ -34,6 +34,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.docsmart.R
+import com.docsmart.core.ui.components.FilePickButton
 import com.docsmart.core.ui.components.PdfFirstPageThumb
 import com.docsmart.core.ui.components.displayNameOf
 
@@ -80,6 +81,10 @@ fun PdfSelectZone(
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurface,
             )
+        }
+        if (selectedPdf == null) {
+            FilePickButton(label = stringResource(R.string.pdf_tools_select_pdf_prompt), onClick = onSelectPdf)
+            return@Column
         }
         Box(
             modifier =

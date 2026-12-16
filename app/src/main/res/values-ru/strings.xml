@@ -342,7 +342,6 @@
     <string name="converter_error_unknown">Неизвестная ошибка</string>
 
     <!-- ── Инструменты PDF: главный экран и карточка результата ── -->
-    <string name="pdf_tools_back_to_tools">Назад к инструментам</string>
     <string name="pdf_tools_usage_today">Использований сегодня: %1$d / %2$d</string>
     <string name="pdf_tools_save_to_downloads">Сохранить в Загрузки</string>
     <string name="pdf_tools_share">Поделиться PDF</string>

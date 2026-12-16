@@ -75,6 +75,7 @@ import java.io.File
 
 private const val MIME_PDF = "application/pdf"
 
+@Suppress("LongMethod")
 @Composable
 fun PdfToolsScreen(
     // Acceso directo a OCR/Firmar desde un archivo ya elegido (backlog UX
@@ -84,6 +85,8 @@ fun PdfToolsScreen(
     // principal) deja el comportamiento igual que antes.
     initialTool: String? = null,
     initialFileUri: String? = null,
+    // «Inicio» junto a «Volver» cuando hay una herramienta abierta (mismo encabezado que el resto de herramientas).
+    onHome: (() -> Unit)? = null,
     viewModel: PdfToolsViewModel = hiltViewModel(),
     // Inyectable por separado (patrón ya usado en otras pantallas) para que las
     // pruebas de Compose UI puedan construir FileSourcePickerDialog con un
@@ -483,6 +486,8 @@ fun PdfToolsScreen(
                         compact = uiState.selectedTool != PdfTool.NONE,
                         screenTitle = stringResource(R.string.pdf_tools_title),
                         screenSubtitle = stringResource(R.string.pdf_tools_subtitle),
+                        onBack = if (uiState.selectedTool != PdfTool.NONE) ({ viewModel.reset() }) else null,
+                        onHome = if (uiState.selectedTool != PdfTool.NONE) onHome else null,
                     )
                 }
             }
@@ -501,24 +506,6 @@ fun PdfToolsScreen(
 
             // ── Herramienta activa ────────────────────
             if (uiState.selectedTool != PdfTool.NONE) {
-                item {
-                    TextButton(
-                        onClick = { viewModel.reset() },
-                        modifier = Modifier.padding(horizontal = 8.dp),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Rounded.ArrowBackIosNew,
-                            contentDescription = null,
-                            modifier = Modifier.size(14.dp),
-                        )
-                        Spacer(modifier = Modifier.width(6.dp))
-                        Text(
-                            text = stringResource(R.string.pdf_tools_back_to_tools),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                    }
-                }
-
                 // ── Contador de usos diarios (usuarios free) ──
                 if (shouldShowUsageCounter(isPremium, uiState.toolUseCount)) {
                     item {

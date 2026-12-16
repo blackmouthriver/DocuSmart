@@ -342,7 +342,6 @@
     <string name="converter_error_unknown">Errore sconosciuto</string>
 
     <!-- ── Strumenti PDF: schermata principale e scheda risultato ── -->
-    <string name="pdf_tools_back_to_tools">Torna agli strumenti</string>
     <string name="pdf_tools_usage_today">Utilizzi di oggi: %1$d / %2$d</string>
     <string name="pdf_tools_save_to_downloads">Salva in Download</string>
     <string name="pdf_tools_share">Condividi PDF</string>

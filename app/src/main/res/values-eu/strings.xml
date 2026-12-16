@@ -350,7 +350,6 @@
     <string name="converter_error_unknown">Errore ezezaguna</string>
 
     <!-- ── Herramientas PDF: pantalla principal y tarjeta de resultado ── -->
-    <string name="pdf_tools_back_to_tools">Itzuli tresnetara</string>
     <string name="pdf_tools_usage_today">Gaurko erabilerak: %1$d / %2$d</string>
     <string name="pdf_tools_save_to_downloads">Gorde Deskargak karpetan</string>
     <string name="pdf_tools_share">Partekatu PDFa</string>

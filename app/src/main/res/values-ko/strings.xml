@@ -339,7 +339,6 @@
     <string name="converter_error_unknown">알 수 없는 오류</string>
 
     <!-- ── PDF 도구: 메인 화면 및 결과 카드 ── -->
-    <string name="pdf_tools_back_to_tools">도구로 돌아가기</string>
     <string name="pdf_tools_usage_today">오늘 사용량: %1$d / %2$d</string>
     <string name="pdf_tools_save_to_downloads">다운로드에 저장</string>
     <string name="pdf_tools_share">PDF 공유</string>

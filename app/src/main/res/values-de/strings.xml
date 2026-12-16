@@ -340,7 +340,6 @@
     <string name="converter_error_unknown">Unbekannter Fehler</string>
 
     <!-- ── PDF-Werkzeuge: Hauptbildschirm und Ergebniskarte ── -->
-    <string name="pdf_tools_back_to_tools">Zurück zu den Werkzeugen</string>
     <string name="pdf_tools_usage_today">Nutzungen heute: %1$d / %2$d</string>
     <string name="pdf_tools_save_to_downloads">In Downloads speichern</string>
     <string name="pdf_tools_share">PDF teilen</string>

@@ -156,6 +156,7 @@ fun DocuSmartNavGraph(
                     initialFileCategory = backStackEntry.arguments?.getString("initialFileCategory"),
                     onOpenDocument = { path -> navController.navigate(NavRoutes.Viewer.createRoute(path)) },
                     onOpenWebTool = { tool -> navController.navigate(NavRoutes.WebTool.createRoute(tool)) },
+                    onHome = { navController.goHome() },
                 )
             }
 
@@ -193,6 +194,7 @@ fun DocuSmartNavGraph(
                 PdfToolsScreen(
                     initialTool = backStackEntry.arguments?.getString("initialTool"),
                     initialFileUri = backStackEntry.arguments?.getString("initialFileUri"),
+                    onHome = { navController.goHome() },
                 )
             }
 

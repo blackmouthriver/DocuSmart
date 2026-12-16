@@ -89,6 +89,7 @@ fun WebToolScreen(
             screenSubtitle = stringResource(R.string.webhost_subtitle),
             onBack = onBack,
             onHome = onHome,
+            compact = true,
             modifier = Modifier.padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 8.dp),
         )
         if (path == null || !BuildConfig.WEB_HOST_BUNDLED) {

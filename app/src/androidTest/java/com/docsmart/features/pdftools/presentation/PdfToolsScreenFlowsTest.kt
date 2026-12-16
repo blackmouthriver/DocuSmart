@@ -195,7 +195,7 @@ class PdfToolsScreenFlowsTest {
         PdfTool.entries.filterNot { it == PdfTool.NONE }.forEach { tool ->
             composeRule.runOnUiThread { viewModel.selectTool(tool) }
             composeRule.waitForIdle()
-            composeRule.onNodeWithText(text(R.string.pdf_tools_back_to_tools)).assertExists()
+            composeRule.onNodeWithText(text(R.string.general_back)).assertExists()
         }
 
         composeRule.runOnUiThread { viewModel.reset() }
@@ -215,7 +215,7 @@ class PdfToolsScreenFlowsTest {
             viewModel.addPdfsToMerge(listOf(uriOf(pdf), uriOf(other)))
         }
         composeRule.waitForIdle()
-        composeRule.onNodeWithText(text(R.string.pdf_tools_back_to_tools)).assertExists()
+        composeRule.onNodeWithText(text(R.string.general_back)).assertExists()
 
         composeRule.runOnUiThread {
             viewModel.selectTool(PdfTool.COMPARE)
@@ -230,7 +230,7 @@ class PdfToolsScreenFlowsTest {
                 viewModel.onPdfsSelected(listOf(uriOf(pdf)))
             }
             composeRule.waitForIdle()
-            composeRule.onNodeWithText(text(R.string.pdf_tools_back_to_tools)).assertExists()
+            composeRule.onNodeWithText(text(R.string.general_back)).assertExists()
         }
     }
 
@@ -241,8 +241,8 @@ class PdfToolsScreenFlowsTest {
         waitForText(text(R.string.pdf_rotate))
 
         composeRule.runOnUiThread { viewModel.selectTool(PdfTool.CROP) }
-        waitForText(text(R.string.pdf_tools_back_to_tools))
-        composeRule.onNodeWithText(text(R.string.pdf_tools_back_to_tools)).performClick()
+        waitForText(text(R.string.general_back))
+        composeRule.onNodeWithText(text(R.string.general_back)).performClick()
 
         waitForText(text(R.string.pdf_merge))
         assertEquals(PdfTool.NONE, viewModel.uiState.value.selectedTool)
@@ -264,7 +264,7 @@ class PdfToolsScreenFlowsTest {
             }
         }
 
-        waitForText(text(R.string.pdf_tools_back_to_tools))
+        waitForText(text(R.string.general_back))
 
         assertEquals(PdfTool.OCR, viewModel.uiState.value.selectedTool)
         assertEquals(listOf(uriOf(pdf)), viewModel.uiState.value.selectedPdfs)
@@ -638,7 +638,7 @@ class PdfToolsScreenFlowsTest {
             }
         }
 
-        waitForText(text(R.string.pdf_tools_back_to_tools))
+        waitForText(text(R.string.general_back))
         assertEquals(PdfTool.OCR, viewModel.uiState.value.selectedTool)
         assertTrue(viewModel.uiState.value.selectedPdfs.isEmpty())
     }

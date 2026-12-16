@@ -12,18 +12,23 @@ Alcance: las 70 herramientas que se abren por enlace (`WebToolLinks`) más los m
 
 Con eso y lo de la entrega anterior, las herramientas con la web embebida ya traen banner azul con «Volver» e «Inicio», anuncio (oculto a Premium) y reciben las fotos que elige el usuario.
 
+## Unificado a pedido del propietario (2026-12-16, después de la revisión)
+
+| Tema | Regla nueva |
+|---|---|
+| Encabezado | Menús = banner grande. **Toda herramienta abierta** (Utilidades, Imagen, Herramientas PDF con una herramienta elegida, Convertidor con una conversión elegida, Crear QR, Contraseña PDF y las 25 web) = banner **compacto** + fila «Volver / Inicio» + sello de privacidad si trabaja con archivos. «Volver a herramientas» se quitó: «Volver» del banner hace lo mismo |
+| Elegir archivo | Un solo botón relleno (`FilePickButton`) en Utilidades, Imagen, PDF (estado sin archivo), Unir PDF, Convertidor y Contraseña PDF. Con el archivo ya elegido se conserva la tarjeta con miniatura y nombre. Las web mantienen su zona de arrastre (es de la web) |
+
 ## Qué es homogéneo
 
 - Menús principales y pestañas: mismo banner grande «Docu Smart», tarjetas con borde de acento y barra inferior.
-- Utilidades, herramientas de imagen y las 25 web: banner grande con título y subtítulo, «Volver / Inicio», anuncio arriba.
+- Todas las herramientas abiertas (nativas y las 25 web): banner compacto con título y subtítulo, «Volver / Inicio», anuncio arriba y el mismo botón de elegir archivo (salvo la zona de arrastre propia de la web).
 - Colores, bordes y fondo con formas: iguales en las 70 pantallas; el acento y el modo oscuro se aplican igual a nativas y web.
 
-## Diferencias que se dejaron (decisión de diseño, no fallo)
+## Diferencias que se dejaron
 
 | Tema | Detalle | Propuesta |
 |---|---|---|
-| Encabezado de 3 estilos | Herramientas PDF y Crear QR usan banner compacto y «Volver a herramientas» (sin «Inicio»); el Convertidor muestra el sello de privacidad antes de la fila «‹ Imagen → PDF»; Utilidades/Imagen/Web muestran «Volver / Inicio» y luego el sello | Unificar en un único orden (banner → Volver/Inicio → sello) en una pasada de diseño aparte; toca 4 pantallas grandes con pruebas instrumentadas |
-| Botón de elegir archivo | Utilidades e imagen: botón azul relleno «Elegir archivos»; PDF: botón con borde «Seleccionar PDF»; Convertidor: tarjeta «Toca para seleccionar»; web: zona punteada | Misma propuesta: un solo componente de selección |
 | Tarjeta con el título repetido (web) | La herramienta web trae su propio título y las etiquetas de formato (WORD → PDF) dentro de la tarjeta, y el banner ya dice lo mismo | Lo resuelve la web con su «modo app» (`peticion-web-modo-app.md`): no mostrar el título cuando entra por la app |
 | Sello de privacidad en la web | Las nativas muestran «Tu archivo no sale de tu dispositivo»; en las web el subtítulo del banner dice «Se procesa en tu dispositivo» | Basta con el subtítulo; se puede añadir el sello si se prefiere igual |
 | Sin anuncio superior | Menús de seguridad (Contraseña PDF, Seguridad) y Papelera no tienen anuncio | Revisar con la política de anuncios de esas pantallas |

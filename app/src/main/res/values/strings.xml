@@ -374,7 +374,6 @@
     <string name="converter_error_unknown">Error desconocido</string>
 
     <!-- ── Herramientas PDF: pantalla principal y tarjeta de resultado ── -->
-    <string name="pdf_tools_back_to_tools">Volver a herramientas</string>
     <string name="pdf_tools_usage_today">Usos hoy: %1$d / %2$d</string>
     <string name="pdf_tools_save_to_downloads">Guardar en Descargas</string>
     <string name="pdf_tools_share">Compartir PDF</string>

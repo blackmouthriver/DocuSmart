@@ -339,7 +339,6 @@
     <string name="converter_error_unknown">未知错误</string>
 
     <!-- ── PDF 工具：主界面与结果卡片 ── -->
-    <string name="pdf_tools_back_to_tools">返回工具列表</string>
     <string name="pdf_tools_usage_today">今日使用次数：%1$d / %2$d</string>
     <string name="pdf_tools_save_to_downloads">保存到下载</string>
     <string name="pdf_tools_share">分享 PDF</string>

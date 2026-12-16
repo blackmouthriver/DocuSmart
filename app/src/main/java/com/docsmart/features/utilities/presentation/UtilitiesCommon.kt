@@ -110,7 +110,13 @@ internal fun UtilityScaffold(
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         ScreenAdBanner(adUnitId = AdConstants.BANNER_TOOLS_ID)
-        DocuSmartTopBanner(screenTitle = title, screenSubtitle = subtitle, onBack = onBack, onHome = onHome)
+        DocuSmartTopBanner(
+            screenTitle = title,
+            screenSubtitle = subtitle,
+            onBack = onBack,
+            onHome = onHome,
+            compact = true,
+        )
         PrivacySeal()
         content()
     }

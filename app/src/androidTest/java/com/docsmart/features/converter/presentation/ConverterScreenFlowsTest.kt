@@ -13,7 +13,6 @@ import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
 import androidx.compose.ui.test.onAllNodesWithText
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -377,7 +376,7 @@ class ConverterScreenFlowsTest {
             viewModel.uiState.value.fileName.contains("miarchivo")
         }
 
-        composeRule.onNodeWithContentDescription(text(R.string.general_back_action)).performClick()
+        composeRule.onNodeWithText(text(R.string.general_back)).performClick()
         waitForText(text(R.string.converter_select))
     }
 

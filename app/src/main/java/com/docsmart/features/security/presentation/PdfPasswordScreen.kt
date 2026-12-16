@@ -27,6 +27,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.docsmart.R
 import com.docsmart.core.ui.components.DocuSmartTopBanner
 import com.docsmart.core.ui.components.DocumentType
+import com.docsmart.core.ui.components.FilePickButton
 import com.docsmart.core.ui.components.FileSourcePickerDialog
 import com.docsmart.core.ui.components.toContentUri
 import com.docsmart.core.ui.theme.accentBorder
@@ -344,65 +345,72 @@ private fun ProtectPdfForm(
         }
 
         // Selector PDF
-        Card(
-            modifier = Modifier.fillMaxWidth().clickable { showSourceChooser = true },
-            shape = MaterialTheme.shapes.large,
-            colors =
-                CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f),
-                ),
-            elevation = CardDefaults.cardElevation(0.dp),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
+        if (selectedUri == null) {
+            FilePickButton(
+                label = stringResource(R.string.pdf_pw_tap_to_select),
+                onClick = { showSourceChooser = true },
+            )
+        } else {
+            Card(
+                modifier = Modifier.fillMaxWidth().clickable { showSourceChooser = true },
+                shape = MaterialTheme.shapes.large,
+                colors =
+                    CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.3f),
+                    ),
+                elevation = CardDefaults.cardElevation(0.dp),
             ) {
-                Icon(
-                    Icons.Rounded.PictureAsPdf,
-                    null,
-                    tint = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.size(28.dp),
-                )
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text =
-                            if (selectedUri != null) {
-                                fileName.ifBlank { stringResource(R.string.pdf_pw_selected_placeholder) }
-                            } else {
-                                stringResource(R.string.pdf_pw_tap_to_select)
-                            },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color =
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        Icons.Rounded.PictureAsPdf,
+                        null,
+                        tint = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.size(28.dp),
+                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text =
+                                if (selectedUri != null) {
+                                    fileName.ifBlank { stringResource(R.string.pdf_pw_selected_placeholder) }
+                                } else {
+                                    stringResource(R.string.pdf_pw_tap_to_select)
+                                },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color =
+                                if (selectedUri != null) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                },
+                        )
+                        if (selectedUri != null) {
+                            Text(
+                                text = stringResource(R.string.pdf_pw_ready_to_protect),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
+                    }
+                    Icon(
+                        if (selectedUri != null) {
+                            Icons.Rounded.CheckCircle
+                        } else {
+                            Icons.Rounded.FolderOpen
+                        },
+                        null,
+                        tint =
                             if (selectedUri != null) {
                                 MaterialTheme.colorScheme.primary
                             } else {
                                 MaterialTheme.colorScheme.onSurfaceVariant
                             },
+                        modifier = Modifier.size(20.dp),
                     )
-                    if (selectedUri != null) {
-                        Text(
-                            text = stringResource(R.string.pdf_pw_ready_to_protect),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.primary,
-                        )
-                    }
                 }
-                Icon(
-                    if (selectedUri != null) {
-                        Icons.Rounded.CheckCircle
-                    } else {
-                        Icons.Rounded.FolderOpen
-                    },
-                    null,
-                    tint =
-                        if (selectedUri != null) {
-                            MaterialTheme.colorScheme.primary
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                    modifier = Modifier.size(20.dp),
-                )
             }
         }
 
@@ -651,65 +659,72 @@ private fun RemovePdfPasswordForm(
         }
 
         // Selector PDF
-        Card(
-            modifier = Modifier.fillMaxWidth().clickable { showSourceChooser = true },
-            shape = MaterialTheme.shapes.large,
-            colors =
-                CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.2f),
-                ),
-            elevation = CardDefaults.cardElevation(0.dp),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically,
+        if (selectedUri == null) {
+            FilePickButton(
+                label = stringResource(R.string.pdf_pw_tap_to_select_protected),
+                onClick = { showSourceChooser = true },
+            )
+        } else {
+            Card(
+                modifier = Modifier.fillMaxWidth().clickable { showSourceChooser = true },
+                shape = MaterialTheme.shapes.large,
+                colors =
+                    CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.2f),
+                    ),
+                elevation = CardDefaults.cardElevation(0.dp),
             ) {
-                Icon(
-                    Icons.Rounded.PictureAsPdf,
-                    null,
-                    tint = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.size(28.dp),
-                )
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text =
-                            if (selectedUri != null) {
-                                fileName.ifBlank { stringResource(R.string.pdf_pw_selected_placeholder) }
-                            } else {
-                                stringResource(R.string.pdf_pw_tap_to_select_protected)
-                            },
-                        style = MaterialTheme.typography.bodyMedium,
-                        color =
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        Icons.Rounded.PictureAsPdf,
+                        null,
+                        tint = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.size(28.dp),
+                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text =
+                                if (selectedUri != null) {
+                                    fileName.ifBlank { stringResource(R.string.pdf_pw_selected_placeholder) }
+                                } else {
+                                    stringResource(R.string.pdf_pw_tap_to_select_protected)
+                                },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color =
+                                if (selectedUri != null) {
+                                    MaterialTheme.colorScheme.error
+                                } else {
+                                    MaterialTheme.colorScheme.onSurfaceVariant
+                                },
+                        )
+                        if (selectedUri != null) {
+                            Text(
+                                text = stringResource(R.string.pdf_pw_ready),
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                        }
+                    }
+                    Icon(
+                        if (selectedUri != null) {
+                            Icons.Rounded.CheckCircle
+                        } else {
+                            Icons.Rounded.FolderOpen
+                        },
+                        null,
+                        tint =
                             if (selectedUri != null) {
                                 MaterialTheme.colorScheme.error
                             } else {
                                 MaterialTheme.colorScheme.onSurfaceVariant
                             },
+                        modifier = Modifier.size(20.dp),
                     )
-                    if (selectedUri != null) {
-                        Text(
-                            text = stringResource(R.string.pdf_pw_ready),
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.error,
-                        )
-                    }
                 }
-                Icon(
-                    if (selectedUri != null) {
-                        Icons.Rounded.CheckCircle
-                    } else {
-                        Icons.Rounded.FolderOpen
-                    },
-                    null,
-                    tint =
-                        if (selectedUri != null) {
-                            MaterialTheme.colorScheme.error
-                        } else {
-                            MaterialTheme.colorScheme.onSurfaceVariant
-                        },
-                    modifier = Modifier.size(20.dp),
-                )
             }
         }
 
