@@ -105,6 +105,8 @@
     <string name="settings_animated_background_subtitle">강조 색상의 도형이 움직입니다</string>
     <string name="settings_sound_effects">효과음</string>
     <string name="settings_sound_effects_subtitle">스캔, 변환, 삭제 시 짧은 소리를 재생합니다</string>
+    <string name="settings_smarthy">도우미 Smarthy</string>
+    <string name="settings_smarthy_subtitle">앱 전체에 도우미 플로팅 버튼 표시</string>
     <string name="settings_storage">저장 공간</string>
     <string name="settings_storage_subtitle">생성된 파일 보기</string>
     <string name="settings_about">정보</string>

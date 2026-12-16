@@ -106,6 +106,8 @@
     <string name="settings_animated_background_subtitle">Shapes in your accent color, in motion</string>
     <string name="settings_sound_effects">Sound effects</string>
     <string name="settings_sound_effects_subtitle">Short sounds when scanning, converting, and deleting</string>
+    <string name="settings_smarthy">Smarthy assistant</string>
+    <string name="settings_smarthy_subtitle">Floating assistant button across the app</string>
     <string name="settings_storage">Storage</string>
     <string name="settings_storage_subtitle">View generated files</string>
     <string name="settings_about">About</string>

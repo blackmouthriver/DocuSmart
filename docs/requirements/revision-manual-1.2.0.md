@@ -23,6 +23,7 @@ Cómo usarla: marca cada casilla al revisar. Lo que falle, anótalo con la panta
 - [ ] La X y «Atrás» cierran el panel y vuelves a la pantalla donde estabas.
 - [ ] Dentro de Word → PDF las sugerencias hablan de Word. En herramientas nativas el panel abre «general» (limitación conocida, ver 4).
 - [ ] Otro idioma (p. ej. inglés y japonés): el panel responde en ese idioma.
+- [ ] **Ajustes → Apariencia → «Asistente Smarthy»:** apagarlo hace desaparecer el botón en todas las pantallas al instante; encenderlo lo devuelve. Viene activado y «Restablecer» lo vuelve a activar. La opción se conserva al cerrar y abrir la app.
 
 ### 1.2 Encabezados y botón de elegir archivo unificados
 

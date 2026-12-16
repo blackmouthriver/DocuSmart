@@ -74,6 +74,7 @@ fun SettingsScreen(
     val currentAccentColor by themeManager.accentColor.collectAsState()
     val currentFontScale by themeManager.fontScale.collectAsState()
     val animatedBackgroundEnabled by themeManager.animatedBackgroundEnabled.collectAsState()
+    val smarthyEnabled by themeManager.smarthyEnabled.collectAsState()
     val soundEffectsEnabled by viewModel.soundEffectPlayer.enabled.collectAsState()
     val currentLanguage by languageManager.currentLanguage.collectAsState()
     val isPremium by viewModel.adManager.isPremium.collectAsStateWithLifecycle()
@@ -509,6 +510,7 @@ fun SettingsScreen(
                     themeManager.setAccentColor(AccentColor.BLUE)
                     themeManager.setFontScale(FontScale.NORMAL)
                     themeManager.setAnimatedBackgroundEnabled(true)
+                    themeManager.setSmarthyEnabled(true)
                     viewModel.soundEffectPlayer.setEnabled(true)
                     // Hallazgo real de la auditoría general 2026-09-17
                     // (séptima ronda, Media -- S3): antes el idioma se
@@ -900,6 +902,12 @@ fun SettingsScreen(
                     subtitle = stringResource(R.string.settings_sound_effects_subtitle),
                     checked = soundEffectsEnabled,
                     onCheckedChange = { viewModel.soundEffectPlayer.setEnabled(it) },
+                )
+                AppearanceToggleRow(
+                    title = stringResource(R.string.settings_smarthy),
+                    subtitle = stringResource(R.string.settings_smarthy_subtitle),
+                    checked = smarthyEnabled,
+                    onCheckedChange = { themeManager.setSmarthyEnabled(it) },
                 )
                 HorizontalDivider()
                 AppearanceLanguageRow(onClick = onLanguageRowClick)

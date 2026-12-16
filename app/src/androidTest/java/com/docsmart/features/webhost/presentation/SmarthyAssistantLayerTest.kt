@@ -24,9 +24,14 @@ class SmarthyAssistantLayerTest {
         assumeTrue(BuildConfig.WEB_HOST_BUNDLED)
     }
 
-    private fun show(route: String?) {
+    private fun show(
+        route: String?,
+        enabled: Boolean = true,
+    ) {
         composeRule.setContent {
-            MaterialTheme { SmarthyAssistantLayer(currentRoute = route, webTool = null, onOpenRoute = {}) }
+            MaterialTheme {
+                SmarthyAssistantLayer(currentRoute = route, webTool = null, onOpenRoute = {}, enabled = enabled)
+            }
         }
     }
 
@@ -40,6 +45,13 @@ class SmarthyAssistantLayerTest {
     @Test
     fun enElVisor_noHayBoton() {
         show("viewer/abc")
+
+        composeRule.onAllNodes(hasTestTag("smarthy_button")).assertCountEquals(0)
+    }
+
+    @Test
+    fun conSmarthyDesactivadoEnAjustes_noHayBoton() {
+        show("home", enabled = false)
 
         composeRule.onAllNodes(hasTestTag("smarthy_button")).assertCountEquals(0)
     }

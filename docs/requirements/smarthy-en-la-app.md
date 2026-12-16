@@ -9,6 +9,7 @@
 - Si Smarthy propone una herramienta («Abrir Comprimir PDF»), **se abre la pantalla de la app** (nativa o embebida), no la web.
 - «Enviar mi pregunta» abre el correo del teléfono.
 - Dentro de una herramienta embebida de la web (Word a PDF, etc.) el panel conoce la herramienta y sugiere preguntas de ella («¿Queda igual que en Word?»). En el resto de la app abre el panel general.
+- **Se puede apagar:** Ajustes → Apariencia → «Asistente Smarthy» (activado por defecto; «Restablecer» lo reactiva). Se guarda en `ThemeManager.smarthyEnabled` y la capa solo se dibuja si está activo.
 - No aparece en el arranque, la bienvenida, el Visor, el Escáner, el lector de QR ni la pantalla Premium.
 
 ## Cómo funciona (para quien mantenga la app)

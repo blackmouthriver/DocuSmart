@@ -3,6 +3,8 @@ package com.docsmart.core.ui.theme
 import com.docsmart.testutil.fakeContextWithPrefs
 import com.docsmart.testutil.fakePrefsStore
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 /**
@@ -48,5 +50,17 @@ class ThemeManagerTest {
         val manager = ThemeManager(fakeContextWithPrefs(store))
 
         assertEquals(AccentColor.BLUE, manager.accentColor.value)
+    }
+
+    @Test
+    fun `Smarthy viene activado y el cambio se guarda`() {
+        val store = fakePrefsStore()
+        val manager = ThemeManager(fakeContextWithPrefs(store))
+        assertTrue(manager.smarthyEnabled.value)
+
+        manager.setSmarthyEnabled(false)
+
+        assertFalse(manager.smarthyEnabled.value)
+        assertFalse(ThemeManager(fakeContextWithPrefs(store)).smarthyEnabled.value)
     }
 }

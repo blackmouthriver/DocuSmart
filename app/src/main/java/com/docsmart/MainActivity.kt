@@ -153,6 +153,7 @@ class MainActivity : AppCompatActivity() {
             val currentAccentColor by themeManager.accentColor.collectAsState()
             val currentFontScale by themeManager.fontScale.collectAsState()
             val animatedBackgroundEnabled by themeManager.animatedBackgroundEnabled.collectAsState()
+            val smarthyEnabled by themeManager.smarthyEnabled.collectAsState()
             val currentLanguage by languageManager.currentLanguage.collectAsState()
             val isSystemDark = isSystemInDarkTheme()
 
@@ -306,6 +307,7 @@ class MainActivity : AppCompatActivity() {
                         // Smarthy, el asistente: botón flotante en toda la app (ver SmarthyAssistantLayer).
                         SmarthyAssistantLayer(
                             currentRoute = currentRoute,
+                            enabled = smarthyEnabled,
                             webTool =
                                 currentBackStack
                                     ?.arguments

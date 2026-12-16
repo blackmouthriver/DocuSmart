@@ -350,6 +350,19 @@ class SettingsDialogsTest {
     }
 
     @Test
+    fun interruptor_smarthyActivaYDesactivaElAsistente_yRestablecerLoActiva() {
+        show()
+        assertTrue(themeManager.smarthyEnabled.value)
+
+        clickItem(esText(R.string.settings_smarthy))
+        assertFalse(themeManager.smarthyEnabled.value)
+
+        clickItem(esText(R.string.settings_reset))
+        composeRule.onNodeWithText(esText(R.string.settings_reset_confirm)).performClick()
+        composeRule.waitUntil(5_000) { themeManager.smarthyEnabled.value }
+    }
+
+    @Test
     fun restablecer_cancelarNoCambiaNada_yConfirmarRestauraLosValores() {
         show()
         themeManager.setAnimatedBackgroundEnabled(false)

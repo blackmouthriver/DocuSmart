@@ -90,7 +90,7 @@ internal fun isSmarthyHiddenRoute(route: String?): Boolean =
  * Smarthy, el asistente de DocuSmart, en toda la app: un botón flotante (se puede arrastrar para que no tape nada)
  * que abre el panel de la web, ya empaquetado y sin conexión, a pantalla completa. Dentro de una herramienta de la
  * web el panel sabe cuál es; en el resto de la app abre el panel general. Los enlaces que propone el asistente se
- * abren como pantallas de la app.
+ * abren como pantallas de la app. Se puede apagar desde Ajustes (`enabled`).
  */
 @Composable
 fun SmarthyAssistantLayer(
@@ -98,8 +98,9 @@ fun SmarthyAssistantLayer(
     webTool: String?,
     onOpenRoute: (String) -> Unit,
     modifier: Modifier = Modifier,
+    enabled: Boolean = true,
 ) {
-    if (!BuildConfig.WEB_HOST_BUNDLED || isSmarthyHiddenRoute(currentRoute)) return
+    if (!enabled || !BuildConfig.WEB_HOST_BUNDLED || isSmarthyHiddenRoute(currentRoute)) return
     var open by rememberSaveable { mutableStateOf(false) }
     val language = LocalConfiguration.current.locales[0].language
     val path =

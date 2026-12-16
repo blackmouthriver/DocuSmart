@@ -58,6 +58,16 @@ class ThemeManager
         private val _animatedBackgroundEnabled = MutableStateFlow(loadAnimatedBackgroundEnabled())
         val animatedBackgroundEnabled: StateFlow<Boolean> = _animatedBackgroundEnabled.asStateFlow()
 
+        // Smarthy, el asistente: botón flotante en toda la app. Activado por defecto; se apaga desde Ajustes.
+        private val _smarthyEnabled = MutableStateFlow(prefs.getBoolean("smarthy_enabled", true))
+        val smarthyEnabled: StateFlow<Boolean> = _smarthyEnabled.asStateFlow()
+
+        fun setSmarthyEnabled(enabled: Boolean) {
+            _smarthyEnabled.value = enabled
+            prefs.edit().putBoolean("smarthy_enabled", enabled).apply()
+            Timber.d("ThemeManager: Smarthy ${if (enabled) "activado" else "desactivado"}")
+        }
+
         fun setTheme(theme: AppTheme) {
             _currentTheme.value = theme
             prefs.edit().putString("theme", theme.name).apply()

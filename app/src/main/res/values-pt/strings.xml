@@ -106,6 +106,8 @@
     <string name="settings_animated_background_subtitle">Formas com a cor de destaque em movimento</string>
     <string name="settings_sound_effects">Efeitos sonoros</string>
     <string name="settings_sound_effects_subtitle">Sons curtos ao escanear, converter e excluir</string>
+    <string name="settings_smarthy">Assistente Smarthy</string>
+    <string name="settings_smarthy_subtitle">Botão flutuante do assistente em todo o app</string>
     <string name="settings_storage">Armazenamento</string>
     <string name="settings_storage_subtitle">Ver arquivos gerados</string>
     <string name="settings_about">Sobre</string>

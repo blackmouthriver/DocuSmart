@@ -107,6 +107,8 @@
     <string name="settings_animated_background_subtitle">Formes amb el color d\'accent en moviment</string>
     <string name="settings_sound_effects">Efectes de so</string>
     <string name="settings_sound_effects_subtitle">Sons curts en escanejar, convertir i esborrar</string>
+    <string name="settings_smarthy">Assistent Smarthy</string>
+    <string name="settings_smarthy_subtitle">Botó flotant de l\'assistent a tota l\'aplicació</string>
     <string name="settings_storage">Emmagatzematge</string>
     <string name="settings_storage_subtitle">Veure arxius generats</string>
     <string name="settings_about">Quant a</string>
