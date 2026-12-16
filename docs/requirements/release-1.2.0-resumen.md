@@ -1,6 +1,6 @@
 # Release 1.2.0 (versionCode 13) — resumen y lista de cierre
 
-Documento del paquete 9 del [plan de actualización](plan-actualizacion-app.md). Rama `claude/app-paridad` (44 commits sobre `main`, que sigue en 1.1.6 código 12). Fecha de preparación: 2026-12-16. **Nada de esto está publicado**: falta la **revisión manual general del propietario**: hasta entonces **no se genera el AAB** ni se fusiona a `main`.
+**Para tu revisión manual usa la guía [revision-manual-1.2.0.md](revision-manual-1.2.0.md).** Documento del paquete 9 del [plan de actualización](plan-actualizacion-app.md). Rama `claude/app-paridad` (44 commits sobre `main`, que sigue en 1.1.6 código 12). Fecha de preparación: 2026-12-16. **Nada de esto está publicado**: falta la **revisión manual general del propietario**: hasta entonces **no se genera el AAB** ni se fusiona a `main`.
 
 ## 1. Qué cambia para el usuario
 
@@ -17,6 +17,8 @@ Documento del paquete 9 del [plan de actualización](plan-actualizacion-app.md).
 | Cargar archivos | Corregido: las herramientas con la web embebida que eligen fotos (marca de agua, comprimir imagen, etc.) no recibían la imagen elegida porque `FileChooserParams.parseResult` devolvía `null` con el selector de fotos de Android 14; ahora la app lee el resultado por sí misma |
 | Escáner | Importar una foto desde la galería (mismas esquinas y recorte de fondo del escáner de Google); la miniatura muestra la hoja completa |
 | Interfaz | Sello «Tu archivo no sale de tu dispositivo»; banner azul y anuncio superior (ocultos a Premium) también en las herramientas con la web embebida; los interruptores se activan tocando toda la fila |
+| Interfaz unificada | Toda herramienta abierta lleva banner compacto con «Volver / Inicio» y un mismo botón de elegir archivo; los menús siguen con el banner grande (`revision-interfaz-2026-12-16.md`) |
+| Smarthy | Asistente de la web en toda la app: botón flotante arrastrable y panel sin conexión; las herramientas que propone se abren como pantallas de la app (`smarthy-en-la-app.md`) |
 | Calificación | Aviso para calificar y comentar en Google Play tras usar una herramienta: a partir del 2.º uso, hasta 3 veces, con 7 días y 3 usos entre avisos; «Ya la califiqué» lo apaga |
 | Manifiesto | `screen.portrait` pasa a opcional (aviso de Play Console de la 1.1.6) |
 
@@ -24,9 +26,10 @@ Documento del paquete 9 del [plan de actualización](plan-actualizacion-app.md).
 
 | Prueba | Resultado |
 |---|---|
-| Unitarias | 1.840, 0 fallos |
+| Unitarias | 1.852, 0 fallos |
 | ktlint, detekt, lint | Sin errores |
 | Instrumentadas | 814 de 814 (2026-12-16, con las 4 nuevas de `PickedUrisTest`). Hallazgo: el visor (`ViewerDocumentTypesTest`, `ViewerUseCasesTest`) cae de vez en cuando por errores internos de Compose (`SlotTable`, `performMeasureAndLayout`), 1 de cada 3 pasadas también con el código de antes; pasa al repetir |
+| Instrumentadas tras la unificación de interfaz y Smarthy | 716 sin el visor (1 prueba del Convertidor adaptada, 15 de 15 al repetir) y 121 de 121 en web embebida + núcleo con las 3 nuevas de Smarthy. **Falta repetir la suite completa y el visor antes del AAB** |
 | Moto E22 (poca RAM) | **Aplazada por el propietario**: sin probar la memoria de las herramientas de IA ni de la web embebida en ese teléfono |
 | Peso del AAB | Medido el 2026-12-14 con la web embebida: +14,1 MB (de unos 59 MB). **Se vuelve a medir cuando se genere el AAB, tras tu revisión manual** |
 
@@ -52,10 +55,11 @@ Comparado con 1.1.6, lo nuevo **no recolecta datos del usuario** ni pide permiso
 
 ## 5. Novedades para Play Console (borrador, español, ≤ 500 caracteres)
 
-> • Muchas herramientas nuevas: editor visual de PDF, firma con certificado digital, quitar fondo, foto tamaño documento, audio y video, 7-Zip y RAR, y más.
+> • Herramientas nuevas: editor visual de PDF, firma con certificado, quitar fondo, foto tamaño documento, audio y video, 7-Zip y RAR.
 > • Procesa varios PDF a la vez y guarda o comparte el resultado en Drive, Dropbox u otra carpeta.
 > • Crea un código QR desde contraseñas, resúmenes y textos.
 > • Importa fotos al escáner para recortar el fondo.
 > • Los PDF conservan cirílico, griego, chino, japonés y coreano.
+> • Nuevo asistente Smarthy: pregúntale cómo usar una herramienta y la abre por ti.
 
 Para los demás idiomas, traducir este texto (la ficha de Play pide una versión por idioma).

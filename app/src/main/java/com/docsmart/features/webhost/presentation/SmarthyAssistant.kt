@@ -148,15 +148,15 @@ private fun SmarthyButton(
         modifier =
             modifier
                 .padding(end = BUTTON_MARGIN, bottom = BUTTON_MARGIN)
-                .offset { IntOffset(offsetX.roundToInt(), offsetY.roundToInt()) }
+                .offset { IntOffset(offsetX.coerceIn(minX, 0f).roundToInt(), offsetY.coerceIn(minY, 0f).roundToInt()) }
                 .size(BUTTON_SIZE)
                 .testTag("smarthy_button")
                 .semantics { contentDescription = label }
                 .pointerInput(minX, minY) {
                     detectDragGestures { change, drag ->
                         change.consume()
-                        offsetX = (offsetX + drag.x).coerceIn(minX, 0f)
-                        offsetY = (offsetY + drag.y).coerceIn(minY, 0f)
+                        offsetX = (offsetX.coerceIn(minX, 0f) + drag.x).coerceIn(minX, 0f)
+                        offsetY = (offsetY.coerceIn(minY, 0f) + drag.y).coerceIn(minY, 0f)
                     }
                 }.clickable(onClick = onClick),
         shape = CircleShape,
