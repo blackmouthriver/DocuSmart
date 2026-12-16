@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pdf_batch_pick">Processa diversos PDF alhora (fins a %1$d)</string>
+    <string name="pdf_batch_count">Lot de %1$d PDF: s’aplicarà el mateix a tots i cadascun es desarà per separat.</string>
+    <string name="pdf_batch_limit">En un lot només caben %1$d PDF (amb Premium, més). S’han fet servir els primers.</string>
+    <string name="pdf_batch_summary">Lot acabat: %1$d de %2$d PDF processats</string>
+    <string name="pdf_tools_share_files">Comparteix els fitxers</string>
+</resources>

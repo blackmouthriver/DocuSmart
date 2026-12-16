@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pdf_batch_pick">여러 PDF를 한 번에 처리(최대 %1$d개)</string>
+    <string name="pdf_batch_count">PDF %1$d개 일괄 처리: 모두에 같은 작업을 적용하고 각각 따로 저장합니다.</string>
+    <string name="pdf_batch_limit">한 번에 %1$d개까지만 가능합니다(Premium은 더 많이). 처음 파일들만 사용했습니다.</string>
+    <string name="pdf_batch_summary">일괄 처리 완료: PDF %2$d개 중 %1$d개 처리됨</string>
+    <string name="pdf_tools_share_files">파일 공유</string>
+</resources>

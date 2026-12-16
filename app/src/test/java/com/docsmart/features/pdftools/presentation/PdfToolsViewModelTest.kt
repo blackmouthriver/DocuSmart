@@ -32,6 +32,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
@@ -63,6 +64,8 @@ class PdfToolsViewModelTest {
 
     private val uriA = mockk<Uri>()
     private val uriB = mockk<Uri>()
+    private val uriC = mockk<Uri>()
+    private val uriD = mockk<Uri>()
 
     @BeforeEach
     fun setUp() {
@@ -302,6 +305,59 @@ class PdfToolsViewModelTest {
             // El nombre se sanea antes de llegar al use case (path traversal).
             coVerify(exactly = 1) { compressPdf(uriA, 40, "mi informe", messages.compress) }
             verify(exactly = 1) { dailyLimitManager.registerPdfTool("COMPRESS") }
+        }
+
+    @Test
+    fun `onBatchPicked recorta al limite del plan y avisa`() {
+        every { premiumManager.isPremium } returns MutableStateFlow(false)
+        viewModel.selectTool(PdfTool.COMPRESS)
+
+        viewModel.onBatchPicked(listOf(uriA, uriB, uriC, uriD))
+
+        viewModel.uiState.value.selectedPdfs shouldBe listOf(uriA, uriB, uriC)
+        viewModel.uiState.value.batchTruncated shouldBe true
+
+        every { premiumManager.isPremium } returns MutableStateFlow(true)
+        viewModel.onBatchPicked(listOf(uriA, uriB, uriC, uriD))
+
+        viewModel.uiState.value.selectedPdfs.size shouldBe 4
+        viewModel.uiState.value.batchTruncated shouldBe false
+    }
+
+    @Test
+    fun `un lote procesa cada PDF con su nombre, cuenta un solo uso y devuelve todos los archivos`() =
+        runTest {
+            every { premiumManager.isPremium } returns MutableStateFlow(false)
+            viewModel.selectTool(PdfTool.COMPRESS)
+            viewModel.onBatchPicked(listOf(uriA, uriB))
+            coEvery { compressPdf(uriA, any(), "lote_compress_1", any()) } returns success("uno.pdf")
+            coEvery { compressPdf(uriB, any(), "lote_compress_2", any()) } returns success("dos.pdf")
+
+            viewModel.execute(messages)
+
+            viewModel.uiState.value.result shouldBe
+                PdfToolResult.MultiSuccess(listOf(File("uno.pdf"), File("dos.pdf")), "")
+            verify(exactly = 1) { dailyLimitManager.registerPdfTool("COMPRESS") }
+        }
+
+    @Test
+    fun `en un lote un PDF que falla no detiene a los demas y solo es error si fallan todos`() =
+        runTest {
+            every { premiumManager.isPremium } returns MutableStateFlow(false)
+            viewModel.selectTool(PdfTool.COMPRESS)
+            viewModel.onBatchPicked(listOf(uriA, uriB))
+            coEvery { compressPdf(uriA, any(), any(), any()) } returns PdfToolResult.Error("roto")
+            coEvery { compressPdf(uriB, any(), any(), any()) } returns success("dos.pdf")
+
+            viewModel.execute(messages)
+
+            viewModel.uiState.value.result shouldBe PdfToolResult.MultiSuccess(listOf(File("dos.pdf")), "")
+
+            coEvery { compressPdf(uriB, any(), any(), any()) } returns PdfToolResult.Error("tambien roto")
+            viewModel.execute(messages)
+
+            viewModel.uiState.value.result shouldBe PdfToolResult.Error("roto")
+            viewModel.uiState.value.errorMessage shouldBe "roto"
         }
 
     @Test

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pdf_batch_pick">Mehrere PDFs auf einmal bearbeiten (bis zu %1$d)</string>
+    <string name="pdf_batch_count">Stapel mit %1$d PDFs: Dasselbe wird auf alle angewendet und jedes wird einzeln gespeichert.</string>
+    <string name="pdf_batch_limit">In einen Stapel passen nur %1$d PDFs (mit Premium mehr). Die ersten wurden verwendet.</string>
+    <string name="pdf_batch_summary">Stapel fertig: %1$d von %2$d PDFs bearbeitet</string>
+    <string name="pdf_tools_share_files">Dateien teilen</string>
+</resources>

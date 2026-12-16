@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pdf_batch_pick">複数のPDFをまとめて処理（最大%1$d件）</string>
+    <string name="pdf_batch_count">%1$d件のPDFのバッチ：同じ処理をすべてに適用し、1件ずつ別々に保存します。</string>
+    <string name="pdf_batch_limit">1回に処理できるのは%1$d件までです（Premiumならさらに多く）。最初の分を使用しました。</string>
+    <string name="pdf_batch_summary">バッチ完了：%2$d件中%1$d件のPDFを処理しました</string>
+    <string name="pdf_tools_share_files">ファイルを共有</string>
+</resources>

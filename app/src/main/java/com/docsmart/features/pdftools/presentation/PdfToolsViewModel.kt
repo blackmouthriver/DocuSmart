@@ -99,6 +99,8 @@ data class PdfToolMessages(
     // por el use case individual) -- distinto del genericError de cada
     // herramienta, que sí espera un mensaje de excepción interpolado.
     val genericError: String,
+    /** Resumen de un lote con dos números: PDFs procesados y PDFs elegidos (p. ej. «%1$d de %2$d»). */
+    val batchSummary: String = "",
 )
 
 data class PdfToolsUiState(
@@ -108,6 +110,8 @@ data class PdfToolsUiState(
     val result: PdfToolResult? = null,
     val errorMessage: String? = null,
     val savedToDownloads: Boolean = false,
+    /** Se eligieron más PDF de los que caben en un lote y se descartó el resto. */
+    val batchTruncated: Boolean = false,
     val outputFileName: String = "",
     val splitFromPage: Int = 1,
     val splitToPage: Int = 2,
@@ -214,9 +218,18 @@ class PdfToolsViewModel
             _uiState.update { it.copy(showLimitDialog = false) }
         }
 
+        /** Varios PDF para aplicar lo mismo a todos; caben [batchLimit] según el plan. */
+        fun onBatchPicked(uris: List<Uri>) {
+            val limit = batchLimit(premiumManager.isPremium.value)
+            val picked = uris.distinct()
+            onPdfsSelected(picked.take(limit))
+            _uiState.update { it.copy(batchTruncated = picked.size > limit) }
+        }
+
         fun onPdfsSelected(uris: List<Uri>) {
             _uiState.update { state ->
                 state.copy(
+                    batchTruncated = false,
                     selectedPdfs = uris,
                     result = null,
                     errorMessage = null,
@@ -545,18 +558,45 @@ class PdfToolsViewModel
             customName: String?,
             messages: PdfToolMessages,
         ): PdfToolResult? =
-            when (state.selectedTool) {
-                PdfTool.MERGE, PdfTool.SPLIT, PdfTool.COMPRESS, PdfTool.ROTATE,
-                PdfTool.NUMBER_PAGES, PdfTool.WATERMARK, PdfTool.REORDER_PAGES,
-                PdfTool.EXTRACT_IMAGES,
-                ->
-                    runBasicTool(state, customName, messages)
-                PdfTool.COMPARE, PdfTool.REDACT, PdfTool.CROP, PdfTool.EDIT_TEXT, PdfTool.SIGN,
-                PdfTool.FILL_FORM, PdfTool.OCR,
-                ->
-                    runAdvancedTool(state, customName, messages)
-                PdfTool.NONE -> null
+            if (isBatchTool(state.selectedTool) && state.selectedPdfs.size > 1) {
+                runBatch(state, customName, messages)
+            } else {
+                when (state.selectedTool) {
+                    PdfTool.MERGE, PdfTool.SPLIT, PdfTool.COMPRESS, PdfTool.ROTATE,
+                    PdfTool.NUMBER_PAGES, PdfTool.WATERMARK, PdfTool.REORDER_PAGES,
+                    PdfTool.EXTRACT_IMAGES,
+                    ->
+                        runBasicTool(state, customName, messages)
+                    PdfTool.COMPARE, PdfTool.REDACT, PdfTool.CROP, PdfTool.EDIT_TEXT, PdfTool.SIGN,
+                    PdfTool.FILL_FORM, PdfTool.OCR,
+                    ->
+                        runAdvancedTool(state, customName, messages)
+                    PdfTool.NONE -> null
+                }
             }
+
+        /**
+         * Lote: la misma herramienta con los mismos parámetros sobre cada PDF elegido, un archivo de salida por
+         * PDF. Si alguno falla se sigue con el resto; solo es error si fallaron todos.
+         */
+        private suspend fun runBatch(
+            state: PdfToolsUiState,
+            customName: String?,
+            messages: PdfToolMessages,
+        ): PdfToolResult? {
+            val outputs = mutableListOf<File>()
+            var firstError: PdfToolResult.Error? = null
+            state.selectedPdfs.forEachIndexed { index, uri ->
+                val name = batchOutputName(customName, state.selectedTool, index)
+                when (val result = runBasicTool(state.copy(selectedPdfs = listOf(uri)), name, messages)) {
+                    is PdfToolResult.Success -> outputs += result.outputFile
+                    is PdfToolResult.Error -> if (firstError == null) firstError = result
+                    else -> Unit
+                }
+            }
+            val summary = messages.batchSummary.format(outputs.size, state.selectedPdfs.size)
+            return if (outputs.isEmpty()) firstError else PdfToolResult.MultiSuccess(outputs, summary)
+        }
 
         private suspend fun runBasicTool(
             state: PdfToolsUiState,
@@ -746,7 +786,7 @@ class PdfToolsViewModel
                     )
                 val intent =
                     Intent(Intent.ACTION_SEND_MULTIPLE).apply {
-                        type = "image/*"
+                        type = sharedMimeType(files.map { it.extension })
                         putParcelableArrayListExtra(Intent.EXTRA_STREAM, uris)
                         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                     }

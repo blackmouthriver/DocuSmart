@@ -60,6 +60,7 @@ import com.docsmart.features.pdftools.presentation.components.FillFormScreen
 import com.docsmart.features.pdftools.presentation.components.MergePdfScreen
 import com.docsmart.features.pdftools.presentation.components.NumberPagesScreen
 import com.docsmart.features.pdftools.presentation.components.OcrPdfScreen
+import com.docsmart.features.pdftools.presentation.components.PdfBatchBar
 import com.docsmart.features.pdftools.presentation.components.PdfNextSteps
 import com.docsmart.features.pdftools.presentation.components.PdfToolsMenu
 import com.docsmart.features.pdftools.presentation.components.RedactPdfScreen
@@ -194,6 +195,7 @@ fun PdfToolsScreen(
     val extractImagesSuccess = stringResource(R.string.pdf_extract_images_success)
     val extractImagesGenericError = stringResource(R.string.pdf_extract_images_error)
     val pdfToolsUnexpectedError = stringResource(R.string.pdf_tools_unexpected_error)
+    val batchSummary = stringResource(R.string.pdf_batch_summary)
 
     val pdfToolMessages =
         remember {
@@ -338,6 +340,7 @@ fun PdfToolsScreen(
                         genericError = extractImagesGenericError,
                     ),
                 genericError = pdfToolsUnexpectedError,
+                batchSummary = batchSummary,
             )
         }
 
@@ -346,6 +349,13 @@ fun PdfToolsScreen(
             contract = ActivityResultContracts.GetMultipleContents(),
         ) { uris ->
             if (uris.isNotEmpty()) viewModel.addPdfsToMerge(uris)
+        }
+
+    val batchPdfLauncher =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.GetMultipleContents(),
+        ) { uris ->
+            if (uris.isNotEmpty()) viewModel.onBatchPicked(uris)
         }
 
     val singlePdfLauncher =
@@ -562,6 +572,20 @@ fun PdfToolsScreen(
                             },
                             onSaveClick = { viewModel.saveToDownloads(context, saveErrorMessage) },
                             onNewOperation = { viewModel.reset() },
+                            modifier = Modifier.padding(horizontal = 20.dp),
+                        )
+                    }
+                }
+
+                if (result !is PdfToolResult.Success && result !is PdfToolResult.MultiSuccess &&
+                    isBatchTool(uiState.selectedTool)
+                ) {
+                    item {
+                        PdfBatchBar(
+                            count = uiState.selectedPdfs.size,
+                            truncated = uiState.batchTruncated,
+                            limit = batchLimit(isPremium),
+                            onPick = { batchPdfLauncher.launch(MIME_PDF) },
                             modifier = Modifier.padding(horizontal = 20.dp),
                         )
                     }
@@ -940,7 +964,14 @@ private fun MultiToolSuccessCard(
         message = result.message,
         savedToDownloads = savedToDownloads,
         isSaving = isSaving,
-        shareLabel = stringResource(R.string.pdf_tools_share_images),
+        shareLabel =
+            stringResource(
+                if (sharedMimeType(result.outputFiles.map { it.extension }) == "image/*") {
+                    R.string.pdf_tools_share_images
+                } else {
+                    R.string.pdf_tools_share_files
+                },
+            ),
         onShareClick = onShareClick,
         onSaveClick = onSaveClick,
         onNewOperation = onNewOperation,
@@ -960,7 +991,12 @@ private fun MultiToolSuccessCard(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Image,
+                        imageVector =
+                            if (file.extension.equals("pdf", ignoreCase = true)) {
+                                Icons.Rounded.PictureAsPdf
+                            } else {
+                                Icons.Rounded.Image
+                            },
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(18.dp),

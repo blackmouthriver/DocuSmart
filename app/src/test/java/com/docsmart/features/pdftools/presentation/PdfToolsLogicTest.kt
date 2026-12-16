@@ -5,6 +5,29 @@ import org.junit.jupiter.api.Test
 
 class PdfToolsLogicTest {
     @Test
+    fun `solo las herramientas de un PDF con parametros simples admiten lote`() {
+        PdfTool.entries.filter { isBatchTool(it) } shouldBe
+            listOf(PdfTool.COMPRESS, PdfTool.ROTATE, PdfTool.NUMBER_PAGES, PdfTool.WATERMARK)
+        batchLimit(isPremium = false) shouldBe 3
+        batchLimit(isPremium = true) shouldBe 20
+    }
+
+    @Test
+    fun `varios archivos se comparten con el tipo comun o con cualquiera`() {
+        sharedMimeType(listOf("pdf", "PDF")) shouldBe "application/pdf"
+        sharedMimeType(listOf("png", "jpg")) shouldBe "image/*"
+        sharedMimeType(listOf("pdf", "png")) shouldBe "*/*"
+        sharedMimeType(emptyList()) shouldBe "*/*"
+    }
+
+    @Test
+    fun `cada archivo del lote sale con un nombre distinto`() {
+        batchOutputName(null, PdfTool.COMPRESS, 0) shouldBe "lote_compress_1"
+        batchOutputName(null, PdfTool.COMPRESS, 1) shouldBe "lote_compress_2"
+        batchOutputName("Facturas", PdfTool.ROTATE, 2) shouldBe "Facturas_3"
+    }
+
+    @Test
     fun `suggestNextPdfTools sigue el flujo de unir a comprimir y firmar`() {
         suggestNextPdfTools(PdfTool.MERGE) shouldBe listOf(PdfTool.COMPRESS, PdfTool.SIGN, PdfTool.NUMBER_PAGES)
         suggestNextPdfTools(PdfTool.COMPRESS) shouldBe listOf(PdfTool.SIGN, PdfTool.MERGE, PdfTool.NUMBER_PAGES)

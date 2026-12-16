@@ -71,3 +71,31 @@ internal fun suggestNextPdfTools(
     } else {
         ((NEXT_FLOWS[current] ?: emptyList()) + NEXT_DEFAULT).filter { it != current }.distinct().take(limit)
     }
+
+/** Herramientas de un solo PDF con parámetros simples, que también se aplican a varios PDF a la vez (lote). */
+private val BATCH_TOOLS = setOf(PdfTool.COMPRESS, PdfTool.ROTATE, PdfTool.NUMBER_PAGES, PdfTool.WATERMARK)
+
+internal fun isBatchTool(tool: PdfTool): Boolean = tool in BATCH_TOOLS
+
+private const val FREE_BATCH_LIMIT = 3
+private const val PREMIUM_BATCH_LIMIT = 20
+
+/** Cuántos PDF caben en un lote: pocos gratis, más con Premium. */
+internal fun batchLimit(isPremium: Boolean): Int = if (isPremium) PREMIUM_BATCH_LIMIT else FREE_BATCH_LIMIT
+
+/** Nombre de salida del archivo [index] (desde 0) de un lote, distinto en cada uno para que no se pisen. */
+internal fun batchOutputName(
+    base: String?,
+    tool: PdfTool,
+    index: Int,
+): String = "${base ?: "lote_${tool.name.lowercase()}"}_${index + 1}"
+
+/** Tipo con el que se comparten varios archivos a la vez: el común si todos son del mismo tipo, o cualquiera. */
+internal fun sharedMimeType(extensions: List<String>): String =
+    when {
+        extensions.isNotEmpty() && extensions.all { it.equals("pdf", ignoreCase = true) } -> "application/pdf"
+        extensions.isNotEmpty() && extensions.all { it.lowercase() in IMAGE_EXTENSIONS } -> "image/*"
+        else -> "*/*"
+    }
+
+private val IMAGE_EXTENSIONS = setOf("png", "jpg", "jpeg", "webp")

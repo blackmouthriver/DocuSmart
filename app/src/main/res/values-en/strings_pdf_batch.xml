@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pdf_batch_pick">Process several PDFs at once (up to %1$d)</string>
+    <string name="pdf_batch_count">Batch of %1$d PDFs: the same will be applied to all and each one is saved separately.</string>
+    <string name="pdf_batch_limit">Only %1$d PDFs fit in a batch (more with Premium). The first ones were used.</string>
+    <string name="pdf_batch_summary">Batch done: %1$d of %2$d PDFs processed</string>
+    <string name="pdf_tools_share_files">Share files</string>
+</resources>

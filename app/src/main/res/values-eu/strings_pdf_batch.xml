@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pdf_batch_pick">Prozesatu hainbat PDF aldi berean (%1$d arte)</string>
+    <string name="pdf_batch_count">%1$d PDFko multzoa: gauza bera aplikatuko zaie guztiei eta bakoitza bereizita gordeko da.</string>
+    <string name="pdf_batch_limit">Multzo batean %1$d PDF baino ez dira sartzen (Premiumekin, gehiago). Lehenengoak erabili dira.</string>
+    <string name="pdf_batch_summary">Multzoa amaituta: %1$d / %2$d PDF prozesatu dira</string>
+    <string name="pdf_tools_share_files">Partekatu fitxategiak</string>
+</resources>

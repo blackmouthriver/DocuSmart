@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pdf_batch_pick">Processar vários PDFs de uma vez (até %1$d)</string>
+    <string name="pdf_batch_count">Lote de %1$d PDFs: o mesmo será aplicado a todos e cada um será salvo separadamente.</string>
+    <string name="pdf_batch_limit">Só cabem %1$d PDFs em um lote (com Premium cabem mais). Foram usados os primeiros.</string>
+    <string name="pdf_batch_summary">Lote concluído: %1$d de %2$d PDFs processados</string>
+    <string name="pdf_tools_share_files">Compartilhar arquivos</string>
+</resources>

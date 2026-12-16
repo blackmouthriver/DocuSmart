@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pdf_batch_pick">Traiter plusieurs PDF à la fois (jusqu’à %1$d)</string>
+    <string name="pdf_batch_count">Lot de %1$d PDF : la même opération sera appliquée à tous et chacun sera enregistré séparément.</string>
+    <string name="pdf_batch_limit">Un lot ne peut contenir que %1$d PDF (plus avec Premium). Les premiers ont été utilisés.</string>
+    <string name="pdf_batch_summary">Lot terminé : %1$d PDF sur %2$d traités</string>
+    <string name="pdf_tools_share_files">Partager les fichiers</string>
+</resources>

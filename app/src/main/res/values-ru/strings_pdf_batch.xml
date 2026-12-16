@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pdf_batch_pick">Обработать несколько PDF сразу (до %1$d)</string>
+    <string name="pdf_batch_count">Пакет из %1$d PDF: то же действие применится ко всем, каждый файл сохранится отдельно.</string>
+    <string name="pdf_batch_limit">В пакет помещается только %1$d PDF (с Premium — больше). Использованы первые.</string>
+    <string name="pdf_batch_summary">Пакет готов: обработано %1$d из %2$d PDF</string>
+    <string name="pdf_tools_share_files">Поделиться файлами</string>
+</resources>
