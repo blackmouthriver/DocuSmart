@@ -21,4 +21,5 @@
     <string name="webtool_video_a_gif">视频转 GIF</string>
     <string name="webtool_video_a_mp3">视频转 MP3：提取音频</string>
     <string name="webtool_audio_a_texto">音频转文字（语音转写）</string>
+    <string name="webtool_firmar_pdf">使用数字证书签名</string>
 </resources>

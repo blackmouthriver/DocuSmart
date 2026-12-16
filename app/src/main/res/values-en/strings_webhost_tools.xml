@@ -21,4 +21,5 @@
     <string name="webtool_video_a_gif">Video to GIF</string>
     <string name="webtool_video_a_mp3">Video to MP3: extract the audio</string>
     <string name="webtool_audio_a_texto">Audio to text (transcription)</string>
+    <string name="webtool_firmar_pdf">Sign with a digital certificate</string>
 </resources>

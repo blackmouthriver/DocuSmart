@@ -353,4 +353,18 @@ internal val WEB_TOOL_SLUGS: Map<String, Map<String, String>> =
                 "ko" to "audio-to-text",
                 "zh" to "audio-to-text",
             ),
+        "firmar-pdf" to
+            mapOf(
+                "en" to "sign-pdf",
+                "pt" to "assinar-pdf",
+                "fr" to "signer-pdf",
+                "it" to "firmare-pdf",
+                "de" to "pdf-unterschreiben",
+                "ca" to "signar-pdf",
+                "eu" to "pdfa-sinatu",
+                "ru" to "sign-pdf",
+                "ja" to "sign-pdf",
+                "ko" to "sign-pdf",
+                "zh" to "sign-pdf",
+            ),
     )

@@ -20,6 +20,7 @@ import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.Receipt
 import androidx.compose.material.icons.rounded.Slideshow
 import androidx.compose.material.icons.rounded.Unarchive
+import androidx.compose.material.icons.rounded.VerifiedUser
 import androidx.compose.material.icons.rounded.VideoLibrary
 import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.runtime.Composable
@@ -95,6 +96,7 @@ object WebToolCatalog {
             WebToolEntry("video-a-gif", R.string.webtool_video_a_gif, Icons.Rounded.Gif, ColorImage),
             WebToolEntry("video-a-mp3", R.string.webtool_video_a_mp3, Icons.Rounded.Audiotrack, ColorImage),
             WebToolEntry("audio-a-texto", R.string.webtool_audio_a_texto, Icons.Rounded.Mic, InfoCyan),
+            WebToolEntry("firmar-pdf", R.string.webtool_firmar_pdf, Icons.Rounded.VerifiedUser, InfoCyan),
         )
 
     @StringRes

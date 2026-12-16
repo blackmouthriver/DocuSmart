@@ -50,12 +50,13 @@ def title_from(dist: Path, tool: str, lang: str, slugs: dict) -> str:
     return html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
 
 
-def write_strings(tools: dict, dist: Path) -> None:
+def write_strings(tools: dict, dist: Path, overrides: dict) -> None:
     titles: dict[str, dict[str, str]] = {}
     for tool, slugs in tools.items():
         if tool in NOT_IN_MENU:
             continue
-        titles[tool] = {lang: title_from(dist, tool, lang, slugs) for lang in ["es", *LANGS]}
+        # `titulos` permite un nombre propio cuando el de la web (p. ej. «Firmar PDF») ya lo usa otra herramienta de la app.
+        titles[tool] = overrides.get(tool) or {lang: title_from(dist, tool, lang, slugs) for lang in ["es", *LANGS]}
     for lang in ["es", *LANGS]:
         folder = RES / ("values" if lang == "es" else f"values-{lang}")
         lines = ['<?xml version="1.0" encoding="utf-8"?>', "<resources>"]
@@ -68,9 +69,10 @@ def write_strings(tools: dict, dist: Path) -> None:
 
 def main() -> None:
     dist = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "docusmart-web" / "dist"
-    tools = json.loads(TOOLS.read_text(encoding="utf-8"))["tools"]
+    data = json.loads(TOOLS.read_text(encoding="utf-8"))
+    tools = data["tools"]
     write_kotlin(tools)
-    write_strings(tools, dist)
+    write_strings(tools, dist, data.get("titulos", {}))
     print(f"{len(tools)} herramientas")
 
 

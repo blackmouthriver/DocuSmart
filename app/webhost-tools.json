@@ -35,6 +35,22 @@
       ]
     }
   },
+  "titulos": {
+    "firmar-pdf": {
+      "es": "Firmar con certificado digital",
+      "en": "Sign with a digital certificate",
+      "pt": "Assinar com certificado digital",
+      "fr": "Signer avec un certificat numérique",
+      "it": "Firma con certificato digitale",
+      "de": "Mit digitalem Zertifikat signieren",
+      "ca": "Signa amb certificat digital",
+      "eu": "Sinatu ziurtagiri digitalarekin",
+      "ru": "Подписать цифровым сертификатом",
+      "ja": "デジタル証明書で署名",
+      "ko": "디지털 인증서로 서명",
+      "zh": "使用数字证书签名"
+    }
+  },
   "tools": {
     "word-a-pdf": {
       "es": "word-a-pdf",
@@ -385,6 +401,20 @@
       "ja": "audio-to-text",
       "ko": "audio-to-text",
       "zh": "audio-to-text"
+    },
+    "firmar-pdf": {
+      "es": "firmar-pdf",
+      "en": "sign-pdf",
+      "pt": "assinar-pdf",
+      "fr": "signer-pdf",
+      "it": "firmare-pdf",
+      "de": "pdf-unterschreiben",
+      "ca": "signar-pdf",
+      "eu": "pdfa-sinatu",
+      "ru": "sign-pdf",
+      "ja": "sign-pdf",
+      "ko": "sign-pdf",
+      "zh": "sign-pdf"
     }
   }
 }
