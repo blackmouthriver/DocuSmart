@@ -25,6 +25,8 @@
     <cache-path name="scanner" path="scanner/" />
     <cache-path name="scanner_edits" path="scanner_edits/" />
     <cache-path name="webhost" path="webhost/" />
+    <cache-path name="imagetools" path="imagetools/" />
+    <cache-path name="shared_results" path="shared_results/" />
     <files-path name="converted" path="converted/" />
     <files-path name="pdftools" path="pdftools/" />
     <files-path name="viewer_share" path="viewer_share/" />

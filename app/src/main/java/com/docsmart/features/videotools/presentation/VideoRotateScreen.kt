@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.docsmart.R
+import com.docsmart.core.ui.components.ResultShareSaveButtons
+import com.docsmart.core.util.ResultItem
 import com.docsmart.features.utilities.presentation.SectionTitle
 import com.docsmart.features.utilities.presentation.UtilityCard
 import com.docsmart.features.utilities.presentation.UtilityScaffold
@@ -112,6 +114,9 @@ fun VideoRotateScreen(
                 Button(onClick = viewModel::apply, modifier = Modifier.fillMaxWidth()) {
                     Icon(Icons.Rounded.Save, contentDescription = null, modifier = Modifier.size(18.dp))
                     Text(text = stringResource(R.string.vid_apply), modifier = Modifier.padding(start = 8.dp))
+                }
+                state.shareFile?.takeIf { it.exists() }?.let { file ->
+                    ResultShareSaveButtons(items = listOf(ResultItem.fromFile(LocalContext.current, file)))
                 }
                 TextButton(onClick = viewModel::clear) { Text(stringResource(R.string.util_clear)) }
             }

@@ -32,9 +32,11 @@ import com.docsmart.core.ui.components.DocuSmartTopBanner
 import com.docsmart.core.ui.components.DocumentType
 import com.docsmart.core.ui.components.FileSourcePickerDialog
 import com.docsmart.core.ui.components.PrivacySeal
+import com.docsmart.core.ui.components.ResultShareSaveButtons
 import com.docsmart.core.ui.components.toContentUri
 import com.docsmart.core.ui.theme.accentBorder
 import com.docsmart.core.ui.theme.accentShadow
+import com.docsmart.core.util.ResultItem
 import com.docsmart.features.pdftools.domain.model.PdfToolResult
 import com.docsmart.features.pdftools.domain.usecase.ComparePdfMessages
 import com.docsmart.features.pdftools.domain.usecase.CompressPdfMessages
@@ -69,6 +71,7 @@ import com.docsmart.features.pdftools.presentation.components.RotatePdfScreen
 import com.docsmart.features.pdftools.presentation.components.SignPdfScreen
 import com.docsmart.features.pdftools.presentation.components.SplitPdfScreen
 import com.docsmart.features.pdftools.presentation.components.WatermarkPdfScreen
+import java.io.File
 
 private const val MIME_PDF = "application/pdf"
 
@@ -903,6 +906,7 @@ private fun ToolSuccessCard(
         savedToDownloads = savedToDownloads,
         isSaving = isSaving,
         shareLabel = stringResource(R.string.pdf_tools_share),
+        outputFiles = listOf(result.outputFile),
         onShareClick = onShareClick,
         onSaveClick = onSaveClick,
         onNewOperation = onNewOperation,
@@ -972,6 +976,7 @@ private fun MultiToolSuccessCard(
                     R.string.pdf_tools_share_files
                 },
             ),
+        outputFiles = result.outputFiles,
         onShareClick = onShareClick,
         onSaveClick = onSaveClick,
         onNewOperation = onNewOperation,
@@ -1028,6 +1033,7 @@ private fun ToolSuccessCardShell(
     // botón equivalente del Convertidor.
     isSaving: Boolean,
     shareLabel: String,
+    outputFiles: List<File>,
     onShareClick: () -> Unit,
     onSaveClick: () -> Unit,
     onNewOperation: () -> Unit,
@@ -1136,6 +1142,12 @@ private fun ToolSuccessCardShell(
                         style = MaterialTheme.typography.labelLarge,
                     )
                 }
+
+                val context = LocalContext.current
+                ResultShareSaveButtons(
+                    items = outputFiles.filter { it.exists() }.map { ResultItem.fromFile(context, it) },
+                    showShare = false,
+                )
 
                 TextButton(
                     onClick = onNewOperation,

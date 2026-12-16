@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="result_save_to_location">In Drive, Dropbox oder einem anderen Ordner speichern</string>
+    <string name="result_saved_to_location">Gespeichert</string>
+    <string name="result_save_to_location_error">Speichern dort nicht möglich</string>
+    <string name="qr_from_result">QR-Code erstellen</string>
+</resources>

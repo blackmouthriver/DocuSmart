@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="result_save_to_location">保存到 Drive、Dropbox 或其他文件夹</string>
+    <string name="result_saved_to_location">已保存</string>
+    <string name="result_save_to_location_error">无法保存到那里</string>
+    <string name="qr_from_result">创建二维码</string>
+</resources>

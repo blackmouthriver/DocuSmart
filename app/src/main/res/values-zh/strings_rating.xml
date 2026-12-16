@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rating_prompt_title">DocuSmart 对你有帮助吗？</string>
+    <string name="rating_prompt_message">如果这款应用帮到了你，请在 Google Play 上给我们评分并留下简短评论，这对我们持续改进帮助很大。只需不到一分钟。</string>
+    <string name="rating_prompt_rate">立即评分</string>
+    <string name="rating_prompt_later">以后再说</string>
+    <string name="rating_prompt_done">我已评分</string>
+</resources>

@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.docsmart.R
+import com.docsmart.core.rating.ToolSuccessRatingPrompt
+import com.docsmart.core.ui.components.CreateQrButton
 import com.docsmart.features.summarizer.domain.SummaryLength
 import com.docsmart.features.utilities.presentation.SectionTitle
 import com.docsmart.features.utilities.presentation.UtilityCard
@@ -180,6 +182,8 @@ private fun ResultActions(
             Text(text = stringResource(R.string.util_share), modifier = Modifier.padding(start = 6.dp))
         }
     }
+    ToolSuccessRatingPrompt()
+    CreateQrButton(text = text, modifier = Modifier.fillMaxWidth())
     OutlinedButton(onClick = viewModel::saveTxt, modifier = Modifier.fillMaxWidth()) {
         Icon(Icons.Rounded.Save, contentDescription = null, modifier = Modifier.size(18.dp))
         Text(text = stringResource(R.string.sum_save_txt), modifier = Modifier.padding(start = 8.dp))

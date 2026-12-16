@@ -34,6 +34,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.docsmart.R
+import com.docsmart.core.ads.AdConstants
+import com.docsmart.core.ads.ScreenAdBanner
 import com.docsmart.core.ui.components.DocuSmartTopBanner
 import com.docsmart.core.ui.components.PrivacySeal
 import com.docsmart.core.ui.theme.accentBorder
@@ -107,6 +109,7 @@ internal fun UtilityScaffold(
                 .padding(start = 16.dp, top = 12.dp, end = 16.dp, bottom = 20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        ScreenAdBanner(adUnitId = AdConstants.BANNER_TOOLS_ID)
         DocuSmartTopBanner(screenTitle = title, screenSubtitle = subtitle, onBack = onBack, onHome = onHome)
         PrivacySeal()
         content()

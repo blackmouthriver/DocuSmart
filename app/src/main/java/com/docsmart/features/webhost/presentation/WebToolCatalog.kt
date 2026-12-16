@@ -12,6 +12,7 @@ import androidx.compose.material.icons.rounded.Compress
 import androidx.compose.material.icons.rounded.ContentCut
 import androidx.compose.material.icons.rounded.Crop
 import androidx.compose.material.icons.rounded.DeleteSweep
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.FolderZip
 import androidx.compose.material.icons.rounded.Gif
 import androidx.compose.material.icons.rounded.Image
@@ -97,6 +98,7 @@ object WebToolCatalog {
             WebToolEntry("video-a-mp3", R.string.webtool_video_a_mp3, Icons.Rounded.Audiotrack, ColorImage),
             WebToolEntry("audio-a-texto", R.string.webtool_audio_a_texto, Icons.Rounded.Mic, InfoCyan),
             WebToolEntry("firmar-pdf", R.string.webtool_firmar_pdf, Icons.Rounded.VerifiedUser, InfoCyan),
+            WebToolEntry("editar-pdf", R.string.webtool_editar_pdf, Icons.Rounded.Edit, InfoCyan),
         )
 
     @StringRes

@@ -22,4 +22,5 @@
     <string name="webtool_video_a_mp3">Vidéo en MP3 : extraire l\'audio</string>
     <string name="webtool_audio_a_texto">Audio en texte (transcription)</string>
     <string name="webtool_firmar_pdf">Signer avec un certificat numérique</string>
+    <string name="webtool_editar_pdf">Éditeur visuel de PDF</string>
 </resources>

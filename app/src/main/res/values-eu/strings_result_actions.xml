@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="result_save_to_location">Gorde Drive-n, Dropbox-en edo beste karpeta batean</string>
+    <string name="result_saved_to_location">Gordeta</string>
+    <string name="result_save_to_location_error">Ezin izan da hor gorde</string>
+    <string name="qr_from_result">Sortu QR kodea</string>
+</resources>

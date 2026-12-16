@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rating_prompt_title">DocuSmart lagungarria zaizu?</string>
+    <string name="rating_prompt_message">Aplikazioak lagundu badizu, Google Play-n emandako balorazio eta iruzkin batek asko laguntzen digu hobetzen jarraitzeko. Minutu bat baino gutxiago behar da.</string>
+    <string name="rating_prompt_rate">Baloratu orain</string>
+    <string name="rating_prompt_later">Geroago</string>
+    <string name="rating_prompt_done">Jada baloratu dut</string>
+</resources>

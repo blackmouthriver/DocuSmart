@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rating_prompt_title">Is DocuSmart helping you?</string>
+    <string name="rating_prompt_message">If the app helped you, a rating and a short review on Google Play really help us keep improving it. It takes less than a minute.</string>
+    <string name="rating_prompt_rate">Rate now</string>
+    <string name="rating_prompt_later">Maybe later</string>
+    <string name="rating_prompt_done">I already rated it</string>
+</resources>

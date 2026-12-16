@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rating_prompt_title">O DocuSmart está sendo útil?</string>
+    <string name="rating_prompt_message">Se o app te ajudou, uma avaliação e um comentário no Google Play nos ajudam muito a continuar melhorando. Leva menos de um minuto.</string>
+    <string name="rating_prompt_rate">Avaliar agora</string>
+    <string name="rating_prompt_later">Mais tarde</string>
+    <string name="rating_prompt_done">Já avaliei</string>
+</resources>

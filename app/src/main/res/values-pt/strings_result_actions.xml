@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="result_save_to_location">Salvar no Drive, Dropbox ou em outra pasta</string>
+    <string name="result_saved_to_location">Salvo</string>
+    <string name="result_save_to_location_error">Não foi possível salvar aí</string>
+    <string name="qr_from_result">Criar código QR</string>
+</resources>

@@ -44,6 +44,8 @@ fun launchDocumentScanner(
             .Builder()
             .setScannerMode(scannerMode)
             .setPageLimit(pageLimit)
+            // Permite traer una foto ya tomada: pasa por la misma detección de esquinas y recorte de fondo.
+            .setGalleryImportAllowed(true)
             .setResultFormats(GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
             .build()
 

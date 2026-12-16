@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="result_save_to_location">Сохранить в Drive, Dropbox или другую папку</string>
+    <string name="result_saved_to_location">Сохранено</string>
+    <string name="result_save_to_location_error">Не удалось сохранить туда</string>
+    <string name="qr_from_result">Создать QR-код</string>
+</resources>

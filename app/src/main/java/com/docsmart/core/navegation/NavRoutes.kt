@@ -140,7 +140,7 @@ sealed class NavRoutes(
 
     data object QrCreator : NavRoutes(
         "qr_creator?initialFileUri={initialFileUri}&initialFileType={initialFileType}" +
-            "&initialFileName={initialFileName}",
+            "&initialFileName={initialFileName}&initialText={initialText}",
     ) {
         // Acceso rápido "Crear QR" desde el menú "⋮" de un archivo ya elegido
         // (backlog UX 2026-08-30, HU-UX-01): salta el picker de contenido y
@@ -151,12 +151,14 @@ sealed class NavRoutes(
             initialFileUri: String? = null,
             initialFileType: String? = null,
             initialFileName: String? = null,
+            initialText: String? = null,
         ): String {
             val params =
                 buildList {
                     initialFileUri?.let { add("initialFileUri=${Uri.encode(it)}") }
                     initialFileType?.let { add("initialFileType=$it") }
                     initialFileName?.let { add("initialFileName=${Uri.encode(it)}") }
+                    initialText?.let { add("initialText=${Uri.encode(it)}") }
                 }
             return if (params.isEmpty()) "qr_creator" else "qr_creator?${params.joinToString("&")}"
         }

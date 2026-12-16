@@ -3,6 +3,7 @@ package com.docsmart.features.webhost.presentation
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.net.Uri
+import android.view.ViewGroup
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebSettings
@@ -45,7 +46,12 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import com.docsmart.BuildConfig
 import com.docsmart.R
+import com.docsmart.core.ads.AdConstants
+import com.docsmart.core.ads.ScreenAdBanner
+import com.docsmart.core.rating.ToolSuccessRatingPrompt
 import com.docsmart.core.util.DownloadsSaver
+import com.docsmart.core.util.ResultItem
+import com.docsmart.core.util.copyResultTo
 import com.docsmart.features.webhost.data.WebAssetHandler
 import com.docsmart.features.webhost.data.WebHostBridge
 import com.docsmart.features.webhost.data.WebHostChromeClient
@@ -71,6 +77,10 @@ fun WebToolScreen(
 ) {
     val path = remember(tool) { WebToolRoutes.pathFor(tool, Locale.getDefault().language) }
     Column(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
+        ScreenAdBanner(
+            adUnitId = AdConstants.BANNER_TOOLS_ID,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp),
+        )
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -100,6 +110,7 @@ private fun WebToolContent(
 ) {
     val context = LocalContext.current
     var shareRequest by remember { mutableStateOf<WebShareRequest?>(null) }
+    var ratingCount by remember { mutableStateOf(0) }
     var crashed by remember { mutableStateOf(false) }
     var webView by remember { mutableStateOf<WebView?>(null) }
     var pendingChooser by remember { mutableStateOf<ValueCallback<Array<Uri>>?>(null) }
@@ -155,8 +166,16 @@ private fun WebToolContent(
             },
         )
     }
+    // Cada archivo que la herramienta entrega (guardado o compartido) cuenta como un uso terminado.
+    if (ratingCount > 0) ToolSuccessRatingPrompt(key = ratingCount)
     shareRequest?.let { request ->
-        ShareChoiceDialog(request = request, onFinished = { shareRequest = null })
+        ShareChoiceDialog(
+            request = request,
+            onFinished = { ok ->
+                shareRequest = null
+                if (ok) ratingCount++
+            },
+        )
     }
 }
 
@@ -189,6 +208,9 @@ private fun createWebView(
             .build()
     val scripts = listOf(WebHostScripts.CAPACITOR_SHIM, WebHostScripts.HIDE_PAGE_CHROME)
     return WebView(context).apply {
+        // Sin esto el WebView se mide como "wrap_content" dentro de AndroidView y las unidades vh/dvh valen 0:
+        // el editor de PDF (max-height: 68vh) dibujaba la página con tamaño cero.
+        layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
         settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true
@@ -213,19 +235,35 @@ private fun createWebView(
 @Composable
 private fun ShareChoiceDialog(
     request: WebShareRequest,
-    onFinished: () -> Unit,
+    onFinished: (Boolean) -> Unit,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val savedMessage = stringResource(R.string.converter_saved_to_downloads)
+    val cloudSavedMessage = stringResource(R.string.result_saved_to_location)
+    val cloudErrorMessage = stringResource(R.string.result_save_to_location_error)
 
     fun finish(
         ok: Boolean,
         message: String,
     ) {
         request.done(ok, message)
-        onFinished()
+        onFinished(ok)
     }
+    // Guardar en Drive, Dropbox u otra carpeta: el selector del sistema ofrece esas ubicaciones.
+    val cloudMime = DownloadsSaver.mimeTypeForExtension(request.file.extension)
+    val cloudLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(cloudMime)) { uri: Uri? ->
+            if (uri != null) {
+                scope.launch {
+                    val source = ResultItem.fromFile(context, request.file, request.displayName).uri
+                    val ok = copyResultTo(context.contentResolver, source, uri)
+                    val message = if (ok) cloudSavedMessage else cloudErrorMessage
+                    Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+                    finish(ok, if (ok) "" else "save failed")
+                }
+            }
+        }
     AlertDialog(
         onDismissRequest = { finish(false, "cancelled") },
         title = { Text(request.displayName) },
@@ -244,6 +282,9 @@ private fun ShareChoiceDialog(
                 ) { Text(stringResource(R.string.converter_save)) }
                 TextButton(onClick = { shareFile(context, request.file) }) {
                     Text(stringResource(R.string.converter_share))
+                }
+                TextButton(onClick = { cloudLauncher.launch(request.displayName) }) {
+                    Text(stringResource(R.string.result_save_to_location))
                 }
             }
         },

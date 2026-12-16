@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="result_save_to_location">Drive、Dropbox、または別のフォルダに保存</string>
+    <string name="result_saved_to_location">保存しました</string>
+    <string name="result_save_to_location_error">そこには保存できませんでした</string>
+    <string name="qr_from_result">QRコードを作成</string>
+</resources>

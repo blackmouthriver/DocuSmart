@@ -1701,7 +1701,8 @@ private fun ScanPageThumbnail(
             AsyncImage(
                 model = uri,
                 contentDescription = stringResource(R.string.scan_result_page_content_desc, pageNumber),
-                contentScale = ContentScale.Crop,
+                // Fit: se ve la hoja completa (Crop cortaba los bordes del documento en la miniatura).
+                contentScale = ContentScale.Fit,
                 // HU-41: sin filtro en modo Color (AC3), igual que antes.
                 colorFilter =
                     if (colorMode == ScanColorMode.COLOR) {

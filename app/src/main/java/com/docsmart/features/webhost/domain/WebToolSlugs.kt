@@ -367,4 +367,18 @@ internal val WEB_TOOL_SLUGS: Map<String, Map<String, String>> =
                 "ko" to "sign-pdf",
                 "zh" to "sign-pdf",
             ),
+        "editar-pdf" to
+            mapOf(
+                "en" to "edit-pdf",
+                "pt" to "editar-pdf",
+                "fr" to "modifier-pdf",
+                "it" to "modificare-pdf",
+                "de" to "pdf-bearbeiten",
+                "ca" to "editar-pdf",
+                "eu" to "pdfa-editatu",
+                "ru" to "edit-pdf",
+                "ja" to "edit-pdf",
+                "ko" to "edit-pdf",
+                "zh" to "edit-pdf",
+            ),
     )

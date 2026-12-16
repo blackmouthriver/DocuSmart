@@ -14,6 +14,7 @@ import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.ProgressHolder
 import androidx.media3.transformer.Transformer
 import com.docsmart.core.util.DownloadsSaver
+import com.docsmart.core.util.ShareableCopies
 import com.docsmart.features.videotools.domain.VideoTransform
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CompletableDeferred
@@ -56,6 +57,7 @@ class VideoTransformService
             input: Uri,
             transform: VideoTransform,
             outputName: String,
+            keepCopyIn: File? = null,
             onProgress: (Int) -> Unit,
         ): VideoResult =
             withContext(Dispatchers.Main) {
@@ -63,6 +65,7 @@ class VideoTransformService
                 try {
                     if (!export(input, transform, output, onProgress)) return@withContext VideoResult.Failed
                     val saved = DownloadsSaver.saveFile(context, output, MIME_MP4, outputName)
+                    if (saved) ShareableCopies.copyInto(keepCopyIn, output, outputName)
                     if (saved) VideoResult.Done(outputName) else VideoResult.SaveFailed
                 } finally {
                     output.delete()

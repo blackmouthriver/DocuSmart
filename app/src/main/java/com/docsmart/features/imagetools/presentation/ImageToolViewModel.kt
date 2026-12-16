@@ -22,12 +22,15 @@ import com.docsmart.features.utilities.presentation.PickedFile
 import com.docsmart.features.utilities.presentation.queryPickedFile
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 import javax.inject.Inject
 
 /** Las herramientas de imagen; cada una abre la misma pantalla con sus propias opciones. */
@@ -39,6 +42,8 @@ data class ImageResultRow(
     val sizeBefore: Long,
     val sizeAfter: Long,
     val errorRes: Int? = null,
+    /** Imagen ya generada, en la caché de la app, para compartirla o guardarla en otra ubicación. */
+    val file: File? = null,
 )
 
 data class ImageToolUiState(
@@ -108,7 +113,21 @@ class ImageToolViewModel
 
         fun clear() {
             job?.cancel()
+            deleteResultFiles(_state.value.results)
             _state.value = ImageToolUiState()
+        }
+
+        override fun onCleared() {
+            deleteResultFiles(_state.value.results)
+        }
+
+        private fun deleteResultFiles(rows: List<ImageResultRow>) {
+            rows.forEach { row ->
+                row.file?.let { file ->
+                    file.delete()
+                    file.parentFile?.delete()
+                }
+            }
         }
 
         fun cancel() {
@@ -120,6 +139,7 @@ class ImageToolViewModel
             val current = _state.value
             if (current.working || current.files.isEmpty()) return
             val operation = operationFor(tool, current)
+            deleteResultFiles(current.results)
             _state.update { it.copy(working = true, done = 0, results = emptyList()) }
             job =
                 viewModelScope.launch {
@@ -160,15 +180,22 @@ class ImageToolViewModel
             when (val result = processor.process(file.uri, file.name, operation)) {
                 is ProcessResult.Failure -> ImageResultRow(file.name, file.size, 0, result.reason)
                 is ProcessResult.Success -> {
-                    try {
-                        val saved = DownloadsSaver.saveFile(context, result.file, result.format.mime, result.name)
-                        val error = if (saved) null else R.string.util_save_failed
-                        ImageResultRow(result.name, file.size, result.file.length(), error)
-                    } finally {
-                        result.file.delete()
-                    }
+                    val saved = DownloadsSaver.saveFile(context, result.file, result.format.mime, result.name)
+                    val error = if (saved) null else R.string.util_save_failed
+                    // La imagen queda en la caché (con su nombre real) para compartirla o guardarla en otra parte.
+                    val shareable = withContext(Dispatchers.IO) { renamedForSharing(result.file, result.name) }
+                    ImageResultRow(result.name, file.size, shareable.length(), error, shareable)
                 }
             }
+
+        private fun renamedForSharing(
+            file: File,
+            name: String,
+        ): File {
+            val dir = File(file.parentFile, "r${System.nanoTime()}").apply { mkdirs() }
+            val target = File(dir, name)
+            return if (file.renameTo(target)) target else file
+        }
 
         companion object {
             /** Tope por tanda: cada imagen se procesa una a una, pero la lista de resultados y el tiempo crecen. */

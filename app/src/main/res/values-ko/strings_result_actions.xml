@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="result_save_to_location">Drive, Dropbox 또는 다른 폴더에 저장</string>
+    <string name="result_saved_to_location">저장했습니다</string>
+    <string name="result_save_to_location_error">그곳에 저장할 수 없습니다</string>
+    <string name="qr_from_result">QR 코드 만들기</string>
+</resources>

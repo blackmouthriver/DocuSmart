@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.docsmart.R
+import com.docsmart.core.util.ShareableCopies
 import com.docsmart.core.util.sanitizeOutputFileName
 import com.docsmart.features.archives.data.ArchiveService
 import com.docsmart.features.archives.data.ExtractResult
@@ -19,6 +20,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.io.File
 import javax.inject.Inject
 
 enum class ArchiveMode { COMPRESS, EXTRACT }
@@ -38,6 +40,8 @@ data class ArchiveUiState(
     val result: ExtractResult? = null,
     /** Mensaje de una sola vez (guardado o error) para mostrar como aviso. */
     val messageRes: Int? = null,
+    /** Copia del ZIP creado, para compartirla o guardarla en Drive, Dropbox u otra carpeta. */
+    val shareFile: File? = null,
 ) {
     companion object {
         const val DEFAULT_ZIP_NAME = "archivos"
@@ -73,7 +77,12 @@ class ArchiveViewModel
 
         fun clear() {
             job?.cancel()
+            ShareableCopies.discard(_state.value.shareFile)
             _state.update { ArchiveUiState(mode = it.mode, level = it.level) }
+        }
+
+        override fun onCleared() {
+            ShareableCopies.discard(_state.value.shareFile)
         }
 
         fun cancel() {
@@ -85,18 +94,22 @@ class ArchiveViewModel
         fun createZip() {
             val current = _state.value
             if (current.working || current.files.isEmpty()) return
-            _state.update { it.copy(working = true) }
+            ShareableCopies.discard(current.shareFile)
+            _state.update { it.copy(working = true, shareFile = null) }
             val name = zipFileName(current.zipName)
+            val keepDir = ShareableCopies.newDir(context)
             job =
                 viewModelScope.launch {
                     val saved =
                         try {
-                            service.createZip(current.files.map { it.name to it.uri }, name, current.level)
+                            service.createZip(current.files.map { it.name to it.uri }, name, current.level, keepDir)
                         } finally {
                             _state.update { it.copy(working = false) }
                         }
                     val message = if (saved) R.string.util_saved_downloads else R.string.util_save_failed
-                    _state.update { it.copy(messageRes = message) }
+                    val kept = keepDir.listFiles()?.firstOrNull()
+                    if (kept == null) keepDir.delete()
+                    _state.update { it.copy(messageRes = message, shareFile = kept) }
                 }
         }
 

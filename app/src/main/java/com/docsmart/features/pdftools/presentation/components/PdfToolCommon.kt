@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
@@ -28,10 +29,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.docsmart.R
+import com.docsmart.core.ui.components.PdfFirstPageThumb
+import com.docsmart.core.ui.components.displayNameOf
 
 // Duplicación de UI corregida 2026-09-09 (hallazgo del audit de
 // arquitectura): la "caja de selección de PDF" y el "footer de progreso/
@@ -107,6 +111,9 @@ fun PdfSelectZone(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
+                if (selectedPdf != null) {
+                    PdfFirstPageThumb(uri = selectedPdf, modifier = Modifier.padding(start = 10.dp))
+                }
                 Icon(
                     imageVector =
                         if (selectedPdf != null) {
@@ -141,8 +148,8 @@ fun PdfSelectZone(
                     if (selectedPdf != null) {
                         Text(
                             text =
-                                selectedPdf.lastPathSegment
-                                    ?.substringAfterLast("/") ?: stringResource(R.string.pdf_tools_default_filename),
+                                displayNameOf(LocalContext.current, selectedPdf)
+                                    ?: stringResource(R.string.pdf_tools_default_filename),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,

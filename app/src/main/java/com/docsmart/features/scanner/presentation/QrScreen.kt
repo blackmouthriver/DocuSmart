@@ -887,6 +887,7 @@ private val QrLocalDateTimeSaver =
 // ── Pantalla: Crear QR ────────────────────────────────────────────────────────
 // HU-43: ExperimentalLayoutApi por el FlowRow del selector de tipo.
 @OptIn(ExperimentalMaterial3Api::class, androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Suppress("LongMethod")
 @Composable
 fun QrCreatorScreen(
     onBack: () -> Unit = {},
@@ -898,6 +899,8 @@ fun QrCreatorScreen(
     initialFileUri: String? = null,
     initialFileType: String? = null,
     initialFileName: String? = null,
+    // Texto producido por otra herramienta (contraseña, resumen, texto leído...): abre en «Texto» ya cargado.
+    initialText: String? = null,
     // HU-44: acceso al Historial de QR desde el banner.
     onHistoryClick: () -> Unit = {},
     viewModel: QrViewModel = hiltViewModel(),
@@ -923,6 +926,12 @@ fun QrCreatorScreen(
             selectedUri = Uri.parse(initialFileUri)
             selectedName = initialFileName ?: ""
             content = initialFileUri
+        }
+    }
+    LaunchedEffect(initialText) {
+        if (initialText != null) {
+            selectedType = 1
+            content = initialText
         }
     }
     // Revisión adversarial de seguridad (ronda 11): no persistir la

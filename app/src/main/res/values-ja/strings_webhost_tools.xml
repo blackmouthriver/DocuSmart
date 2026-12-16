@@ -22,4 +22,5 @@
     <string name="webtool_video_a_mp3">動画をMP3に：音声を抽出</string>
     <string name="webtool_audio_a_texto">音声をテキストに（文字起こし）</string>
     <string name="webtool_firmar_pdf">デジタル証明書で署名</string>
+    <string name="webtool_editar_pdf">PDFビジュアルエディター</string>
 </resources>

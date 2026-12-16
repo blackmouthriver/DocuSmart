@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.docsmart.R
+import com.docsmart.core.util.ShareableCopies
 import com.docsmart.features.utilities.presentation.PickedFile
 import com.docsmart.features.utilities.presentation.queryPickedFile
 import com.docsmart.features.videotools.data.VideoResult
@@ -18,6 +19,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.io.File
 import javax.inject.Inject
 
 data class VideoRotateUiState(
@@ -28,6 +30,8 @@ data class VideoRotateUiState(
     val progress: Int = 0,
     /** Mensaje de una sola vez (guardado o error) para mostrar como aviso. */
     val messageRes: Int? = null,
+    /** Copia del video guardado, para compartirla o guardarla en Drive, Dropbox u otra carpeta. */
+    val shareFile: File? = null,
 )
 
 @HiltViewModel
@@ -54,7 +58,12 @@ class VideoRotateViewModel
 
         fun clear() {
             job?.cancel()
+            ShareableCopies.discard(_state.value.shareFile)
             _state.update { VideoRotateUiState(transform = it.transform) }
+        }
+
+        override fun onCleared() {
+            ShareableCopies.discard(_state.value.shareFile)
         }
 
         fun cancel() {
@@ -67,13 +76,15 @@ class VideoRotateViewModel
             val current = _state.value
             val video = current.video
             if (current.working || video == null) return
-            _state.update { it.copy(working = true, progress = 0) }
+            ShareableCopies.discard(current.shareFile)
+            _state.update { it.copy(working = true, progress = 0, shareFile = null) }
             val name = VideoTransform.outputName(video.name, current.transform)
+            val keepDir = ShareableCopies.newDir(context)
             job =
                 viewModelScope.launch {
                     val result =
                         try {
-                            service.transform(video.uri, current.transform, name) { percent ->
+                            service.transform(video.uri, current.transform, name, keepDir) { percent ->
                                 _state.update { it.copy(progress = percent) }
                             }
                         } finally {
@@ -85,7 +96,9 @@ class VideoRotateViewModel
                             VideoResult.SaveFailed -> R.string.util_save_failed
                             VideoResult.Failed -> R.string.vid_error
                         }
-                    _state.update { it.copy(messageRes = message) }
+                    val kept = keepDir.listFiles()?.firstOrNull()
+                    if (kept == null) keepDir.delete()
+                    _state.update { it.copy(messageRes = message, shareFile = kept) }
                 }
         }
     }

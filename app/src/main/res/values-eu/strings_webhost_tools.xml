@@ -22,4 +22,5 @@
     <string name="webtool_video_a_mp3">Bideoa MP3ra: atera audioa</string>
     <string name="webtool_audio_a_texto">Audioa testura (transkripzioa)</string>
     <string name="webtool_firmar_pdf">Sinatu ziurtagiri digitalarekin</string>
+    <string name="webtool_editar_pdf">PDF editore bisuala</string>
 </resources>

@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.docsmart.R
 import com.docsmart.core.util.DownloadsSaver
+import com.docsmart.core.util.ShareableCopies
 import com.docsmart.features.utilities.domain.RenameBatch
 import com.docsmart.features.utilities.domain.RenameOptions
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -31,6 +32,8 @@ data class RenameUiState(
     val working: Boolean = false,
     /** Mensaje de una sola vez (guardado o error) para mostrar como aviso. */
     val messageRes: Int? = null,
+    /** Copia del ZIP creado, para compartirla o guardarla en Drive, Dropbox u otra carpeta. */
+    val shareFile: File? = null,
 ) {
     val newNames: List<String> get() = RenameBatch.renameAll(files.map { it.name }, options)
 }
@@ -54,24 +57,34 @@ class RenameViewModel
         fun consumeMessage() = _state.update { it.copy(messageRes = null) }
 
         fun clear() {
+            ShareableCopies.discard(_state.value.shareFile)
             _state.value = RenameUiState()
+        }
+
+        override fun onCleared() {
+            ShareableCopies.discard(_state.value.shareFile)
         }
 
         /** Copia los archivos con los nombres nuevos a un ZIP en Descargas; los originales no se tocan. */
         fun saveZip() {
             val current = _state.value
             if (current.working || current.files.isEmpty()) return
-            _state.update { it.copy(working = true) }
+            ShareableCopies.discard(current.shareFile)
+            _state.update { it.copy(working = true, shareFile = null) }
             viewModelScope.launch {
-                val saved = writeZip(current.files, current.newNames)
+                val keepDir = ShareableCopies.newDir(context)
+                val saved = writeZip(current.files, current.newNames, keepDir)
                 val message = if (saved) R.string.util_saved_downloads else R.string.util_save_failed
-                _state.update { it.copy(working = false, messageRes = message) }
+                val kept = keepDir.listFiles()?.firstOrNull()
+                if (kept == null) keepDir.delete()
+                _state.update { it.copy(working = false, messageRes = message, shareFile = kept) }
             }
         }
 
         private suspend fun writeZip(
             files: List<PickedFile>,
             names: List<String>,
+            keepCopyIn: File,
         ): Boolean =
             withContext(Dispatchers.IO) {
                 val zip = File(context.cacheDir, "rename_${System.currentTimeMillis()}.zip")
@@ -85,7 +98,9 @@ class RenameViewModel
                             out.closeEntry()
                         }
                     }
-                    DownloadsSaver.saveFile(context, zip, "application/zip", ZIP_NAME)
+                    val saved = DownloadsSaver.saveFile(context, zip, "application/zip", ZIP_NAME)
+                    if (saved) ShareableCopies.copyInto(keepCopyIn, zip, ZIP_NAME)
+                    saved
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: IOException) {

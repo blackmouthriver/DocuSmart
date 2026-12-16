@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rating_prompt_title">DocuSmart가 도움이 되고 있나요?</string>
+    <string name="rating_prompt_message">앱이 도움이 되었다면 Google Play에 별점과 짧은 후기를 남겨 주세요. 앱을 계속 개선하는 데 큰 힘이 됩니다. 1분도 걸리지 않아요.</string>
+    <string name="rating_prompt_rate">지금 평가하기</string>
+    <string name="rating_prompt_later">나중에</string>
+    <string name="rating_prompt_done">이미 평가했어요</string>
+</resources>

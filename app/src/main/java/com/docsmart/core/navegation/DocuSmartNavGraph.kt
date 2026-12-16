@@ -12,6 +12,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
@@ -28,6 +29,7 @@ import com.docsmart.core.data.canonicalMediaUri
 import com.docsmart.core.ui.LanguageManager
 import com.docsmart.core.ui.components.DocumentType
 import com.docsmart.core.ui.components.DocumentUiModel
+import com.docsmart.core.ui.components.LocalCreateQr
 import com.docsmart.core.ui.components.toContentUri
 import com.docsmart.core.ui.theme.ThemeManager
 import com.docsmart.features.agenda.presentation.AgendaScreen
@@ -100,305 +102,319 @@ fun DocuSmartNavGraph(
         onDispose { navController.removeOnDestinationChangedListener(listener) }
     }
 
-    NavHost(
-        navController = navController,
-        startDestination = NavRoutes.SplashMouthBlack.route,
-        enterTransition = {
-            slideInHorizontally(slideSpec) { it / 4 } + fadeIn(transitionSpec)
-        },
-        exitTransition = {
-            slideOutHorizontally(slideSpec) { -it / 4 } + fadeOut(transitionSpec)
-        },
-        popEnterTransition = {
-            slideInHorizontally(slideSpec) { -it / 4 } + fadeIn(transitionSpec)
-        },
-        popExitTransition = {
-            slideOutHorizontally(slideSpec) { it / 4 } + fadeOut(transitionSpec)
-        },
+    CompositionLocalProvider(
+        LocalCreateQr provides { text -> navController.navigate(NavRoutes.QrCreator.createRoute(initialText = text)) },
     ) {
-        splashMouthBlackComposable(navController)
-        splashDocuSmartComposable(navController)
-        onboardingComposable(navController)
-        homeComposable(navController)
-        libraryComposable(navController)
-        viewerComposable(navController)
+        NavHost(
+            navController = navController,
+            startDestination = NavRoutes.SplashMouthBlack.route,
+            enterTransition = {
+                slideInHorizontally(slideSpec) { it / 4 } + fadeIn(transitionSpec)
+            },
+            exitTransition = {
+                slideOutHorizontally(slideSpec) { -it / 4 } + fadeOut(transitionSpec)
+            },
+            popEnterTransition = {
+                slideInHorizontally(slideSpec) { -it / 4 } + fadeIn(transitionSpec)
+            },
+            popExitTransition = {
+                slideOutHorizontally(slideSpec) { it / 4 } + fadeOut(transitionSpec)
+            },
+        ) {
+            splashMouthBlackComposable(navController)
+            splashDocuSmartComposable(navController)
+            onboardingComposable(navController)
+            homeComposable(navController)
+            libraryComposable(navController)
+            viewerComposable(navController)
 
-        // ── Converter ─────────────────────────────────────────────────────────
-        composable(
-            route = NavRoutes.Converter.route,
-            arguments =
-                listOf(
-                    navArgument("initialType") {
-                        type = NavType.StringType
-                        nullable = true
-                        defaultValue = null
-                    },
-                    navArgument("initialFileUri") {
-                        type = NavType.StringType
-                        nullable = true
-                        defaultValue = null
-                    },
-                    navArgument("initialFileCategory") {
-                        type = NavType.StringType
-                        nullable = true
-                        defaultValue = null
-                    },
-                ),
-        ) { backStackEntry ->
-            ConverterScreen(
-                initialType = backStackEntry.arguments?.getString("initialType"),
-                initialFileUri = backStackEntry.arguments?.getString("initialFileUri"),
-                initialFileCategory = backStackEntry.arguments?.getString("initialFileCategory"),
-                onOpenDocument = { path -> navController.navigate(NavRoutes.Viewer.createRoute(path)) },
-                onOpenWebTool = { tool -> navController.navigate(NavRoutes.WebTool.createRoute(tool)) },
-            )
-        }
-
-        // ── Herramienta de la web embebida ────────────────────────────────────
-        composable(
-            route = NavRoutes.WebTool.route,
-            arguments = listOf(navArgument("tool") { type = NavType.StringType }),
-        ) { backStackEntry ->
-            val tool = backStackEntry.arguments?.getString("tool").orEmpty()
-            WebToolScreen(
-                tool = tool,
-                title = webToolTitle(tool),
-                onBack = { navController.popBackStack() },
-            )
-        }
-
-        // ── PDF Tools ─────────────────────────────────────────────────────────
-        composable(
-            route = NavRoutes.PdfTools.route,
-            arguments =
-                listOf(
-                    navArgument("initialTool") {
-                        type = NavType.StringType
-                        nullable = true
-                        defaultValue = null
-                    },
-                    navArgument("initialFileUri") {
-                        type = NavType.StringType
-                        nullable = true
-                        defaultValue = null
-                    },
-                ),
-        ) { backStackEntry ->
-            PdfToolsScreen(
-                initialTool = backStackEntry.arguments?.getString("initialTool"),
-                initialFileUri = backStackEntry.arguments?.getString("initialFileUri"),
-            )
-        }
-
-        settingsComposable(navController, themeManager, languageManager)
-
-        // ── Premium ───────────────────────────────────────────────────────────
-        composable(NavRoutes.Premium.route) {
-            PremiumScreen(onClose = { navController.popBackStack() })
-        }
-
-        scannerComposable(navController)
-        scanResultComposable(navController)
-
-        // ── Utilidades rápidas ────────────────────────────────────────────────
-        composable(NavRoutes.Utilities.route) {
-            UtilitiesMenuScreen(
-                onBack = { navController.popBackStack() },
-                onHome = { navController.goHome() },
-                onHash = { navController.navigate(NavRoutes.UtilityHash.route) { launchSingleTop = true } },
-                onPassword = { navController.navigate(NavRoutes.UtilityPassword.route) { launchSingleTop = true } },
-                onCounter = { navController.navigate(NavRoutes.UtilityCounter.route) { launchSingleTop = true } },
-                onRename = { navController.navigate(NavRoutes.UtilityRename.route) { launchSingleTop = true } },
-                onImageTool = { tool ->
-                    navController.navigate(imageToolRoute(tool).route) { launchSingleTop = true }
-                },
-                onImageToText = { navController.navigate(NavRoutes.ImageToText.route) { launchSingleTop = true } },
-                onSummarize = { navController.navigate(NavRoutes.Summarize.route) { launchSingleTop = true } },
-                onArchives = { navController.navigate(NavRoutes.Archives.route) { launchSingleTop = true } },
-                onRotateVideo = { navController.navigate(NavRoutes.RotateVideo.route) { launchSingleTop = true } },
-                onWebTool = { tool -> navController.navigate(NavRoutes.WebTool.createRoute(tool)) },
-            )
-        }
-        composable(NavRoutes.UtilityHash.route) {
-            HashScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
-        }
-        composable(NavRoutes.UtilityPassword.route) {
-            PasswordScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
-        }
-        composable(NavRoutes.UtilityCounter.route) {
-            WordCounterScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
-        }
-        composable(NavRoutes.UtilityRename.route) {
-            RenameFilesScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
-        }
-        composable(NavRoutes.ImageToText.route) {
-            ImageToTextScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
-        }
-        composable(NavRoutes.Summarize.route) {
-            SummaryScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
-        }
-        composable(NavRoutes.Archives.route) {
-            ArchiveScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
-        }
-        composable(NavRoutes.RotateVideo.route) {
-            VideoRotateScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
-        }
-        ImageTool.entries.forEach { tool ->
-            composable(imageToolRoute(tool).route) {
-                ImageToolScreen(tool, onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
+            // ── Converter ─────────────────────────────────────────────────────────
+            composable(
+                route = NavRoutes.Converter.route,
+                arguments =
+                    listOf(
+                        navArgument("initialType") {
+                            type = NavType.StringType
+                            nullable = true
+                            defaultValue = null
+                        },
+                        navArgument("initialFileUri") {
+                            type = NavType.StringType
+                            nullable = true
+                            defaultValue = null
+                        },
+                        navArgument("initialFileCategory") {
+                            type = NavType.StringType
+                            nullable = true
+                            defaultValue = null
+                        },
+                    ),
+            ) { backStackEntry ->
+                ConverterScreen(
+                    initialType = backStackEntry.arguments?.getString("initialType"),
+                    initialFileUri = backStackEntry.arguments?.getString("initialFileUri"),
+                    initialFileCategory = backStackEntry.arguments?.getString("initialFileCategory"),
+                    onOpenDocument = { path -> navController.navigate(NavRoutes.Viewer.createRoute(path)) },
+                    onOpenWebTool = { tool -> navController.navigate(NavRoutes.WebTool.createRoute(tool)) },
+                )
             }
-        }
 
-        // ── Security Menu ─────────────────────────────────────────────────────
-        composable(NavRoutes.Security.route) {
-            SecurityMenuScreen(
-                onBack = { navController.popBackStack() },
-                onHome = { navController.goHome() },
-                onSecureFolder = { navController.navigate(NavRoutes.SecureFolder.route) },
-                onPdfPassword = { navController.navigate(NavRoutes.PdfPassword.route) },
-            )
-        }
+            // ── Herramienta de la web embebida ────────────────────────────────────
+            composable(
+                route = NavRoutes.WebTool.route,
+                arguments = listOf(navArgument("tool") { type = NavType.StringType }),
+            ) { backStackEntry ->
+                val tool = backStackEntry.arguments?.getString("tool").orEmpty()
+                WebToolScreen(
+                    tool = tool,
+                    title = webToolTitle(tool),
+                    onBack = { navController.popBackStack() },
+                )
+            }
 
-        // ── Carpeta Segura ────────────────────────────────────────────────────
-        composable(
-            route = NavRoutes.SecureFolder.route,
-            arguments =
-                listOf(
-                    navArgument("pendingFileUri") {
-                        type = NavType.StringType
-                        nullable = true
-                        defaultValue = null
+            // ── PDF Tools ─────────────────────────────────────────────────────────
+            composable(
+                route = NavRoutes.PdfTools.route,
+                arguments =
+                    listOf(
+                        navArgument("initialTool") {
+                            type = NavType.StringType
+                            nullable = true
+                            defaultValue = null
+                        },
+                        navArgument("initialFileUri") {
+                            type = NavType.StringType
+                            nullable = true
+                            defaultValue = null
+                        },
+                    ),
+            ) { backStackEntry ->
+                PdfToolsScreen(
+                    initialTool = backStackEntry.arguments?.getString("initialTool"),
+                    initialFileUri = backStackEntry.arguments?.getString("initialFileUri"),
+                )
+            }
+
+            settingsComposable(navController, themeManager, languageManager)
+
+            // ── Premium ───────────────────────────────────────────────────────────
+            composable(NavRoutes.Premium.route) {
+                PremiumScreen(onClose = { navController.popBackStack() })
+            }
+
+            scannerComposable(navController)
+            scanResultComposable(navController)
+
+            // ── Utilidades rápidas ────────────────────────────────────────────────
+            composable(NavRoutes.Utilities.route) {
+                UtilitiesMenuScreen(
+                    onBack = { navController.popBackStack() },
+                    onHome = { navController.goHome() },
+                    onHash = { navController.navigate(NavRoutes.UtilityHash.route) { launchSingleTop = true } },
+                    onPassword = { navController.navigate(NavRoutes.UtilityPassword.route) { launchSingleTop = true } },
+                    onCounter = { navController.navigate(NavRoutes.UtilityCounter.route) { launchSingleTop = true } },
+                    onRename = { navController.navigate(NavRoutes.UtilityRename.route) { launchSingleTop = true } },
+                    onImageTool = { tool ->
+                        navController.navigate(imageToolRoute(tool).route) { launchSingleTop = true }
                     },
-                ),
-        ) { backStackEntry ->
-            SecurityScreen(
-                onBack = { navController.popBackStack() },
-                onHome = { navController.goHome() },
-                pendingFileUri = backStackEntry.arguments?.getString("pendingFileUri"),
-                // Hallazgo #53 (revisión general 2026-09-16): navega al Visor
-                // con la copia efímera de vista previa (ruta local en
-                // cacheDir), sin restaurar el archivo de Carpeta Segura.
-                onPreviewFile = { path -> navController.navigate(NavRoutes.Viewer.createRoute(path)) },
-            )
-        }
+                    onImageToText = { navController.navigate(NavRoutes.ImageToText.route) { launchSingleTop = true } },
+                    onSummarize = { navController.navigate(NavRoutes.Summarize.route) { launchSingleTop = true } },
+                    onArchives = { navController.navigate(NavRoutes.Archives.route) { launchSingleTop = true } },
+                    onRotateVideo = { navController.navigate(NavRoutes.RotateVideo.route) { launchSingleTop = true } },
+                    onWebTool = { tool -> navController.navigate(NavRoutes.WebTool.createRoute(tool)) },
+                )
+            }
+            composable(NavRoutes.UtilityHash.route) {
+                HashScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
+            }
+            composable(NavRoutes.UtilityPassword.route) {
+                PasswordScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
+            }
+            composable(NavRoutes.UtilityCounter.route) {
+                WordCounterScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
+            }
+            composable(NavRoutes.UtilityRename.route) {
+                RenameFilesScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
+            }
+            composable(NavRoutes.ImageToText.route) {
+                ImageToTextScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
+            }
+            composable(NavRoutes.Summarize.route) {
+                SummaryScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
+            }
+            composable(NavRoutes.Archives.route) {
+                ArchiveScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
+            }
+            composable(NavRoutes.RotateVideo.route) {
+                VideoRotateScreen(onBack = { navController.popBackStack() }, onHome = { navController.goHome() })
+            }
+            ImageTool.entries.forEach { tool ->
+                composable(imageToolRoute(tool).route) {
+                    ImageToolScreen(
+                        tool,
+                        onBack = { navController.popBackStack() },
+                        onHome = { navController.goHome() },
+                    )
+                }
+            }
 
-        // ── PDF Password ──────────────────────────────────────────────────────
-        composable(NavRoutes.PdfPassword.route) {
-            PdfPasswordScreen(
-                onBack = { navController.popBackStack() },
-                onHome = { navController.goHome() },
-            )
-        }
+            // ── Security Menu ─────────────────────────────────────────────────────
+            composable(NavRoutes.Security.route) {
+                SecurityMenuScreen(
+                    onBack = { navController.popBackStack() },
+                    onHome = { navController.goHome() },
+                    onSecureFolder = { navController.navigate(NavRoutes.SecureFolder.route) },
+                    onPdfPassword = { navController.navigate(NavRoutes.PdfPassword.route) },
+                )
+            }
 
-        // ── Study ─────────────────────────────────────────────────────────────
-        composable(
-            route = NavRoutes.Study.route,
-            arguments =
-                listOf(
-                    navArgument("tab") {
-                        type = NavType.IntType
-                        defaultValue = 0
+            // ── Carpeta Segura ────────────────────────────────────────────────────
+            composable(
+                route = NavRoutes.SecureFolder.route,
+                arguments =
+                    listOf(
+                        navArgument("pendingFileUri") {
+                            type = NavType.StringType
+                            nullable = true
+                            defaultValue = null
+                        },
+                    ),
+            ) { backStackEntry ->
+                SecurityScreen(
+                    onBack = { navController.popBackStack() },
+                    onHome = { navController.goHome() },
+                    pendingFileUri = backStackEntry.arguments?.getString("pendingFileUri"),
+                    // Hallazgo #53 (revisión general 2026-09-16): navega al Visor
+                    // con la copia efímera de vista previa (ruta local en
+                    // cacheDir), sin restaurar el archivo de Carpeta Segura.
+                    onPreviewFile = { path -> navController.navigate(NavRoutes.Viewer.createRoute(path)) },
+                )
+            }
+
+            // ── PDF Password ──────────────────────────────────────────────────────
+            composable(NavRoutes.PdfPassword.route) {
+                PdfPasswordScreen(
+                    onBack = { navController.popBackStack() },
+                    onHome = { navController.goHome() },
+                )
+            }
+
+            // ── Study ─────────────────────────────────────────────────────────────
+            composable(
+                route = NavRoutes.Study.route,
+                arguments =
+                    listOf(
+                        navArgument("tab") {
+                            type = NavType.IntType
+                            defaultValue = 0
+                        },
+                        navArgument("openNoteId") {
+                            type = NavType.StringType
+                            nullable = true
+                            defaultValue = null
+                        },
+                    ),
+            ) { backStackEntry ->
+                StudyScreen(
+                    onBack = { navController.popBackStack() },
+                    initialTab = backStackEntry.arguments?.getInt("tab") ?: 0,
+                    openNoteId = backStackEntry.arguments?.getString("openNoteId"),
+                    onOpenAgenda = { navController.navigate(NavRoutes.Agenda.createRoute()) },
+                    onHome = {
+                        navController.navigate(NavRoutes.Home.route) {
+                            popUpTo(NavRoutes.Home.route) { inclusive = false }
+                            launchSingleTop = true
+                        }
                     },
-                    navArgument("openNoteId") {
-                        type = NavType.StringType
-                        nullable = true
-                        defaultValue = null
-                    },
-                ),
-        ) { backStackEntry ->
-            StudyScreen(
-                onBack = { navController.popBackStack() },
-                initialTab = backStackEntry.arguments?.getInt("tab") ?: 0,
-                openNoteId = backStackEntry.arguments?.getString("openNoteId"),
-                onOpenAgenda = { navController.navigate(NavRoutes.Agenda.createRoute()) },
-                onHome = {
-                    navController.navigate(NavRoutes.Home.route) {
-                        popUpTo(NavRoutes.Home.route) { inclusive = false }
-                        launchSingleTop = true
-                    }
-                },
-            )
-        }
+                )
+            }
 
-        // ── Agenda (HU-65) ────────────────────────────────────────────────────
-        composable(
-            route = NavRoutes.Agenda.route,
-            arguments =
-                listOf(
-                    navArgument("openEventId") {
-                        type = NavType.StringType
-                        nullable = true
-                        defaultValue = null
+            // ── Agenda (HU-65) ────────────────────────────────────────────────────
+            composable(
+                route = NavRoutes.Agenda.route,
+                arguments =
+                    listOf(
+                        navArgument("openEventId") {
+                            type = NavType.StringType
+                            nullable = true
+                            defaultValue = null
+                        },
+                    ),
+            ) { backStackEntry ->
+                AgendaScreen(
+                    onBack = { navController.popBackStack() },
+                    openEventId = backStackEntry.arguments?.getString("openEventId"),
+                    onHome = {
+                        navController.navigate(NavRoutes.Home.route) {
+                            popUpTo(NavRoutes.Home.route) { inclusive = false }
+                            launchSingleTop = true
+                        }
                     },
-                ),
-        ) { backStackEntry ->
-            AgendaScreen(
-                onBack = { navController.popBackStack() },
-                openEventId = backStackEntry.arguments?.getString("openEventId"),
-                onHome = {
-                    navController.navigate(NavRoutes.Home.route) {
-                        popUpTo(NavRoutes.Home.route) { inclusive = false }
-                        launchSingleTop = true
-                    }
-                },
-            )
-        }
+                )
+            }
 
-        // ── QR Reader ─────────────────────────────────────────────────────────
-        composable(NavRoutes.QrReader.route) {
-            QrReaderScreen(
-                onBack = { navController.popBackStack() },
-                onHome = { navController.goHome() },
-                onHistoryClick = { navController.navigate(NavRoutes.QrHistory.route) },
-            )
-        }
+            // ── QR Reader ─────────────────────────────────────────────────────────
+            composable(NavRoutes.QrReader.route) {
+                QrReaderScreen(
+                    onBack = { navController.popBackStack() },
+                    onHome = { navController.goHome() },
+                    onHistoryClick = { navController.navigate(NavRoutes.QrHistory.route) },
+                )
+            }
 
-        // ── QR Creator ────────────────────────────────────────────────────────
-        composable(
-            route = NavRoutes.QrCreator.route,
-            arguments =
-                listOf(
-                    navArgument("initialFileUri") {
-                        type = NavType.StringType
-                        nullable = true
-                        defaultValue = null
-                    },
-                    navArgument("initialFileType") {
-                        type = NavType.StringType
-                        nullable = true
-                        defaultValue = null
-                    },
-                    navArgument("initialFileName") {
-                        type = NavType.StringType
-                        nullable = true
-                        defaultValue = null
-                    },
-                ),
-        ) { backStackEntry ->
-            QrCreatorScreen(
-                onBack = { navController.popBackStack() },
-                onHome = { navController.goHome() },
-                initialFileUri = backStackEntry.arguments?.getString("initialFileUri"),
-                initialFileType = backStackEntry.arguments?.getString("initialFileType"),
-                initialFileName = backStackEntry.arguments?.getString("initialFileName"),
-                onHistoryClick = { navController.navigate(NavRoutes.QrHistory.route) },
-            )
-        }
+            // ── QR Creator ────────────────────────────────────────────────────────
+            composable(
+                route = NavRoutes.QrCreator.route,
+                arguments =
+                    listOf(
+                        navArgument("initialFileUri") {
+                            type = NavType.StringType
+                            nullable = true
+                            defaultValue = null
+                        },
+                        navArgument("initialFileType") {
+                            type = NavType.StringType
+                            nullable = true
+                            defaultValue = null
+                        },
+                        navArgument("initialFileName") {
+                            type = NavType.StringType
+                            nullable = true
+                            defaultValue = null
+                        },
+                        navArgument("initialText") {
+                            type = NavType.StringType
+                            nullable = true
+                            defaultValue = null
+                        },
+                    ),
+            ) { backStackEntry ->
+                QrCreatorScreen(
+                    onBack = { navController.popBackStack() },
+                    onHome = { navController.goHome() },
+                    initialFileUri = backStackEntry.arguments?.getString("initialFileUri"),
+                    initialFileType = backStackEntry.arguments?.getString("initialFileType"),
+                    initialFileName = backStackEntry.arguments?.getString("initialFileName"),
+                    initialText = backStackEntry.arguments?.getString("initialText"),
+                    onHistoryClick = { navController.navigate(NavRoutes.QrHistory.route) },
+                )
+            }
 
-        // ── Historial de QR (HU-44) ──────────────────────────────────────────
-        composable(NavRoutes.QrHistory.route) {
-            QrHistoryScreen(
-                onBack = { navController.popBackStack() },
-                onHome = { navController.goHome() },
-            )
-        }
+            // ── Historial de QR (HU-44) ──────────────────────────────────────────
+            composable(NavRoutes.QrHistory.route) {
+                QrHistoryScreen(
+                    onBack = { navController.popBackStack() },
+                    onHome = { navController.goHome() },
+                )
+            }
 
-        // ── Papelera (RF-VIS-07) ──────────────────────────────────────────────
-        composable(NavRoutes.Trash.route) {
-            TrashScreen(
-                onBack = { navController.popBackStack() },
-                onHome = { navController.goHome() },
-            )
+            // ── Papelera (RF-VIS-07) ──────────────────────────────────────────────
+            composable(NavRoutes.Trash.route) {
+                TrashScreen(
+                    onBack = { navController.popBackStack() },
+                    onHome = { navController.goHome() },
+                )
+            }
         }
     }
 }

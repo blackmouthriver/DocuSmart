@@ -36,6 +36,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.docsmart.R
+import com.docsmart.core.ui.components.CreateQrButton
 import com.docsmart.core.ui.theme.ErrorRed
 import com.docsmart.core.ui.theme.SuccessGreen
 import com.docsmart.core.ui.theme.WarningAmber
@@ -112,6 +113,7 @@ fun PasswordScreen(
                     Text(text = stringResource(R.string.pw_generate), modifier = Modifier.padding(start = 8.dp))
                 }
             }
+            CreateQrButton(text = password)
         }
 
         if (phrase) {

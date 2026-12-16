@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.docsmart.R
+import com.docsmart.core.ui.components.CreateQrButton
 import com.docsmart.core.ui.theme.ErrorRed
 import com.docsmart.core.ui.theme.SuccessGreen
 import com.docsmart.core.util.DownloadsSaver
@@ -135,6 +136,7 @@ private fun HashResultCard(result: HashResult) {
             Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
             Text(text = stringResource(R.string.util_copy), modifier = Modifier.padding(start = 8.dp))
         }
+        CreateQrButton(text = result.hash)
     }
 }
 

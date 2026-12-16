@@ -5,6 +5,7 @@ import android.net.Uri
 import android.webkit.MimeTypeMap
 import androidx.documentfile.provider.DocumentFile
 import com.docsmart.core.util.DownloadsSaver
+import com.docsmart.core.util.ShareableCopies
 import com.docsmart.features.archives.domain.ArchiveFormatException
 import com.docsmart.features.archives.domain.ArchivePaths
 import com.docsmart.features.archives.domain.ArchiveProtectedException
@@ -67,6 +68,7 @@ class ArchiveService
             sources: List<Pair<String, Uri>>,
             zipName: String,
             level: ZipLevel,
+            keepCopyIn: File? = null,
         ): Boolean =
             withContext(Dispatchers.IO) {
                 val zip = File(context.cacheDir, "zip_${System.currentTimeMillis()}.zip")
@@ -74,7 +76,9 @@ class ArchiveService
                     val resolver = context.contentResolver
                     val zipSources = sources.map { (name, uri) -> ZipSource(name) { resolver.openInputStream(uri) } }
                     zip.outputStream().buffered().use { ZipBuilder.write(it, zipSources, level) }
-                    DownloadsSaver.saveFile(context, zip, "application/zip", zipName)
+                    val saved = DownloadsSaver.saveFile(context, zip, "application/zip", zipName)
+                    if (saved) ShareableCopies.copyInto(keepCopyIn, zip, zipName)
+                    saved
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: IOException) {

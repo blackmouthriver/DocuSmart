@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="result_save_to_location">Desa a Drive, Dropbox o en una altra carpeta</string>
+    <string name="result_saved_to_location">Desat</string>
+    <string name="result_save_to_location_error">No s\'ha pogut desar aquí</string>
+    <string name="qr_from_result">Crea un codi QR</string>
+</resources>

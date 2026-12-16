@@ -38,6 +38,8 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.docsmart.R
+import com.docsmart.core.ui.components.ResultShareSaveButtons
+import com.docsmart.core.util.ResultItem
 import com.docsmart.features.imagetools.domain.AdjustOptions
 import com.docsmart.features.imagetools.domain.ImageMath
 import com.docsmart.features.imagetools.domain.Orientation
@@ -246,6 +248,11 @@ private fun ResultsList(state: ImageToolUiState) {
             if (row.errorRes == null) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.error
         Text(text = detail, style = MaterialTheme.typography.bodySmall, color = color)
     }
+    val items =
+        state.results.mapNotNull { row ->
+            row.file?.takeIf { it.exists() }?.let { ResultItem.fromFile(context, it, row.name) }
+        }
+    ResultShareSaveButtons(items = items)
 }
 
 private fun sizeText(

@@ -49,6 +49,20 @@
       "ja": "デジタル証明書で署名",
       "ko": "디지털 인증서로 서명",
       "zh": "使用数字证书签名"
+    },
+    "editar-pdf": {
+      "es": "Editor visual de PDF",
+      "en": "Visual PDF editor",
+      "pt": "Editor visual de PDF",
+      "fr": "Éditeur visuel de PDF",
+      "it": "Editor visivo di PDF",
+      "de": "Visueller PDF-Editor",
+      "ca": "Editor visual de PDF",
+      "eu": "PDF editore bisuala",
+      "ru": "Визуальный редактор PDF",
+      "ja": "PDFビジュアルエディター",
+      "ko": "PDF 비주얼 편집기",
+      "zh": "PDF 可视化编辑器"
     }
   },
   "tools": {
@@ -415,6 +429,20 @@
       "ja": "sign-pdf",
       "ko": "sign-pdf",
       "zh": "sign-pdf"
+    },
+    "editar-pdf": {
+      "es": "editar-pdf",
+      "en": "edit-pdf",
+      "pt": "editar-pdf",
+      "fr": "modifier-pdf",
+      "it": "modificare-pdf",
+      "de": "pdf-bearbeiten",
+      "ca": "editar-pdf",
+      "eu": "pdfa-editatu",
+      "ru": "edit-pdf",
+      "ja": "edit-pdf",
+      "ko": "edit-pdf",
+      "zh": "edit-pdf"
     }
   }
 }

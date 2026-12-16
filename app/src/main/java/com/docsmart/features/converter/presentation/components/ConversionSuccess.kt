@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.docsmart.R
+import com.docsmart.core.ui.components.ResultShareSaveButtons
 import com.docsmart.core.ui.theme.ColorExcel
 import com.docsmart.core.ui.theme.ColorImage
 import com.docsmart.core.ui.theme.ColorOcr
@@ -35,6 +36,7 @@ import com.docsmart.core.ui.theme.ColorText
 import com.docsmart.core.ui.theme.ColorWord
 import com.docsmart.core.ui.theme.accentBorder
 import com.docsmart.core.ui.theme.accentShadow
+import com.docsmart.core.util.ResultItem
 import com.docsmart.features.converter.domain.model.ConversionResult
 import timber.log.Timber
 import java.io.File
@@ -313,6 +315,11 @@ private fun ConversionSuccessButtons(
                 style = MaterialTheme.typography.labelLarge,
             )
         }
+
+        ResultShareSaveButtons(
+            items = filesToShare(result).filter { it.exists() }.map { ResultItem.fromFile(context, it) },
+            showShare = false,
+        )
 
         TextButton(
             onClick = onConvertAnother,
