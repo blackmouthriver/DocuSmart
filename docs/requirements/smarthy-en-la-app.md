@@ -1,10 +1,11 @@
 # Smarthy en la app (opción B)
 
-**Fecha:** 2026-12-16 · **Rama:** `claude/app-paridad` · **Decisión del propietario:** botón flotante en toda la app que abre el asistente de la web, sin conexión.
+**Fecha:** 2026-12-16 (actualizado 2026-12-17) · **Rama:** `claude/app-paridad` · **Decisión del propietario:** botón flotante en toda la app que abre el asistente de la web, sin conexión.
 
 ## Qué ve la persona
 
 - Un botón redondo con la mascota de Smarthy, abajo a la derecha (encima de la barra inferior). Se puede **arrastrar** para que no tape nada; la posición se mantiene al cambiar de pantalla.
+- **Está animado:** entra con un pequeño rebote, flota sobre una sombra suave, saluda al aparecer y guiña un ojo cada 6–11 s. A los 3,5 s de verse sale la burbuja «¿Necesitas ayuda? Soy Smarthy, pregúntame.» (se va sola a los 8 s; tocarla abre el panel, la X la cierra). Si la persona apagó las animaciones del sistema, Smarthy se ve quieto y sin parpadeos.
 - Al tocarlo se abre el panel del asistente a pantalla completa (el mismo de la web: preguntas sugeridas, respuestas de la base de DocuSmart, «¿Te sirvió?»). Se cierra con la X o con «Atrás».
 - Si Smarthy propone una herramienta («Abrir Comprimir PDF»), **se abre la pantalla de la app** (nativa o embebida), no la web.
 - «Enviar mi pregunta» abre el correo del teléfono.
@@ -17,6 +18,7 @@
 | Pieza | Dónde |
 |---|---|
 | Botón y panel | `features/webhost/presentation/SmarthyAssistant.kt` (`SmarthyAssistantLayer`), colocado en `MainActivity` dentro del `Box` del Scaffold |
+| Mascota y burbuja | `SmarthyMascot.kt` (rebote, flotación, saludo y guiño; imágenes del paquete de la web en `SmarthyPose.kt`; `rememberMascotPoses()` devuelve `null` mientras cargan, para no mostrar el ícono de respaldo un instante) y `SmarthyTeaser.kt` (burbuja: `TEASER_DELAY_MS` 3,5 s, `TEASER_VISIBLE_MS` 8 s) |
 | Paquete sin conexión | `app/webhost-tools.json`: motor `asistente-smarthy` (carpetas `assistant/` y `smarthy/` del `dist`: base de conocimiento y modelo por idioma, mascota) y mapa `hubs` (página «Todas las herramientas» de cada idioma, que aloja el panel). `syncWebAssets` los copia; ~7,6 MB sin comprimir |
 | Página anfitriona | La página «Todas las herramientas» del idioma (`WebToolRoutes.hubPath`): trae el botón flotante de la web y el panel, sin contexto de herramienta. En una herramienta embebida se usa la página de esa herramienta |
 | Script de la página | `WebHostScripts.SMARTHY_HOST`: oculta todo salvo el panel, pulsa el botón de la propia página, avisa a la app cuando el panel ya se ve y cuando se cierra |

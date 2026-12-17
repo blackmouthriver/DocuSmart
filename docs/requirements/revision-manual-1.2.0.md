@@ -1,6 +1,6 @@
 # Guía para la revisión manual general — DocuSmart 1.2.0 (código 13)
 
-**Fecha:** 2026-12-16 · **Rama:** `claude/app-paridad` (último commit `322e04b`) · **Estado:** nada publicado; el AAB **no** se genera hasta que termines esta revisión.
+**Fecha:** 2026-12-17 · **Rama:** `claude/app-paridad` (sobre el commit `cf5369c`) · **Estado:** nada publicado; el AAB **no** se genera hasta que termines esta revisión.
 
 Cómo usarla: marca cada casilla al revisar. Lo que falle, anótalo con la pantalla y el idioma y se corrige antes del AAB. Resumen de cierre y políticas: [release-1.2.0-resumen.md](release-1.2.0-resumen.md). Revisión de interfaz: [revision-interfaz-2026-12-16.md](revision-interfaz-2026-12-16.md). Smarthy: [smarthy-en-la-app.md](smarthy-en-la-app.md).
 
@@ -44,6 +44,31 @@ Word, Excel y PowerPoint a PDF, PDF a Word, 7-Zip/RAR, audio y video, audio a te
 - [ ] Audio a texto / separar voces: la primera vez descarga el modelo (necesita red); después funciona sin conexión.
 - [ ] Probar al menos: Word→PDF, PDF→Word, comprimir video, editor visual de PDF, firmar con certificado.
 
+### 1.4 Inicio por categorías, barra inferior y anuncios (nuevo)
+
+- [ ] **Inicio:** «Todas las herramientas» muestra **12 botones de categoría** (3 por fila, mismo estilo que los accesos rápidos); los accesos rápidos siguen debajo. El acceso rápido a la carpeta segura se llama ahora **«Carpeta Segura»** (antes decía «Seguridad», igual que la categoría).
+- [ ] Tocar una categoría (Organizar PDF, Editar y firmar, Crear documentos, Seguridad, Optimizar y archivar, Convertir, Escanear y OCR, Imagen, Audio y video, Estudio…) abre una pantalla con los botones de sus herramientas; «Volver» e «Inicio» funcionan.
+- [ ] **Barra inferior** visible en las categorías y en **todas** las herramientas (nativas y web, Utilidades, Imagen, Archivos, QR, Papelera, Contraseña PDF). Sigue oculta en el arranque, la bienvenida, el Escáner, el lector de QR, el Visor, Premium y la Carpeta Segura.
+- [ ] **Banner de anuncio** (si no eres Premium) en las categorías y en todas las herramientas; ahora también en **Contraseña PDF**, **Papelera** y **Carpeta Segura**. En estas dos últimas solo aparece cuando hay archivos (no se muestran anuncios en pantallas vacías, por la política de AdMob). Hoy reutilizan unidades existentes.
+- [ ] **Smarthy** saluda con la burbuja «¿Necesitas ayuda? Soy Smarthy, pregúntame.» (a los 3,5 s, se va a los 8 s), entra con rebote, flota, saluda y guiña. Con las animaciones del sistema apagadas se ve quieto (no es un fallo).
+
+### 1.5 «Antes / Después» y miniaturas, como en la web (nuevo)
+
+Al elegir un archivo se ve su vista previa («Antes»); al terminar se ven **Antes y Después lado a lado**, con una sola navegación de páginas («‹ Página 2 de 5 ›») que mueve ambos. Con varios archivos, miniaturas («N archivos · tamaño»).
+
+- [ ] **PDF** (Dividir, Comprimir, Numerar, Marca de agua, Editar texto, Rellenar formulario, OCR, Extraer imágenes): vista previa al elegir; Antes/Después al terminar.
+- [ ] **Unir PDFs:** lista con miniatura de la primera página, **nombre real** (nunca `msf:123`) y tamaño; resultado con las miniaturas de los archivos en «Antes» y el PDF unido en «Después».
+- [ ] **Comparar PDF:** los dos documentos como miniaturas en «Antes» y el informe en «Después».
+- [ ] **Rotar, Recortar, Tachar, Firmar, Reordenar:** ya dibujan las páginas para trabajar; al terminar muestran Antes/Después.
+- [ ] **Contraseña PDF:** miniatura en la tarjeta del archivo; al proteger, «Antes» muestra la página y «Después» un **candado** («Protegido con contraseña»); al quitar la contraseña es al revés. Un PDF cifrado no se puede dibujar sin la clave.
+- [ ] **Convertidor:** vista previa de lo elegido y Antes/Después; también en lotes (todos los archivos en «Antes» y todas las salidas en «Después»).
+- [ ] **Imagen** (comprimir, redimensionar, quitar fondo, foto tamaño documento; girar y ajustar ya tienen su vista en vivo y muestran Antes/Después al terminar): «Antes» con el tamaño y «Después» con el nuevo.
+- [ ] **Imagen a texto, Resumir PDF:** vista de lo elegido junto al texto. **Archivos comprimidos** y **Girar video:** miniaturas y un fotograma del video.
+- [ ] **Hash y Renombrar:** miniatura (o la extensión) junto a cada archivo; en Renombrar, junto al nombre de antes y el de después.
+- [ ] **Papelera:** miniatura real de las imágenes y PDF (los demás tipos conservan su etiqueta de color).
+- [ ] La Carpeta Segura **no** muestra miniaturas a propósito: sus archivos están cifrados.
+- [ ] Las 25 herramientas con la web embebida muestran su propia vista previa (es la de la web; no se toca desde la app).
+
 ## 2. Lo que se hizo antes en este paquete (revisar de nuevo en el teléfono)
 
 - [ ] **Paridad:** abrir enlaces `docusmart.online/<herramienta>` (desde el navegador del teléfono) abre la herramienta correcta en la app.
@@ -73,8 +98,9 @@ Word, Excel y PowerPoint a PDF, PDF a Word, 7-Zip/RAR, audio y video, audio a te
 |---|---|
 | Contexto de Smarthy en herramientas nativas | Abre el panel general; el contexto por herramienta lo habilita la web (`?contexto=<slug>`). Dentro de las 25 web sí lo tiene |
 | Título repetido en las herramientas web | La tarjeta web repite el título que ya dice el banner; lo resuelve el «modo app» de la web |
-| Sin anuncio superior | Contraseña PDF (menú), Seguridad y Papelera no tienen banner (por revisar con la política de anuncios) |
-| Anuncio real y letra «Muy grande» | Pendientes de ver en el teléfono: precisamente lo de esta revisión |
+| Anuncios nuevos sin unidad propia | Contraseña PDF, Papelera y Carpeta Segura reutilizan unidades existentes (`BANNER_SECURITY_ID`, `BANNER_TOOLS_ID`); si quieres métricas separadas, crear 2 unidades en AdMob |
+| Anuncio real y letra «Muy grande» | Pendientes de ver en el teléfono: precisamente lo de esta revisión. En el Edge 30 Neo no se vieron banners porque la instalación de prueba sigue en los 3 días de Premium |
+| Trial que se renueva al reinstalar | Hoy usa `firstInstallTime`; reinstalar da otros 3 días. Opciones analizadas (Play Integrity + servidor, Block Store, AppSetId) en el backlog; no se hace antes de esta revisión |
 | Moto E22 (poca RAM) | Prueba aplazada por ti: no se sabe aún cómo se comportan la IA y la web embebida con poca memoria |
 | Visor en las pruebas automáticas | Cae de vez en cuando por errores internos de Compose y pasa al repetir (ya pasaba antes) |
 | Peso del AAB | Medido el 2026-12-14: +14,1 MB (de unos 59 MB); Smarthy suma unos 7,6 MB sin comprimir. Se vuelve a medir al generar el AAB |
@@ -85,8 +111,8 @@ Word, Excel y PowerPoint a PDF, PDF a Word, 7-Zip/RAR, audio y video, audio a te
 | Prueba | Resultado |
 |---|---|
 | ktlint, detekt, lint | Sin errores |
-| Unitarias | 1.852, 0 fallos |
-| Instrumentadas (Edge 30 Neo, Android 14) | 814 de 814 antes de los cambios de interfaz; después de la unificación 716 sin el visor (1 prueba del Convertidor adaptada y repetida: 15 de 15); después de Smarthy, web embebida + núcleo: 121 de 121. **No se repitió la suite completa ni el visor tras los últimos cambios**; se repite antes del AAB |
+| Unitarias | 1.874, 0 fallos |
+| Instrumentadas (Edge 30 Neo, Android 14) | Suite completa del 2026-12-17 con todo lo de esta etapa: la primera pasada (421) se cortó por un error interno de Compose (`SlotWriter`, ya conocido) en `PdfToolsPreviewComponentsTest`; las clases pendientes se repitieron aparte: 426 de 426, incluida esa clase. En una pasada anterior completa (824) fallaron 3 pruebas desactualizadas por los cambios de inicio, barra inferior y Unir; se corrigieron y pasan. **El visor se vuelve a ejecutar antes del AAB** |
 
 ## 6. Después de tu revisión
 

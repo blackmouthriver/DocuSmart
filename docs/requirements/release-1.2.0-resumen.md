@@ -1,6 +1,6 @@
 # Release 1.2.0 (versionCode 13) — resumen y lista de cierre
 
-**Para tu revisión manual usa la guía [revision-manual-1.2.0.md](revision-manual-1.2.0.md).** Documento del paquete 9 del [plan de actualización](plan-actualizacion-app.md). Rama `claude/app-paridad` (44 commits sobre `main`, que sigue en 1.1.6 código 12). Fecha de preparación: 2026-12-16. **Nada de esto está publicado**: falta la **revisión manual general del propietario**: hasta entonces **no se genera el AAB** ni se fusiona a `main`.
+**Para tu revisión manual usa la guía [revision-manual-1.2.0.md](revision-manual-1.2.0.md).** Documento del paquete 9 del [plan de actualización](plan-actualizacion-app.md). Rama `claude/app-paridad` (44 commits sobre `main`, que sigue en 1.1.6 código 12). Fecha de preparación: 2026-12-16 (actualizado 2026-12-17). **Nada de esto está publicado**: falta la **revisión manual general del propietario**: hasta entonces **no se genera el AAB** ni se fusiona a `main`.
 
 ## 1. Qué cambia para el usuario
 
@@ -18,7 +18,9 @@
 | Escáner | Importar una foto desde la galería (mismas esquinas y recorte de fondo del escáner de Google); la miniatura muestra la hoja completa |
 | Interfaz | Sello «Tu archivo no sale de tu dispositivo»; banner azul y anuncio superior (ocultos a Premium) también en las herramientas con la web embebida; los interruptores se activan tocando toda la fila |
 | Interfaz unificada | Toda herramienta abierta lleva banner compacto con «Volver / Inicio» y un mismo botón de elegir archivo; los menús siguen con el banner grande (`revision-interfaz-2026-12-16.md`) |
-| Smarthy | Asistente de la web en toda la app: botón flotante arrastrable y panel sin conexión; las herramientas que propone se abren como pantallas de la app (`smarthy-en-la-app.md`) |
+| Smarthy | Asistente de la web en toda la app: botón flotante arrastrable animado (burbuja de presentación, flotación y guiños; quieto si el sistema apaga las animaciones), se puede apagar en Ajustes, y panel sin conexión; las herramientas que propone se abren como pantallas de la app (`smarthy-en-la-app.md`) |
+| Inicio y navegación | «Todas las herramientas» en Inicio son 12 botones de categoría (como en la web) que abren sus herramientas; la barra inferior se ve en categorías y en todas las herramientas; banner de anuncio también en Contraseña PDF, Papelera y Carpeta Segura (solo con archivos) |
+| Antes / Después y miniaturas | Como en la web: vista previa del archivo elegido y «Antes / Después» lado a lado con navegación de páginas en herramientas PDF, Convertidor (también lotes), Imagen, Imagen a texto, Resumir, Archivos y Girar video; miniaturas y nombres reales en Unir, Comparar, Hash, Renombrar y Papelera; candado en Contraseña PDF |
 | Calificación | Aviso para calificar y comentar en Google Play tras usar una herramienta: a partir del 2.º uso, hasta 3 veces, con 7 días y 3 usos entre avisos; «Ya la califiqué» lo apaga |
 | Manifiesto | `screen.portrait` pasa a opcional (aviso de Play Console de la 1.1.6) |
 
@@ -26,10 +28,10 @@
 
 | Prueba | Resultado |
 |---|---|
-| Unitarias | 1.852, 0 fallos |
+| Unitarias | 1.874, 0 fallos |
 | ktlint, detekt, lint | Sin errores |
 | Instrumentadas | 814 de 814 (2026-12-16, con las 4 nuevas de `PickedUrisTest`). Hallazgo: el visor (`ViewerDocumentTypesTest`, `ViewerUseCasesTest`) cae de vez en cuando por errores internos de Compose (`SlotTable`, `performMeasureAndLayout`), 1 de cada 3 pasadas también con el código de antes; pasa al repetir |
-| Instrumentadas tras la unificación de interfaz y Smarthy | 716 sin el visor (1 prueba del Convertidor adaptada, 15 de 15 al repetir) y 121 de 121 en web embebida + núcleo con las 3 nuevas de Smarthy. **Falta repetir la suite completa y el visor antes del AAB** |
+| Instrumentadas tras inicio por categorías, barra inferior, Antes/Después y miniaturas (2026-12-17) | Suite completa en dos tandas: la primera (421) se cortó por el error interno de Compose ya conocido (`SlotWriter`) y las clases pendientes se repitieron aparte: 426 de 426. Se verificó en el teléfono: Unir PDFs (miniaturas y nombres reales), Contraseña PDF (candado), Comparar, Hash y Renombrar. **El visor se repite antes del AAB** |
 | Moto E22 (poca RAM) | **Aplazada por el propietario**: sin probar la memoria de las herramientas de IA ni de la web embebida en ese teléfono |
 | Peso del AAB | Medido el 2026-12-14 con la web embebida: +14,1 MB (de unos 59 MB). **Se vuelve a medir cuando se genere el AAB, tras tu revisión manual** |
 
@@ -51,7 +53,8 @@ Comparado con 1.1.6, lo nuevo **no recolecta datos del usuario** ni pide permiso
 2. Cuando termines tu revisión manual, pídeme el AAB. Después etiquetar `v1.2.0` (el workflow `release.yml` construye el AAB firmado) o generarlo con `bundleRelease` en esta máquina (usa `keystore.properties`).
 3. Subir el AAB a la prueba cerrada, actualizar «Seguridad de los datos» y la política de privacidad, y luego despliegue gradual.
 4. **Al publicar,** avisar a la sesión de la web para que marque `si` en `toolParity.json` las herramientas de `PENDING_IN_WEB` y recopie el archivo; después quitarlas de la lista en `ToolParityContractTest`.
-5. Crear en AdMob las unidades por pantalla si se quieren métricas separadas del banner de herramientas (hoy se reutiliza `BANNER_TOOLS_ID`).
+5. Crear en AdMob las unidades por pantalla si se quieren métricas separadas del banner de herramientas (hoy se reutilizan `BANNER_TOOLS_ID` y `BANNER_SECURITY_ID`, también en Papelera y Carpeta Segura).
+6. **Backlog (no antes de publicar):** evitar que reinstalar la app renueve los 3 días de Premium (opciones y límites en la guía de revisión, sección 4).
 
 ## 5. Novedades para Play Console (borrador, español, ≤ 500 caracteres)
 
