@@ -75,6 +75,11 @@ sealed class NavRoutes(
         }
     }
 
+    /** Botones de una categoria de herramientas (Organizar PDF, Imagen, QR...), como en la web. */
+    data object ToolCategory : NavRoutes("category/{id}") {
+        fun createRoute(id: String): String = "category/$id"
+    }
+
     data object Settings : NavRoutes("settings")
 
     // Utilidades rápidas (paquete 3 del plan de actualización): menú y una pantalla por herramienta.

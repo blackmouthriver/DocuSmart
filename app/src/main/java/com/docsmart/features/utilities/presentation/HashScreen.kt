@@ -1,11 +1,13 @@
 package com.docsmart.features.utilities.presentation
 
+import android.net.Uri
 import android.text.format.Formatter
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -39,6 +41,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.docsmart.R
 import com.docsmart.core.ui.components.CreateQrButton
+import com.docsmart.core.ui.components.preview.FileThumb
 import com.docsmart.core.ui.theme.ErrorRed
 import com.docsmart.core.ui.theme.SuccessGreen
 import com.docsmart.core.util.DownloadsSaver
@@ -111,7 +114,10 @@ fun HashScreen(
             )
         }
         if (state.results.isNotEmpty()) {
-            state.results.forEach { result -> HashResultCard(result) }
+            state.results.forEach { result ->
+                val uri = state.files.firstOrNull { it.name == result.name && it.size == result.size }?.uri
+                HashResultCard(result, uri)
+            }
             ChecksumActions(state.results, state.algorithm)
             CompareCard(state.expected, state.results, state.algorithm, viewModel::setExpected)
             TextButton(onClick = viewModel::clear) { Text(stringResource(R.string.util_clear)) }
@@ -120,16 +126,24 @@ fun HashScreen(
 }
 
 @Composable
-private fun HashResultCard(result: HashResult) {
+private fun HashResultCard(
+    result: HashResult,
+    uri: Uri?,
+) {
     val context = LocalContext.current
     UtilityCard {
-        Text(text = result.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
-        if (result.size >= 0) {
-            Text(
-                text = Formatter.formatShortFileSize(context, result.size),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (uri != null) FileThumb(uri = uri, modifier = Modifier.size(width = 44.dp, height = 58.dp))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = result.name, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+                if (result.size >= 0) {
+                    Text(
+                        text = Formatter.formatShortFileSize(context, result.size),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
         }
         Text(text = result.hash, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodyMedium)
         OutlinedButton(onClick = { copyText(context, result.hash) }) {

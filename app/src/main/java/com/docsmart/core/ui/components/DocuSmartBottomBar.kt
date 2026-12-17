@@ -89,8 +89,9 @@ private val bottomNavItems =
         BottomNavItem(R.string.nav_settings, NavRoutes.Settings.route, Icons.Rounded.Settings),
     )
 
-// ── Solo mostrar en rutas principales ────────────────
-private val routesWithBottomBar =
+// ── Rutas donde se muestra ───────────────────────────
+// Las cinco pestañas principales.
+private val tabRoutes =
     setOf(
         NavRoutes.Home.route,
         NavRoutes.Library.route,
@@ -98,6 +99,38 @@ private val routesWithBottomBar =
         NavRoutes.PdfTools.route,
         NavRoutes.Settings.route,
     )
+
+// Pantallas de herramientas y de categorías (a las que se llega desde las categorías de Inicio): también llevan
+// la barra, para poder cambiar de sección sin volver atrás. Quedan sin ella las que usan la cámara o toda la
+// pantalla (escáner, lector de QR, visor), la Carpeta segura con PIN y el arranque.
+private val toolRoutes =
+    setOf(
+        NavRoutes.ToolCategory.route,
+        NavRoutes.Utilities.route,
+        NavRoutes.UtilityHash.route,
+        NavRoutes.UtilityPassword.route,
+        NavRoutes.UtilityCounter.route,
+        NavRoutes.UtilityRename.route,
+        NavRoutes.ImageCompress.route,
+        NavRoutes.ImageResize.route,
+        NavRoutes.ImageRotate.route,
+        NavRoutes.ImageAdjust.route,
+        NavRoutes.ImageRemoveBg.route,
+        NavRoutes.ImageIdPhoto.route,
+        NavRoutes.ImageToText.route,
+        NavRoutes.Summarize.route,
+        NavRoutes.Archives.route,
+        NavRoutes.RotateVideo.route,
+        NavRoutes.WebTool.route,
+        NavRoutes.PdfPassword.route,
+        NavRoutes.Security.route,
+        NavRoutes.QrCreator.route,
+        NavRoutes.QrHistory.route,
+        NavRoutes.Trash.route,
+    )
+
+/** Si la barra inferior se muestra en la ruta dada. */
+internal fun showsBottomBar(route: String?): Boolean = route != null && (route in tabRoutes || route in toolRoutes)
 
 // Medidas del bar con elevación móvil: el destino seleccionado sobresale
 // apenas del bar con un spring suave (feedback 2026-09-05: el diseño
@@ -130,7 +163,7 @@ fun DocuSmartBottomBar(
     currentRoute: String?,
     onNavigate: (String) -> Unit,
 ) {
-    if (currentRoute == null || currentRoute !in routesWithBottomBar) return
+    if (!showsBottomBar(currentRoute)) return
 
     val barShape =
         RoundedCornerShape(

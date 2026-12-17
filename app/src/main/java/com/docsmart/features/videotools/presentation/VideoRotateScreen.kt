@@ -1,5 +1,6 @@
 package com.docsmart.features.videotools.presentation
 
+import android.net.Uri
 import android.text.format.Formatter
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -35,6 +36,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.docsmart.R
 import com.docsmart.core.ui.components.ResultShareSaveButtons
+import com.docsmart.core.ui.components.preview.BeforeAfterPreview
 import com.docsmart.core.util.ResultItem
 import com.docsmart.features.utilities.presentation.SectionTitle
 import com.docsmart.features.utilities.presentation.UtilityCard
@@ -90,6 +92,13 @@ fun VideoRotateScreen(
             )
         }
         val video = state.video ?: return@UtilityScaffold
+        UtilityCard {
+            // El video elegido y, al terminar, el resultado: un cuadro de cada uno, como en la web.
+            BeforeAfterPreview(
+                before = video.uri,
+                after = state.shareFile?.takeIf { it.exists() }?.let { Uri.fromFile(it) },
+            )
+        }
         UtilityCard {
             val size = if (video.size >= 0) " · " + Formatter.formatShortFileSize(context, video.size) else ""
             Text(text = video.name + size, fontWeight = FontWeight.SemiBold)

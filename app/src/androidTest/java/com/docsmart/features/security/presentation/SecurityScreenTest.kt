@@ -133,7 +133,7 @@ class SecurityScreenTest {
                 LocalActivityResultRegistryOwner provides composeRule.activity,
                 LocalOnBackPressedDispatcherOwner provides composeRule.activity,
             ) {
-                SecurityScreen(viewModel = viewModel)
+                SecurityScreen(viewModel = viewModel, showAd = false)
             }
         }
         composeRule.waitForIdle()
@@ -192,7 +192,7 @@ class SecurityScreenTest {
                 LocalActivityResultRegistryOwner provides composeRule.activity,
                 LocalOnBackPressedDispatcherOwner provides composeRule.activity,
             ) {
-                SecurityScreen(viewModel = viewModel)
+                SecurityScreen(viewModel = viewModel, showAd = false)
             }
         }
         composeRule.waitForIdle()

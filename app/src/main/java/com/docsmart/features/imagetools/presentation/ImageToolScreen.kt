@@ -1,5 +1,6 @@
 package com.docsmart.features.imagetools.presentation
 
+import android.net.Uri
 import android.text.format.Formatter
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -39,6 +40,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.docsmart.R
 import com.docsmart.core.ui.components.ResultShareSaveButtons
+import com.docsmart.core.ui.components.preview.BeforeAfterPreview
 import com.docsmart.core.util.ResultItem
 import com.docsmart.features.imagetools.domain.AdjustOptions
 import com.docsmart.features.imagetools.domain.ImageMath
@@ -88,9 +90,33 @@ fun ImageToolScreen(
     ) {
         PickCard(state, onPick = { picker.launch(arrayOf("image/*")) })
         if (state.files.isNotEmpty()) {
+            SourceAndResultPreview(tool, state)
             ToolOptions(tool, state, viewModel)
             RunCard(tool, state, viewModel)
         }
+    }
+}
+
+/**
+ * La imagen elegida («Antes») y, al terminar, el resultado («Después»), como en la web. Girar y Ajustar ya
+ * muestran su propia vista en vivo: ahí el antes/después aparece solo cuando hay resultado.
+ */
+@Composable
+private fun SourceAndResultPreview(
+    tool: ImageTool,
+    state: ImageToolUiState,
+) {
+    val result = state.results.firstNotNullOfOrNull { row -> row.file?.takeIf { it.exists() } }
+    val hasLivePreview = tool == ImageTool.ROTATE || tool == ImageTool.ADJUST
+    if (hasLivePreview && result == null) return
+    UtilityCard {
+        BeforeAfterPreview(
+            before = state.files.singleOrNull()?.uri,
+            beforeMany = state.files.map { it.uri },
+            after = result?.let { Uri.fromFile(it) },
+            afterMany = state.results.mapNotNull { row -> row.file?.takeIf { it.exists() }?.let { Uri.fromFile(it) } },
+            title = stringResource(R.string.bap_title_image),
+        )
     }
 }
 

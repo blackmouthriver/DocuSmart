@@ -54,6 +54,7 @@ import com.docsmart.core.ads.AdConstants
 import com.docsmart.core.ads.DocuSmartBannerAd
 import com.docsmart.core.analytics.DocuSmartAnalytics
 import com.docsmart.core.ui.components.DocuSmartTopBanner
+import com.docsmart.core.ui.components.displayNameOf
 import com.docsmart.core.ui.theme.SuccessGreen
 import com.docsmart.core.ui.theme.accentBorder
 import com.docsmart.core.ui.theme.accentShadow
@@ -1028,7 +1029,7 @@ fun QrCreatorScreen(
                     return@let
                 }
                 selectedUri = it
-                selectedName = it.lastPathSegment?.substringAfterLast("/") ?: defaultImageName
+                selectedName = displayNameOf(context, it) ?: defaultImageName
                 content = it.toString()
                 qrBitmap = null
                 savedMsg = null
@@ -1052,7 +1053,7 @@ fun QrCreatorScreen(
                     return@let
                 }
                 selectedUri = it
-                selectedName = it.lastPathSegment?.substringAfterLast("/") ?: defaultDocumentName
+                selectedName = displayNameOf(context, it) ?: defaultDocumentName
                 content = it.toString()
                 qrBitmap = null
                 savedMsg = null

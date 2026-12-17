@@ -1,20 +1,28 @@
 package com.docsmart.features.pdftools.presentation.components
 
 import android.net.Uri
+import android.text.format.Formatter
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.docsmart.R
 import com.docsmart.core.ui.components.FilePickButton
+import com.docsmart.core.ui.components.PdfFirstPageThumb
+import com.docsmart.core.ui.components.preview.PreviewInfo
+import com.docsmart.core.ui.components.preview.describePreview
 import com.docsmart.core.ui.theme.accentBorder
 import com.docsmart.core.ui.theme.accentShadow
 
@@ -165,23 +173,27 @@ private fun SelectedPdfRow(
                 color = MaterialTheme.colorScheme.primary,
             )
         }
-        Icon(
-            imageVector = Icons.Rounded.PictureAsPdf,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.error,
-            modifier = Modifier.size(20.dp),
-        )
-        Text(
-            text =
-                uri.lastPathSegment
-                    ?.substringAfterLast("/")
-                    ?: stringResource(R.string.pdf_merge_file_fallback, index + 1),
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurface,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
-        )
+        // Miniatura de la primera página (como las de la web) en vez de un ícono genérico.
+        PdfFirstPageThumb(uri = uri, width = MERGE_THUMB_WIDTH, height = MERGE_THUMB_HEIGHT)
+        val context = LocalContext.current
+        val info by produceState<PreviewInfo?>(null, uri) { value = describePreview(context, uri) }
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                // El nombre real del archivo; el último tramo de un content:// es solo un identificador (msf:123).
+                text = info?.name ?: stringResource(R.string.pdf_merge_file_fallback, index + 1),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            info?.sizeBytes?.takeIf { it >= 0 }?.let { bytes ->
+                Text(
+                    text = Formatter.formatShortFileSize(context, bytes),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
         // Subido de 32dp a 48dp (auditoría de testers 2026-09-12, "botones pequeños").
         IconButton(
             onClick = { onRemovePdf(uri) },
@@ -196,3 +208,6 @@ private fun SelectedPdfRow(
         }
     }
 }
+
+private val MERGE_THUMB_WIDTH = 44.dp
+private val MERGE_THUMB_HEIGHT = 58.dp

@@ -19,15 +19,15 @@ import com.docsmart.core.ui.util.ReloadOnScreenResume
 import com.docsmart.features.home.presentation.component.HomeBanner
 import com.docsmart.features.home.presentation.component.QuickAccessGrid
 import com.docsmart.features.home.presentation.component.RecentDocuments
+import com.docsmart.features.home.presentation.component.ToolCategoryList
 import timber.log.Timber
 
 @Composable
 fun HomeScreen(
     onOpenFile: (Uri) -> Unit = {},
     onConvert: () -> Unit = {},
-    // ← acceso rápido "Img→PDF": preselecciona Imagen→PDF
-    onQuickConvertImageToPdf: () -> Unit = onConvert,
-    onScan: () -> Unit = {},
+    // Una categoría de herramientas (clave de la web: "organizar", "imagen"...): abre sus botones
+    onOpenCategory: (String) -> Unit = {},
     onSecurity: () -> Unit = {},
     // ← tab inicial: Lectura=0, Notas=1, Pomodoro=2
     onStudy: (Int) -> Unit = {},
@@ -35,12 +35,9 @@ fun HomeScreen(
     onAgenda: () -> Unit = {},
     onDocumentClick: (String) -> Unit = {},
     onSeeAll: () -> Unit = {},
-    onQrReader: () -> Unit = {},
     onQrCreator: () -> Unit = {},
     // ← NUEVO: acceso rápido a la papelera
     onTrash: () -> Unit = {},
-    // Utilidades rápidas (hash, contraseñas, contador de palabras, renombrar archivos)
-    onUtilities: () -> Unit = {},
     // Atajos desde el menú "⋮" de un documento en Recientes (backlog UX
     // 2026-08-30, HU-UX-01/02) -- por defecto caen al CTA genérico existente
     // si la pantalla llamante no pasa una versión que preseleccione el
@@ -149,19 +146,20 @@ fun HomeScreen(
             }
         }
         item {
+            ToolCategoryList(
+                onOpenCategory = onOpenCategory,
+                modifier = Modifier.padding(horizontal = 20.dp),
+            )
+        }
+        item {
             QuickAccessGrid(
-                onScanClick = onScan,
-                onImageToPdfClick = onQuickConvertImageToPdf,
                 onSafeBoxClick = onSecurity,
                 onStudyModeClick = { onStudy(0) },
                 onStudyMenuClick = { onStudy(-1) },
                 onNotesClick = { onStudy(1) },
                 onPomodoroClick = { onStudy(2) },
                 onAgendaClick = onAgenda,
-                onQrReaderClick = onQrReader,
-                onQrCreatorClick = onQrCreator,
                 onTrashClick = onTrash,
-                onUtilitiesClick = onUtilities,
                 modifier = Modifier.padding(horizontal = 20.dp),
             )
         }

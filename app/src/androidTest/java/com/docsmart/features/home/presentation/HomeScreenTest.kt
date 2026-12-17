@@ -161,14 +161,15 @@ class HomeScreenTest {
         setContentWithLocale {
             HomeScreen(viewModel = viewModel, onSecurity = { securityTapped = true })
         }
-        waitForText("Seguridad")
+        // Vive más abajo que las categorías, en un LazyColumn: se desplaza hasta él para que se componga.
+        waitForRecent("Carpeta Segura")
         // Hallazgo real (ronda 21, reproducido en un teléfono real fuera del
         // emulador 320x640 de CI): el acceso rápido puede quedar fuera de la
         // parte visible en una pantalla más alta -- waitForText solo confirma
         // que el nodo existe, no lo desplaza a la vista (ver waitForRecent).
-        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Seguridad"))
+        composeRule.onNode(hasScrollAction()).performScrollToNode(hasText("Carpeta Segura"))
 
-        composeRule.onNodeWithText("Seguridad").performClick()
+        composeRule.onNodeWithText("Carpeta Segura").performClick()
         composeRule.waitForIdle()
 
         assertTrue("onSecurity debería haberse invocado al tocar el acceso rápido", securityTapped)

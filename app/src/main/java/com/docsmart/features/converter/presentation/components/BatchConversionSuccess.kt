@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.docsmart.R
 import com.docsmart.core.ui.components.TooltipIconButton
+import com.docsmart.core.ui.components.preview.BeforeAfterPreview
 import com.docsmart.core.ui.theme.accentBorder
 import com.docsmart.core.ui.theme.accentShadow
 import com.docsmart.features.converter.domain.model.BatchConversionItem
@@ -39,6 +40,8 @@ fun BatchConversionSuccess(
     onSaveAllToDownloads: () -> Unit,
     onOpenDocument: (java.io.File) -> Unit,
     modifier: Modifier = Modifier,
+    // Los archivos que se eligieron: se muestran como «Antes» junto a las salidas, como en la web.
+    beforeUris: List<android.net.Uri> = emptyList(),
 ) {
     val shareLabel = stringResource(R.string.converter_share)
     val successCount = batchSuccessCount(items)
@@ -81,6 +84,18 @@ fun BatchConversionSuccess(
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface,
             )
+
+            if (beforeUris.isNotEmpty()) {
+                val outputs =
+                    items.mapNotNull { (it.result as? ConversionResult.Success)?.outputFile }
+                        .map { android.net.Uri.fromFile(it) }
+                BeforeAfterPreview(
+                    before = beforeUris.singleOrNull(),
+                    after = outputs.singleOrNull(),
+                    beforeMany = beforeUris,
+                    afterMany = outputs,
+                )
+            }
 
             Column(
                 modifier = Modifier.fillMaxWidth(),

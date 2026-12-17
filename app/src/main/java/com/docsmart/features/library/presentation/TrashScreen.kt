@@ -49,8 +49,11 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.docsmart.R
+import com.docsmart.core.ads.AdConstants
+import com.docsmart.core.ads.ScreenAdBanner
 import com.docsmart.core.ui.components.DocuSmartEmptyState
 import com.docsmart.core.ui.components.DocuSmartTopBanner
+import com.docsmart.core.ui.components.DocumentThumbnail
 import com.docsmart.core.ui.theme.accentBorder
 import com.docsmart.core.ui.theme.accentShadow
 
@@ -65,6 +68,8 @@ fun TrashScreen(
     onBack: () -> Unit = {},
     onHome: (() -> Unit)? = null,
     viewModel: TrashViewModel = hiltViewModel(),
+    // Las pruebas de pantalla no corren con Hilt, que el banner necesita para obtener su AdManager.
+    showAd: Boolean = true,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
@@ -126,6 +131,8 @@ fun TrashScreen(
     }
 
     Column(modifier = Modifier.fillMaxSize().padding(20.dp)) {
+        // Solo con elementos en la papelera: vacía la pantalla casi no tiene contenido y AdMob no admite anuncios así.
+        if (showAd && uiState.items.isNotEmpty()) ScreenAdBanner(adUnitId = AdConstants.BANNER_TOOLS_ID)
         DocuSmartTopBanner(
             // Fase 2 del plan de diseño: encabezado compacto en pantallas de trabajo.
             compact = true,
@@ -213,20 +220,11 @@ private fun TrashItemCard(
     ) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    modifier =
-                        Modifier
-                            .size(40.dp)
-                            .clip(MaterialTheme.shapes.small)
-                            .background(doc.type.color.copy(alpha = 0.12f)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        text = doc.type.label.take(1),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = doc.type.color,
-                    )
-                }
+                DocumentThumbnail(
+                    document = doc,
+                    modifier = Modifier.size(40.dp),
+                    showContentDescription = false,
+                )
                 Spacer(Modifier.width(12.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(

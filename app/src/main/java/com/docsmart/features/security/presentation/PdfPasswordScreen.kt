@@ -25,10 +25,14 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.docsmart.R
+import com.docsmart.core.ads.AdConstants
+import com.docsmart.core.ads.ScreenAdBanner
 import com.docsmart.core.ui.components.DocuSmartTopBanner
 import com.docsmart.core.ui.components.DocumentType
 import com.docsmart.core.ui.components.FilePickButton
 import com.docsmart.core.ui.components.FileSourcePickerDialog
+import com.docsmart.core.ui.components.PdfFirstPageThumb
+import com.docsmart.core.ui.components.preview.BeforeAfterPreview
 import com.docsmart.core.ui.components.toContentUri
 import com.docsmart.core.ui.theme.accentBorder
 import com.docsmart.core.ui.theme.accentShadow
@@ -39,6 +43,8 @@ fun PdfPasswordScreen(
     onBack: () -> Unit = {},
     onHome: (() -> Unit)? = null,
     viewModel: SecurityViewModel = hiltViewModel(),
+    // Las pruebas de pantalla no corren con Hilt, que el banner necesita para obtener su AdManager.
+    showAd: Boolean = true,
 ) {
     val uiState = viewModel.uiState.collectAsState().value
     val context = LocalContext.current
@@ -95,6 +101,7 @@ fun PdfPasswordScreen(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             // ── Header ───────────────────────────────────────────────────────
+            if (showAd) item { ScreenAdBanner(adUnitId = AdConstants.BANNER_SECURITY_ID) }
             item {
                 DocuSmartTopBanner(
                     // Fase 2 del plan de diseño: encabezado compacto en pantallas de trabajo.
@@ -365,12 +372,17 @@ private fun ProtectPdfForm(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(
-                        Icons.Rounded.PictureAsPdf,
-                        null,
-                        tint = MaterialTheme.colorScheme.error,
-                        modifier = Modifier.size(28.dp),
-                    )
+                    val chosen = selectedUri
+                    if (chosen != null) {
+                        PdfFirstPageThumb(uri = chosen)
+                    } else {
+                        Icon(
+                            Icons.Rounded.PictureAsPdf,
+                            null,
+                            tint = MaterialTheme.colorScheme.error,
+                            modifier = Modifier.size(28.dp),
+                        )
+                    }
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text =
@@ -528,6 +540,13 @@ private fun ProtectPdfForm(
                             color = MaterialTheme.colorScheme.primary,
                         )
                     }
+                    // Como en la web: el PDF de antes y el de después (el protegido se muestra con un candado).
+                    BeforeAfterPreview(
+                        before = selectedUri,
+                        after = Uri.fromFile(file),
+                        beforeLocked = false,
+                        afterLocked = true,
+                    )
                     Text(
                         text = file.name,
                         style = MaterialTheme.typography.bodySmall,
@@ -850,6 +869,13 @@ private fun RemovePdfPasswordForm(
                             color = MaterialTheme.colorScheme.primary,
                         )
                     }
+                    // Como en la web: el PDF de antes y el de después (el protegido se muestra con un candado).
+                    BeforeAfterPreview(
+                        before = selectedUri,
+                        after = Uri.fromFile(file),
+                        beforeLocked = true,
+                        afterLocked = false,
+                    )
                     Text(
                         text = file.name,
                         style = MaterialTheme.typography.bodySmall,

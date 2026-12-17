@@ -27,6 +27,8 @@ import java.io.IOException
 import javax.inject.Inject
 
 data class ImageToTextUiState(
+    /** Las imágenes elegidas, para mostrarlas como «Antes». */
+    val sources: List<Uri> = emptyList(),
     val total: Int = 0,
     val done: Int = 0,
     val working: Boolean = false,
@@ -77,6 +79,7 @@ class ImageToTextViewModel
             val script = _state.value.script
             _state.update {
                 ImageToTextUiState(
+                    sources = uris,
                     total = uris.size,
                     working = true,
                     truncated = truncated,

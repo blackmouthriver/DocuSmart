@@ -84,7 +84,7 @@ class PdfPasswordScreenTest {
                 LocalActivityResultRegistryOwner provides composeRule.activity,
                 LocalOnBackPressedDispatcherOwner provides composeRule.activity,
             ) {
-                MaterialTheme { PdfPasswordScreen(viewModel = viewModel) }
+                MaterialTheme { PdfPasswordScreen(viewModel = viewModel, showAd = false) }
             }
         }
     }

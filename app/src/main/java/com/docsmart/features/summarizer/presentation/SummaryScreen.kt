@@ -36,6 +36,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.docsmart.R
 import com.docsmart.core.rating.ToolSuccessRatingPrompt
 import com.docsmart.core.ui.components.CreateQrButton
+import com.docsmart.core.ui.components.preview.BeforeAfterPreview
 import com.docsmart.features.summarizer.domain.SummaryLength
 import com.docsmart.features.utilities.presentation.SectionTitle
 import com.docsmart.features.utilities.presentation.UtilityCard
@@ -75,6 +76,9 @@ fun SummaryScreen(
                 Text(text = stringResource(R.string.sum_pick), modifier = Modifier.padding(start = 8.dp))
             }
             state.errorRes?.let { Text(stringResource(it), color = MaterialTheme.colorScheme.error) }
+        }
+        state.source?.let { source ->
+            UtilityCard { BeforeAfterPreview(before = source, after = null, showPlaceholder = false) }
         }
         if (state.working) ProgressCard(state, viewModel)
         if (state.summary != null && !state.working) ResultCard(state, viewModel)

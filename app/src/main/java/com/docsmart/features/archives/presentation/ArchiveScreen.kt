@@ -38,6 +38,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.docsmart.R
 import com.docsmart.core.ui.components.ResultShareSaveButtons
+import com.docsmart.core.ui.components.preview.BeforeAfterPreview
 import com.docsmart.core.util.ResultItem
 import com.docsmart.features.archives.data.ExtractResult
 import com.docsmart.features.archives.domain.ZipLevel
@@ -108,6 +109,12 @@ private fun CompressCards(
     if (state.files.isEmpty()) return
     val context = LocalContext.current
     UtilityCard {
+        // Los archivos elegidos y, al crear el ZIP, el comprimido, como en la web.
+        BeforeAfterPreview(
+            before = state.files.singleOrNull()?.uri,
+            beforeMany = state.files.map { it.uri },
+            after = state.shareFile?.takeIf { it.exists() }?.let { Uri.fromFile(it) },
+        )
         SectionTitle(R.string.arc_files)
         state.files.take(MAX_LISTED).forEach { file ->
             val size = if (file.size >= 0) " · " + Formatter.formatShortFileSize(context, file.size) else ""

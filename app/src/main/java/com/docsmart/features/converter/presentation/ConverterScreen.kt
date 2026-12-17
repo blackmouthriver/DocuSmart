@@ -44,6 +44,7 @@ import com.docsmart.core.ui.components.DocuSmartScreenHeader
 import com.docsmart.core.ui.components.DocuSmartTopBanner
 import com.docsmart.core.ui.components.FilePickButton
 import com.docsmart.core.ui.components.PrivacySeal
+import com.docsmart.core.ui.components.preview.BeforeAfterPreview
 import com.docsmart.core.ui.theme.*
 import com.docsmart.features.converter.domain.model.ConversionResult
 import com.docsmart.features.converter.domain.model.ConversionType
@@ -208,6 +209,7 @@ fun ConverterScreen(
                         onSaveAllToDownloads = { viewModel.saveAllToDownloads(context) },
                         onOpenDocument = { file -> onOpenDocument(file.absolutePath) },
                         modifier = Modifier.padding(horizontal = 20.dp),
+                        beforeUris = uiState.selectedFiles,
                     )
                 }
                 return@LazyColumn
@@ -218,6 +220,7 @@ fun ConverterScreen(
                 item {
                     ConversionSuccess(
                         result = result,
+                        beforeUris = uiState.selectedFiles,
                         savedToDownloads = uiState.savedToDownloads,
                         isSaving = uiState.isSaving,
                         onConvertAnother = { viewModel.clearAll() },
@@ -267,6 +270,7 @@ fun ConverterScreen(
                         modifier = Modifier.padding(start = 20.dp, top = 12.dp, end = 20.dp),
                     )
                 }
+                sourcePreviewItem(uiState.selectedFiles)
                 return@LazyColumn
             }
 
@@ -878,3 +882,20 @@ private fun ConversionType.localizedToFormat(): String = localizedFormatName(toF
 
 @Composable
 private fun ConversionType.localizedLabel(): String = "${localizedFromFormat()} → ${localizedToFormat()}"
+
+/** "Origen → Destino" en el idioma de la app (lo usan las categorias de Inicio). */
+@Composable
+internal fun conversionLabel(type: ConversionType): String = type.localizedLabel()
+
+// Como la web: el archivo elegido se ve apenas se elige, con el lugar del resultado al lado.
+private fun LazyListScope.sourcePreviewItem(files: List<Uri>) {
+    if (files.isEmpty()) return
+    item {
+        BeforeAfterPreview(
+            before = files.singleOrNull(),
+            beforeMany = files,
+            after = null,
+            modifier = Modifier.padding(start = 20.dp, top = 12.dp, end = 20.dp),
+        )
+    }
+}

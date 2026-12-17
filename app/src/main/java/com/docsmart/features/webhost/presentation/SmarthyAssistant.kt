@@ -3,24 +3,30 @@ package com.docsmart.features.webhost.presentation
 import android.annotation.SuppressLint
 import android.content.ActivityNotFoundException
 import android.content.Intent
-import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.net.Uri
 import android.view.ViewGroup
 import android.webkit.WebSettings
 import android.webkit.WebView
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -30,24 +36,23 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
@@ -64,16 +69,19 @@ import com.docsmart.features.webhost.data.WebAssetHandler
 import com.docsmart.features.webhost.data.WebHostChromeClient
 import com.docsmart.features.webhost.data.WebHostScripts
 import com.docsmart.features.webhost.data.WebHostViewClient
+import com.docsmart.features.webhost.domain.SmarthyAttention
 import com.docsmart.features.webhost.domain.SmarthyLink
 import com.docsmart.features.webhost.domain.WebToolRoutes
 import com.docsmart.features.webhost.domain.resolveSmarthyLink
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
-private val BUTTON_SIZE = 56.dp
-private val BUTTON_MARGIN = 16.dp
-private const val MASCOT_ASSET = "web/smarthy/idle.webp"
+private val BUTTON_SIZE = 72.dp
+private val BUTTON_MARGIN = 12.dp
+private val FALLBACK_SIZE = 56.dp
+private val TEASER_GAP = 4.dp
+private val TEASER_MAX_WIDTH = 280.dp
+private val TEASER_MIN_SIDE_SPACE = 180.dp
 
 /** Pantallas donde el botón estorba (cámaras, lectura, arranque) o no tiene sentido. */
 internal fun isSmarthyHiddenRoute(route: String?): Boolean =
@@ -99,6 +107,7 @@ fun SmarthyAssistantLayer(
     onOpenRoute: (String) -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
+    attention: SmarthyAttention = SmarthyAttention.Shared,
 ) {
     if (!enabled || !BuildConfig.WEB_HOST_BUNDLED || isSmarthyHiddenRoute(currentRoute)) return
     var open by rememberSaveable { mutableStateOf(false) }
@@ -118,22 +127,26 @@ fun SmarthyAssistantLayer(
                 },
             )
         } else {
-            SmarthyButton(
+            SmarthyFloating(
                 areaWidthPx = constraints.maxWidth,
                 areaHeightPx = constraints.maxHeight,
-                onClick = { open = true },
-                modifier = Modifier.align(Alignment.BottomEnd),
+                attention = attention,
+                onOpen = {
+                    attention.markOpened()
+                    open = true
+                },
             )
         }
     }
 }
 
+/** El botón (Smarthy flotando, se arrastra) y, una vez por sesión, su burbuja de presentación al lado. */
 @Composable
-private fun SmarthyButton(
+private fun SmarthyFloating(
     areaWidthPx: Int,
     areaHeightPx: Int,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
+    attention: SmarthyAttention,
+    onOpen: () -> Unit,
 ) {
     val density = LocalDensity.current
     val sizePx = with(density) { BUTTON_SIZE.toPx() }
@@ -143,60 +156,138 @@ private fun SmarthyButton(
     var offsetY by rememberSaveable { mutableFloatStateOf(0f) }
     val minX = -(areaWidthPx - sizePx - 2 * marginPx).coerceAtLeast(0f)
     val minY = -(areaHeightPx - sizePx - 2 * marginPx).coerceAtLeast(0f)
-    val mascot = rememberMascot()
-    val label = stringResource(R.string.smarthy_open)
-    Surface(
-        modifier =
-            modifier
-                .padding(end = BUTTON_MARGIN, bottom = BUTTON_MARGIN)
-                .offset { IntOffset(offsetX.coerceIn(minX, 0f).roundToInt(), offsetY.coerceIn(minY, 0f).roundToInt()) }
-                .size(BUTTON_SIZE)
-                .testTag("smarthy_button")
-                .semantics { contentDescription = label }
-                .pointerInput(minX, minY) {
-                    detectDragGestures { change, drag ->
-                        change.consume()
-                        offsetX = (offsetX.coerceIn(minX, 0f) + drag.x).coerceIn(minX, 0f)
-                        offsetY = (offsetY.coerceIn(minY, 0f) + drag.y).coerceIn(minY, 0f)
-                    }
-                }.clickable(onClick = onClick),
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
-        shadowElevation = 6.dp,
-    ) {
-        val image = mascot
-        if (image != null) {
-            Image(
-                bitmap = image,
-                contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.padding(6.dp),
-            )
-        } else {
-            Icon(
-                imageVector = Icons.Rounded.AutoAwesome,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.padding(14.dp),
-            )
-        }
+    val x = offsetX.coerceIn(minX, 0f)
+    val y = offsetY.coerceIn(minY, 0f)
+    var teaserVisible by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (!attention.shouldTease()) return@LaunchedEffect
+        delay(TEASER_DELAY_MS)
+        attention.markTeased()
+        teaserVisible = true
+        delay(TEASER_VISIBLE_MS)
+        teaserVisible = false
+    }
+    Box(modifier = Modifier.fillMaxSize()) {
+        SmarthyTeaserSlot(
+            visible = teaserVisible,
+            buttonLeftPx = areaWidthPx - marginPx - sizePx + x,
+            areaWidthPx = areaWidthPx,
+            offsetY = y,
+            onOpen = onOpen,
+            onDismiss = { teaserVisible = false },
+        )
+        SmarthyButton(
+            onClick = onOpen,
+            modifier =
+                Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = BUTTON_MARGIN, bottom = BUTTON_MARGIN)
+                    .offset { IntOffset(x.roundToInt(), y.roundToInt()) }
+                    .pointerInput(minX, minY) {
+                        detectDragGestures { change, drag ->
+                            change.consume()
+                            offsetX = (offsetX.coerceIn(minX, 0f) + drag.x).coerceIn(minX, 0f)
+                            offsetY = (offsetY.coerceIn(minY, 0f) + drag.y).coerceIn(minY, 0f)
+                        }
+                    },
+        )
     }
 }
 
-/** Imagen de Smarthy que ya viene en el paquete de la web; null si no se pudo leer (el botón usa un ícono). */
+/** La burbuja va a la izquierda del botón; si el botón está pegado a la izquierda, pasa a su derecha. */
 @Composable
-private fun rememberMascot(): ImageBitmap? {
-    val context = LocalContext.current
-    val image by produceState<ImageBitmap?>(initialValue = null) {
-        value =
-            withContext(Dispatchers.IO) {
-                runCatching {
-                    context.assets.open(MASCOT_ASSET).use { BitmapFactory.decodeStream(it)?.asImageBitmap() }
-                }.getOrNull()
-            }
+private fun BoxScope.SmarthyTeaserSlot(
+    visible: Boolean,
+    buttonLeftPx: Float,
+    areaWidthPx: Int,
+    offsetY: Float,
+    onOpen: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    val density = LocalDensity.current
+    val sizePx = with(density) { BUTTON_SIZE.toPx() }
+    val marginPx = with(density) { BUTTON_MARGIN.toPx() }
+    val gapPx = with(density) { TEASER_GAP.toPx() }
+    val onLeft = buttonLeftPx >= with(density) { TEASER_MIN_SIDE_SPACE.toPx() }
+    val availablePx =
+        if (onLeft) {
+            buttonLeftPx - gapPx - marginPx
+        } else {
+            areaWidthPx - (buttonLeftPx + sizePx + gapPx) - marginPx
+        }
+    val buttonRestLeftPx = areaWidthPx - marginPx - sizePx
+    val maxWidth = minOf(TEASER_MAX_WIDTH, with(density) { availablePx.toDp() })
+    val placement =
+        if (onLeft) {
+            Modifier
+                .align(Alignment.BottomEnd)
+                .padding(end = BUTTON_MARGIN + BUTTON_SIZE + TEASER_GAP)
+                .offset { IntOffset((buttonLeftPx - buttonRestLeftPx).roundToInt(), offsetY.roundToInt()) }
+        } else {
+            Modifier
+                .align(Alignment.BottomStart)
+                .offset { IntOffset((buttonLeftPx + sizePx + gapPx).roundToInt(), offsetY.roundToInt()) }
+        }
+    AnimatedVisibility(
+        visible = visible,
+        modifier = placement.padding(bottom = BUTTON_MARGIN + 8.dp),
+        enter = fadeIn() + scaleIn(initialScale = 0.85f, transformOrigin = TransformOrigin(if (onLeft) 1f else 0f, 1f)),
+        exit = fadeOut() + scaleOut(targetScale = 0.9f, transformOrigin = TransformOrigin(if (onLeft) 1f else 0f, 1f)),
+    ) {
+        SmarthyTeaser(
+            text = stringResource(R.string.smarthy_teaser),
+            closeLabel = stringResource(R.string.smarthy_teaser_close),
+            pointsRight = onLeft,
+            onOpen = onOpen,
+            onDismiss = onDismiss,
+            modifier = Modifier.widthIn(max = maxWidth),
+        )
     }
-    return image
+}
+
+/** Smarthy sin círculo: flota, saluda y guiña (ver `SmarthyMascot`); si no hay imágenes, un ícono de respaldo. */
+@Composable
+private fun SmarthyButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val poses = rememberMascotPoses()
+    val animate = rememberAnimationsEnabled()
+    val label = stringResource(R.string.smarthy_open)
+    Box(
+        modifier =
+            modifier
+                .size(BUTTON_SIZE)
+                .testTag("smarthy_button")
+                .semantics { contentDescription = label }
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    role = Role.Button,
+                    onClick = onClick,
+                ),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (poses == null) return@Box
+        if (poses.isNotEmpty()) {
+            SmarthyMascot(poses = poses, animate = animate, modifier = Modifier.fillMaxSize())
+        } else {
+            Surface(
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(2.dp, MaterialTheme.colorScheme.primary),
+                shadowElevation = 6.dp,
+                modifier = Modifier.size(FALLBACK_SIZE),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.AutoAwesome,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.padding(14.dp),
+                )
+            }
+        }
+    }
 }
 
 @Composable

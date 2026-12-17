@@ -2,6 +2,7 @@ package com.docsmart.features.converter.presentation.components
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.text.format.Formatter
 import android.webkit.MimeTypeMap
 import androidx.compose.animation.core.Animatable
@@ -27,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.docsmart.R
 import com.docsmart.core.ui.components.ResultShareSaveButtons
+import com.docsmart.core.ui.components.preview.BeforeAfterPreview
 import com.docsmart.core.ui.theme.ColorExcel
 import com.docsmart.core.ui.theme.ColorImage
 import com.docsmart.core.ui.theme.ColorOcr
@@ -45,6 +47,8 @@ import java.io.File
 fun ConversionSuccess(
     result: ConversionResult.Success,
     savedToDownloads: Boolean,
+    // Los archivos de origen, para mostrarlos al lado del resultado (Antes / Después).
+    beforeUris: List<Uri> = emptyList(),
     // Hallazgo real de la revisión general 2026-09-16 (cuarta pasada): sin
     // esto, un doble-toque rápido en "Guardar" lanzaba saveToDownloads()
     // dos veces en paralelo -- mismo patrón ya corregido para "Convertir".
@@ -83,6 +87,13 @@ fun ConversionSuccess(
                 text = stringResource(R.string.converter_success_title),
                 style = MaterialTheme.typography.titleLarge,
                 color = MaterialTheme.colorScheme.onSurface,
+            )
+
+            // ── Antes / Después, como en la web ───────
+            BeforeAfterPreview(
+                before = beforeUris.singleOrNull(),
+                beforeMany = beforeUris,
+                after = Uri.fromFile(result.outputFile),
             )
 
             // ── Detalles del archivo ──────────────────

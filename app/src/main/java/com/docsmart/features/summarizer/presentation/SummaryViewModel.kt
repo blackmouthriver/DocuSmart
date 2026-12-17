@@ -29,6 +29,8 @@ import java.io.IOException
 import javax.inject.Inject
 
 data class SummaryUiState(
+    /** El documento elegido, para mostrarlo como «Antes». */
+    val source: Uri? = null,
     val fileName: String = "",
     val working: Boolean = false,
     val ocr: Boolean = false,
@@ -74,7 +76,7 @@ class SummaryViewModel
             job?.cancel()
             sourceText = null
             _state.update {
-                SummaryUiState(working = true, length = it.length, bullets = it.bullets)
+                SummaryUiState(source = uri, working = true, length = it.length, bullets = it.bullets)
             }
             job =
                 viewModelScope.launch {

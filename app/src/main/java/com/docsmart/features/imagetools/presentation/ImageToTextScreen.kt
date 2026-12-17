@@ -39,6 +39,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.docsmart.R
 import com.docsmart.core.rating.ToolSuccessRatingPrompt
 import com.docsmart.core.ui.components.CreateQrButton
+import com.docsmart.core.ui.components.preview.BeforeAfterPreview
 import com.docsmart.features.imagetools.domain.OcrScript
 import com.docsmart.features.utilities.presentation.SectionTitle
 import com.docsmart.features.utilities.presentation.SwitchRow
@@ -88,6 +89,17 @@ fun ImageToTextScreen(
                     text = stringResource(R.string.img_truncated, state.total),
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.error,
+                )
+            }
+        }
+        if (state.sources.isNotEmpty()) {
+            UtilityCard {
+                BeforeAfterPreview(
+                    before = state.sources.singleOrNull(),
+                    beforeMany = state.sources,
+                    after = null,
+                    showPlaceholder = false,
+                    title = stringResource(R.string.bap_title_image),
                 )
             }
         }

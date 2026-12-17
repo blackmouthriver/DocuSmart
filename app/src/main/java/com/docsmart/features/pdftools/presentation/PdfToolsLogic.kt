@@ -99,3 +99,37 @@ internal fun sharedMimeType(extensions: List<String>): String =
     }
 
 private val IMAGE_EXTENSIONS = setOf("png", "jpg", "jpeg", "webp")
+
+// Herramientas que ya dibujan las páginas del PDF para trabajar sobre ellas (girar, recortar, tachar, firmar,
+// reordenar): ahí no se repite la vista previa del archivo elegido.
+private val TOOLS_WITH_OWN_PAGE_VIEW =
+    setOf(PdfTool.ROTATE, PdfTool.CROP, PdfTool.REDACT, PdfTool.SIGN, PdfTool.REORDER_PAGES)
+
+// Las que trabajan con varios archivos a la vez: no tienen un único «antes».
+private val TOOLS_WITHOUT_SINGLE_SOURCE = setOf(PdfTool.NONE, PdfTool.MERGE, PdfTool.COMPARE)
+
+private val TOOLS_WITHOUT_SOURCE_PREVIEW = TOOLS_WITH_OWN_PAGE_VIEW + TOOLS_WITHOUT_SINGLE_SOURCE
+
+/** Si al elegir el PDF de [tool] se le muestra su vista previa (la web la muestra en todas). */
+internal fun needsSourcePreview(tool: PdfTool): Boolean = tool !in TOOLS_WITHOUT_SOURCE_PREVIEW
+
+/** El PDF de «antes» de un resultado de [tool]: el único elegido, o ninguno si la herramienta junta varios. */
+internal fun singleSourceFor(
+    tool: PdfTool,
+    selected: List<android.net.Uri>,
+): android.net.Uri? = if (tool in TOOLS_WITHOUT_SINGLE_SOURCE) null else selected.firstOrNull()
+
+/**
+ * Los PDF que Unir junta y los dos que Comparar contrasta ([compared]), para mostrarlos como miniaturas junto al
+ * resultado; vacío en las demás.
+ */
+internal fun sourcesToCombine(
+    tool: PdfTool,
+    selected: List<android.net.Uri>,
+    compared: List<android.net.Uri> = emptyList(),
+): List<android.net.Uri> =
+    when (tool) {
+        PdfTool.MERGE -> selected
+        PdfTool.COMPARE -> compared
+        else -> emptyList()
+    }

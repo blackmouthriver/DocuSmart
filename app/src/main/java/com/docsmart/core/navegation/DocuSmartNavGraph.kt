@@ -34,9 +34,9 @@ import com.docsmart.core.ui.components.toContentUri
 import com.docsmart.core.ui.theme.ThemeManager
 import com.docsmart.features.agenda.presentation.AgendaScreen
 import com.docsmart.features.archives.presentation.ArchiveScreen
-import com.docsmart.features.converter.domain.model.ConversionType
 import com.docsmart.features.converter.presentation.ConverterScreen
 import com.docsmart.features.home.presentation.HomeScreen
+import com.docsmart.features.home.presentation.categories.ToolCategoryScreen
 import com.docsmart.features.imagetools.presentation.ImageToTextScreen
 import com.docsmart.features.imagetools.presentation.ImageTool
 import com.docsmart.features.imagetools.presentation.ImageToolScreen
@@ -207,6 +207,20 @@ fun DocuSmartNavGraph(
 
             scannerComposable(navController)
             scanResultComposable(navController)
+
+            // ── Categorías de herramientas (como la web) ─────────────────────
+            composable(
+                route = NavRoutes.ToolCategory.route,
+                arguments = listOf(navArgument("id") { type = NavType.StringType }),
+            ) { backStackEntry ->
+                ToolCategoryScreen(
+                    categoryKey = backStackEntry.arguments?.getString("id"),
+                    onBack = { navController.popBackStack() },
+                    onHome = { navController.goHome() },
+                    // Sin launchSingleTop: cada botón lleva a una pantalla con sus propios argumentos.
+                    onOpenRoute = { route -> navController.navigate(route) },
+                )
+            }
 
             // ── Utilidades rápidas ────────────────────────────────────────────────
             composable(NavRoutes.Utilities.route) {
@@ -774,16 +788,9 @@ private fun NavGraphBuilder.homeComposable(navController: NavHostController) {
             // sin este guard a onStudy/onDocumentClick (tab/documentId
             // varían por toque) y a los atajos que navegan con un
             // documento (onConvertDocument y el resto, más abajo).
-            onScan = { navController.navigate(NavRoutes.Scanner.route) { launchSingleTop = true } },
             onConvert = { navController.navigate(NavRoutes.Converter.createRoute()) { launchSingleTop = true } },
-            // Acceso rápido "Img→PDF": abre el Convertidor ya en Imagen→PDF
-            // en vez del genérico -- antes iba al mismo lugar que el botón
-            // "Convertir" grande, sin ninguna diferencia real entre los dos.
-            onQuickConvertImageToPdf = {
-                navController.navigate(
-                    NavRoutes.Converter.createRoute(ConversionType.IMAGE_TO_PDF.name),
-                ) { launchSingleTop = true }
-            },
+            // Sin launchSingleTop: `id` varía según la categoría que se toque.
+            onOpenCategory = { id -> navController.navigate(NavRoutes.ToolCategory.createRoute(id)) },
             onSecurity = { navController.navigate(NavRoutes.Security.route) { launchSingleTop = true } },
             // Sin launchSingleTop: `tab` varía según qué acceso rápido se
             // toque (Estudio/Notas/Pomodoro comparten esta misma lambda
@@ -791,7 +798,6 @@ private fun NavGraphBuilder.homeComposable(navController: NavHostController) {
             onStudy = { tab -> navController.navigate(NavRoutes.Study.createRoute(tab)) },
             onAgenda = { navController.navigate(NavRoutes.Agenda.createRoute()) { launchSingleTop = true } },
             onSeeAll = { navController.navigate(NavRoutes.Library.route) { launchSingleTop = true } },
-            onQrReader = { navController.navigate(NavRoutes.QrReader.route) { launchSingleTop = true } },
             // Bug real corregido 2026-09-08: navegaba con `NavRoutes.QrCreator.route`,
             // la plantilla cruda de la ruta ("...&initialFileName={initialFileName}")
             // -- al no pasar por `createRoute()`, esos marcadores de posición
@@ -799,7 +805,6 @@ private fun NavGraphBuilder.homeComposable(navController: NavHostController) {
             // texto "{initialFileName}" en la pantalla en vez de un campo vacío).
             onQrCreator = { navController.navigate(NavRoutes.QrCreator.createRoute()) { launchSingleTop = true } },
             onTrash = { navController.navigate(NavRoutes.Trash.route) { launchSingleTop = true } },
-            onUtilities = { navController.navigate(NavRoutes.Utilities.route) { launchSingleTop = true } },
             // Sin launchSingleTop: `documentId` varía según qué tarjeta de
             // Recientes se toque.
             onDocumentClick = { documentId ->

@@ -313,7 +313,9 @@ class MainActivity : AppCompatActivity() {
                                     ?.arguments
                                     ?.getString("tool")
                                     .takeIf { currentRoute == NavRoutes.WebTool.route },
-                            onOpenRoute = { route -> navController.navigate(route) { launchSingleTop = true } },
+                            // Sin launchSingleTop: Smarthy puede proponer otra herramienta del mismo destino (p. ej.
+                            // otra de PDF) y la pantalla conservaría los argumentos de la anterior.
+                            onOpenRoute = { route -> navController.navigate(route) },
                             // El teclado se descuenta del espacio que el Scaffold ya reservó (barra inferior).
                             modifier = Modifier.consumeWindowInsets(innerPadding),
                         )

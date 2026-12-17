@@ -115,7 +115,7 @@ class DocuSmartBottomBarTest {
 
     @Test
     fun rutaFueraDeLasPrincipales_noDibujaLaBarra() {
-        setBar(NavRoutes.Trash.route)
+        setBar(NavRoutes.Scanner.route)
 
         composeRule.onAllNodesWithText(label(R.string.nav_home)).assertCountEquals(0)
         composeRule.onAllNodesWithContentDescription(label(R.string.nav_settings)).assertCountEquals(0)

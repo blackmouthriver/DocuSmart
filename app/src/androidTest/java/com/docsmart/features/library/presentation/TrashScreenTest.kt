@@ -103,7 +103,7 @@ class TrashScreenTest {
                 InstrumentationRegistry.getInstrumentation().targetContext,
             )
 
-        setContentWithLocale { TrashScreen(viewModel = viewModel) }
+        setContentWithLocale { TrashScreen(viewModel = viewModel, showAd = false) }
         waitForText("Restaurar")
 
         composeRule.onNodeWithText("Restaurar").performClick()
@@ -134,7 +134,7 @@ class TrashScreenTest {
                 InstrumentationRegistry.getInstrumentation().targetContext,
             )
 
-        setContentWithLocale { TrashScreen(viewModel = viewModel) }
+        setContentWithLocale { TrashScreen(viewModel = viewModel, showAd = false) }
         waitForText("Eliminar ahora")
 
         composeRule.onNodeWithText("Eliminar ahora").performClick()
@@ -177,7 +177,7 @@ class TrashScreenTest {
                 InstrumentationRegistry.getInstrumentation().targetContext,
             )
 
-        setContentWithLocale { TrashScreen(viewModel = viewModel) }
+        setContentWithLocale { TrashScreen(viewModel = viewModel, showAd = false) }
         waitForText("Borrar todo")
 
         composeRule.onNodeWithText("Borrar todo").performClick()

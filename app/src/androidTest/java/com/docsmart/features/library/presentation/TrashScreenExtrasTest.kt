@@ -63,7 +63,7 @@ class TrashScreenExtrasTest {
                 LocalDensity provides testViewportDensity(),
                 LocalActivityResultRegistryOwner provides composeRule.activity,
                 LocalOnBackPressedDispatcherOwner provides composeRule.activity,
-            ) { TrashScreen(viewModel = viewModel) }
+            ) { TrashScreen(viewModel = viewModel, showAd = false) }
         }
     }
 

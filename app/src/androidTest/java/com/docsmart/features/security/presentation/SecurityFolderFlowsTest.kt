@@ -89,6 +89,7 @@ class SecurityFolderFlowsTest {
                 onPreviewFile = onPreviewFile,
                 viewModel = viewModel,
                 pickerViewModel = picker,
+                showAd = false,
             )
         }
         composeRule.waitForIdle()

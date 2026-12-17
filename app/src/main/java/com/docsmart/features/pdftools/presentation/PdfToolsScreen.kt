@@ -33,6 +33,7 @@ import com.docsmart.core.ui.components.DocumentType
 import com.docsmart.core.ui.components.FileSourcePickerDialog
 import com.docsmart.core.ui.components.PrivacySeal
 import com.docsmart.core.ui.components.ResultShareSaveButtons
+import com.docsmart.core.ui.components.preview.BeforeAfterPreview
 import com.docsmart.core.ui.components.toContentUri
 import com.docsmart.core.ui.theme.accentBorder
 import com.docsmart.core.ui.theme.accentShadow
@@ -533,6 +534,13 @@ fun PdfToolsScreen(
                     item {
                         ToolSuccessCard(
                             result = result,
+                            beforeUri = singleSourceFor(uiState.selectedTool, uiState.selectedPdfs),
+                            beforeMany =
+                                sourcesToCombine(
+                                    uiState.selectedTool,
+                                    uiState.selectedPdfs,
+                                    listOfNotNull(uiState.comparePdfA, uiState.comparePdfB),
+                                ),
                             savedToDownloads = uiState.savedToDownloads,
                             isSaving = uiState.isSaving,
                             onShareClick = {
@@ -555,6 +563,7 @@ fun PdfToolsScreen(
                     item {
                         MultiToolSuccessCard(
                             result = result,
+                            beforeUri = singleSourceFor(uiState.selectedTool, uiState.selectedPdfs),
                             savedToDownloads = uiState.savedToDownloads,
                             isSaving = uiState.isSaving,
                             onShareClick = {
@@ -871,6 +880,19 @@ fun PdfToolsScreen(
                             }
                         }
                     }
+                    // Como la web: el PDF elegido se ve apenas se elige, con el lugar del resultado al lado. Las
+                    // herramientas que ya dibujan sus propias páginas (girar, recortar, tachar, firmar, reordenar) no
+                    // lo repiten.
+                    val source = uiState.selectedPdfs.firstOrNull()
+                    if (source != null && needsSourcePreview(uiState.selectedTool)) {
+                        item {
+                            BeforeAfterPreview(
+                                before = source,
+                                after = null,
+                                modifier = Modifier.padding(horizontal = 20.dp),
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -881,6 +903,9 @@ fun PdfToolsScreen(
 @Composable
 private fun ToolSuccessCard(
     result: PdfToolResult.Success,
+    beforeUri: Uri?,
+    // Unir: los PDF de origen, como miniaturas.
+    beforeMany: List<Uri>,
     savedToDownloads: Boolean,
     isSaving: Boolean,
     onShareClick: () -> Unit,
@@ -898,41 +923,28 @@ private fun ToolSuccessCard(
         onSaveClick = onSaveClick,
         onNewOperation = onNewOperation,
         modifier = modifier,
+        framed = false,
     ) {
-        Row(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .padding(12.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.PictureAsPdf,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.error,
-                modifier = Modifier.size(20.dp),
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            // Igual que en la web: el PDF de antes y el de después, lado a lado.
+            BeforeAfterPreview(
+                before = beforeUri,
+                beforeMany = beforeMany,
+                after = Uri.fromFile(result.outputFile),
             )
-            Column(modifier = Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(
+                    imageVector = Icons.Rounded.PictureAsPdf,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.size(18.dp),
+                )
                 Text(
                     text = result.outputFile.name,
                     style = MaterialTheme.typography.labelMedium,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    // Hallazgo real de la revisión general
-                    // 2026-09-16 (#30): "KB" hardcodeado sin
-                    // stringResource, visible tras cualquiera de
-                    // las herramientas.
-                    text =
-                        stringResource(
-                            R.string.pdf_tools_result_size_kb,
-                            fileSizeKb(result.outputFile.length()),
-                        ),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
         }
@@ -944,6 +956,7 @@ private fun ToolSuccessCard(
 @Composable
 private fun MultiToolSuccessCard(
     result: PdfToolResult.MultiSuccess,
+    beforeUri: Uri?,
     savedToDownloads: Boolean,
     isSaving: Boolean,
     onShareClick: () -> Unit,
@@ -968,38 +981,48 @@ private fun MultiToolSuccessCard(
         onSaveClick = onSaveClick,
         onNewOperation = onNewOperation,
         modifier = modifier,
+        framed = false,
     ) {
-        LazyColumn(
-            modifier =
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 200.dp),
-            contentPadding = PaddingValues(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            items(result.outputFiles) { file ->
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically,
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            BeforeAfterPreview(
+                before = beforeUri,
+                after = result.outputFiles.firstOrNull()?.let { Uri.fromFile(it) },
+                afterMany = result.outputFiles.map { Uri.fromFile(it) },
+            )
+            Surface(shape = MaterialTheme.shapes.medium, color = MaterialTheme.colorScheme.surfaceVariant) {
+                LazyColumn(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .heightIn(max = 200.dp),
+                    contentPadding = PaddingValues(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Icon(
-                        imageVector =
-                            if (file.extension.equals("pdf", ignoreCase = true)) {
-                                Icons.Rounded.PictureAsPdf
-                            } else {
-                                Icons.Rounded.Image
-                            },
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(18.dp),
-                    )
-                    Text(
-                        text = file.name,
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
+                    items(result.outputFiles) { file ->
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(
+                                imageVector =
+                                    if (file.extension.equals("pdf", ignoreCase = true)) {
+                                        Icons.Rounded.PictureAsPdf
+                                    } else {
+                                        Icons.Rounded.Image
+                                    },
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(18.dp),
+                            )
+                            Text(
+                                text = file.name,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurface,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -1025,6 +1048,8 @@ private fun ToolSuccessCardShell(
     onSaveClick: () -> Unit,
     onNewOperation: () -> Unit,
     modifier: Modifier = Modifier,
+    // true: el contenido va dentro de un recuadro gris; false: ya trae su propio marco (vista previa).
+    framed: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val shape = MaterialTheme.shapes.large
@@ -1058,11 +1083,15 @@ private fun ToolSuccessCardShell(
                 color = MaterialTheme.colorScheme.onSurface,
             )
 
-            Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surfaceVariant,
-                content = content,
-            )
+            if (framed) {
+                Surface(
+                    shape = MaterialTheme.shapes.medium,
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    content = content,
+                )
+            } else {
+                content()
+            }
 
             if (savedToDownloads) {
                 Row(

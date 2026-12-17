@@ -13,8 +13,9 @@ object AdConstants {
 
     // Backlog UX 2026-08-30 (HU-UX-07): banner de anuncios consistente en
     // pantallas de contenido -- se dejan fuera a propósito Premium
-    // (paywall), Contraseña PDF/Carpeta Segura/Papelera (acción rápida o
-    // de seguridad) y los splash.
+    // (paywall) y los splash. 2026-12-16: Contraseña PDF, Carpeta Segura y
+    // Papelera también llevan banner (las dos últimas solo con elementos, porque
+    // AdMob no admite anuncios en pantallas sin contenido).
     const val BANNER_SCAN_RESULT_ID = "ca-app-pub-1109506701099935/8153944846"
     const val BANNER_SECURITY_ID = "ca-app-pub-1109506701099935/8966769965"
     const val BANNER_VIEWER_ID = "ca-app-pub-1109506701099935/9485996369"

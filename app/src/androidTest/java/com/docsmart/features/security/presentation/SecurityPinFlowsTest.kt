@@ -59,7 +59,7 @@ class SecurityPinFlowsTest {
         viewModel: SecurityViewModel,
         onBack: () -> Unit = {},
     ) {
-        composeRule.setContentEsScaled { SecurityScreen(onBack = onBack, viewModel = viewModel) }
+        composeRule.setContentEsScaled { SecurityScreen(onBack = onBack, viewModel = viewModel, showAd = false) }
         composeRule.waitForIdle()
     }
 

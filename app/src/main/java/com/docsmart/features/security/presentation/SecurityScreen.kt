@@ -32,6 +32,8 @@ import androidx.compose.ui.unit.sp
 import androidx.fragment.app.FragmentActivity
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.docsmart.R
+import com.docsmart.core.ads.AdConstants
+import com.docsmart.core.ads.ScreenAdBanner
 import com.docsmart.core.ui.components.AppLibraryPickerViewModel
 import com.docsmart.core.ui.components.DocuSmartEmptyState
 import com.docsmart.core.ui.components.DocuSmartTopBanner
@@ -124,6 +126,8 @@ fun SecurityScreen(
     viewModel: SecurityViewModel = hiltViewModel(),
     // Inyectable para pruebas instrumentadas (sin Hilt): null = el de Hilt, solo al abrir el selector.
     pickerViewModel: AppLibraryPickerViewModel? = null,
+    // Las pruebas de pantalla no corren con Hilt, que el banner necesita para obtener su AdManager.
+    showAd: Boolean = true,
 ) {
     val uiState = viewModel.uiState.collectAsState(context = MAIN_COLLECT_CONTEXT).value
     val context = LocalContext.current
@@ -265,6 +269,7 @@ fun SecurityScreen(
                 SecurityScreenState.UNLOCKED -> {
                     SecureFolderContent(
                         uiState = uiState,
+                        showAd = showAd,
                         onBack = onBack,
                         onHome = onHome,
                         onDeleteFile = { file -> viewModel.deleteFile(file, deleteErrorMessage) },
@@ -726,6 +731,115 @@ private fun SetupPinScreen(
     }
 }
 
+// Extraído de SecureFolderContent() (LongMethod de detekt): el selector de archivos a proteger.
+@Composable
+private fun SecureImportDialog(
+    pickerViewModel: AppLibraryPickerViewModel?,
+    onDismiss: () -> Unit,
+    onChooseFromDevice: () -> Unit,
+    onImportFile: (Uri) -> Unit,
+    onImportLocalFile: (java.io.File) -> Unit,
+) {
+    FileSourcePickerDialog(
+        viewModel = pickerViewModel ?: hiltViewModel(),
+        title = stringResource(R.string.security_protect_file_dialog_title),
+        onDismiss = onDismiss,
+        onChooseFromDevice = onChooseFromDevice,
+        onChooseDocument = { document ->
+            onDismiss()
+            if (isContentDocumentId(document.id)) {
+                onImportFile(document.toContentUri())
+            } else {
+                onImportLocalFile(java.io.File(document.id))
+            }
+        },
+    )
+}
+
+// Extraído de SecureFolderContent() (LongMethod de detekt): la tarjeta de configuración (PIN y biometría).
+@Composable
+private fun SecureSettingsCard(
+    uiState: SecurityUiState,
+    onChangePinClick: () -> Unit,
+    onToggleBiometric: () -> Unit,
+) {
+    val shape = MaterialTheme.shapes.large
+    Box(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .accentShadow(shape = shape, elevation = 2.dp)
+                .clip(shape)
+                .background(MaterialTheme.colorScheme.surface)
+                .accentBorder(shape = shape),
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                stringResource(R.string.security_config_section),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+
+            Row(
+                modifier =
+                    Modifier.fillMaxWidth().clickable { onChangePinClick() }
+                        .padding(vertical = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    Icons.Rounded.Pin,
+                    null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(22.dp),
+                )
+                Text(
+                    stringResource(R.string.security_change_pin),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.weight(1f),
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+                Icon(
+                    Icons.Rounded.ChevronRight,
+                    null,
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+
+            HorizontalDivider()
+
+            if (uiState.isBiometricAvailable) {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Icon(
+                        Icons.Rounded.Fingerprint,
+                        null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(22.dp),
+                    )
+                    Text(
+                        stringResource(R.string.security_biometric_unlock),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.weight(1f),
+                        color = MaterialTheme.colorScheme.onSurface,
+                    )
+                    Switch(
+                        checked = uiState.isBiometricEnabled,
+                        onCheckedChange = { onToggleBiometric() },
+                    )
+                }
+            }
+        }
+    }
+}
+
 // ── Contenido de la carpeta segura ────────────────────────────────────────────
 @Composable
 private fun SecureFolderContent(
@@ -740,6 +854,7 @@ private fun SecureFolderContent(
     onImportFile: (Uri) -> Unit,
     onImportLocalFile: (java.io.File) -> Unit,
     pickerViewModel: AppLibraryPickerViewModel? = null,
+    showAd: Boolean = true,
 ) {
     var showImportDialog by remember { mutableStateOf(false) }
 
@@ -758,22 +873,15 @@ private fun SecureFolderContent(
     // Biblioteca. Cualquier tipo de archivo es válido para proteger, así
     // que no se pasa `filter`.
     if (showImportDialog) {
-        FileSourcePickerDialog(
-            viewModel = pickerViewModel ?: hiltViewModel(),
-            title = stringResource(R.string.security_protect_file_dialog_title),
+        SecureImportDialog(
+            pickerViewModel = pickerViewModel,
             onDismiss = { showImportDialog = false },
             onChooseFromDevice = {
                 showImportDialog = false
                 fileLauncher.launch(arrayOf("*/*"))
             },
-            onChooseDocument = { document ->
-                showImportDialog = false
-                if (isContentDocumentId(document.id)) {
-                    onImportFile(document.toContentUri())
-                } else {
-                    onImportLocalFile(java.io.File(document.id))
-                }
-            },
+            onImportFile = onImportFile,
+            onImportLocalFile = onImportLocalFile,
         )
     }
 
@@ -782,6 +890,11 @@ private fun SecureFolderContent(
         contentPadding = PaddingValues(top = 24.dp, bottom = 100.dp, start = 20.dp, end = 20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
+        // El banner solo cuando hay archivos protegidos: sin ellos la pantalla casi no tiene contenido y AdMob
+        // no admite anuncios en pantallas sin contenido.
+        if (showAd && uiState.secureFiles.isNotEmpty()) {
+            item { ScreenAdBanner(adUnitId = AdConstants.BANNER_SECURITY_ID) }
+        }
         item {
             DocuSmartTopBanner(
                 // Fase 2 del plan de diseño: encabezado compacto en pantallas de trabajo.
@@ -806,81 +919,11 @@ private fun SecureFolderContent(
         }
 
         item {
-            val shape = MaterialTheme.shapes.large
-            Box(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .accentShadow(shape = shape, elevation = 2.dp)
-                        .clip(shape)
-                        .background(MaterialTheme.colorScheme.surface)
-                        .accentBorder(shape = shape),
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Text(
-                        stringResource(R.string.security_config_section),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                    )
-
-                    Row(
-                        modifier =
-                            Modifier.fillMaxWidth().clickable { onChangePinClick() }
-                                .padding(vertical = 8.dp),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(
-                            Icons.Rounded.Pin,
-                            null,
-                            tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(22.dp),
-                        )
-                        Text(
-                            stringResource(R.string.security_change_pin),
-                            style = MaterialTheme.typography.bodyMedium,
-                            modifier = Modifier.weight(1f),
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Icon(
-                            Icons.Rounded.ChevronRight,
-                            null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-
-                    HorizontalDivider()
-
-                    if (uiState.isBiometricAvailable) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Icon(
-                                Icons.Rounded.Fingerprint,
-                                null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(22.dp),
-                            )
-                            Text(
-                                stringResource(R.string.security_biometric_unlock),
-                                style = MaterialTheme.typography.bodyMedium,
-                                modifier = Modifier.weight(1f),
-                                color = MaterialTheme.colorScheme.onSurface,
-                            )
-                            Switch(
-                                checked = uiState.isBiometricEnabled,
-                                onCheckedChange = { onToggleBiometric() },
-                            )
-                        }
-                    }
-                }
-            }
+            SecureSettingsCard(
+                uiState = uiState,
+                onChangePinClick = onChangePinClick,
+                onToggleBiometric = onToggleBiometric,
+            )
         }
 
         item {

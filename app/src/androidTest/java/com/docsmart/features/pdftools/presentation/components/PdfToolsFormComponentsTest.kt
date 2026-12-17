@@ -164,7 +164,6 @@ class PdfToolsFormComponentsTest {
             listOf(
                 Uri.parse("content://docsmart.test/docs/a.pdf"),
                 Uri.parse("content://docsmart.test/docs/b.pdf"),
-                // Sin segmento de ruta: usa el nombre de respaldo "Archivo N".
                 Uri.parse("content://docsmart.test"),
             )
         val removed = mutableListOf<Uri>()
@@ -182,8 +181,9 @@ class PdfToolsFormComponentsTest {
         }
 
         composeRule.onNodeWithText(s(R.string.pdf_merge_add_more)).assertExists()
-        composeRule.onNodeWithText("a.pdf").assertExists()
-        composeRule.onNodeWithText("b.pdf").assertExists()
+        // Sin un proveedor real que entregue el nombre, se usa «Archivo N» (nunca un id crudo como «msf:123»).
+        composeRule.onNodeWithText(s(R.string.pdf_merge_file_fallback, 1)).assertExists()
+        composeRule.onNodeWithText(s(R.string.pdf_merge_file_fallback, 2)).assertExists()
         composeRule.onNodeWithText(s(R.string.pdf_merge_file_fallback, 3)).assertExists()
         composeRule.onNodeWithText(s(R.string.pdf_merge_order_hint)).assertExists()
         composeRule.onNodeWithText(s(R.string.pdf_tools_filename_label)).assertExists()
