@@ -67,7 +67,7 @@ jobs:
           java-version: '17'
 
       - name: Gradle
-        uses: gradle/actions/setup-gradle@0b6dd653ba04f4f93bf581ec31e66cbd7dcb644d # v4
+        uses: gradle/actions/setup-gradle@5b381b84ae67cfd6bc638ca6a296a6683f72d9b1 # v4
 
       - name: Permiso de ejecución para gradlew
         run: chmod +x ./gradlew
@@ -219,7 +219,7 @@ jobs:
           restore-keys: ${{ runner.os }}-sonar
 
       - name: Gradle
-        uses: gradle/actions/setup-gradle@0b6dd653ba04f4f93bf581ec31e66cbd7dcb644d # v4
+        uses: gradle/actions/setup-gradle@5b381b84ae67cfd6bc638ca6a296a6683f72d9b1 # v4
 
       - name: Permiso de ejecución para gradlew
         run: chmod +x ./gradlew
